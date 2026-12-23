@@ -1,7 +1,7 @@
 """Lectura de lo crudo: cada fuente, tal como vino, a una tabla con horas UTC.
 
 - SMN, dato horario: texto de ancho fijo, en hora oficial argentina (UTC-3 todo el año).
-- OGIMET: un parte SYNOP por línea. Se lee la lluvia de 6 h (grupo 6RRRtR).
+- OGIMET: un parte SYNOP por línea. Se lee la lluvia de 6 y de 24 h (grupos 6RRRtR).
 - IEM: CSV con un parte METAR por fila. Se leen ráfagas y tormentas.
 - Open-Meteo, pronósticos pasados: JSON con series `{variable}_previous_day{N}`.
 """
@@ -63,19 +63,22 @@ def lluvia_rrr(rrr: str) -> float:
     return (n - 990) / 10
 
 
-def _grupo_6(grupos: list[str]) -> tuple[float, int] | None:
+def _grupos_6(grupos: list[str]) -> dict[int, float]:
+    """Lluvia (mm) por período (h) de los grupos 6RRRtR de una sección."""
+    lluvia: dict[int, float] = {}
     for g in grupos:
         if len(g) == 5 and g[0] == '6' and g[1:4].isdigit() and g[4] in PERIODO_TR:
-            return lluvia_rrr(g[1:4]), PERIODO_TR[g[4]]
-    return None
+            lluvia.setdefault(PERIODO_TR[g[4]], lluvia_rrr(g[1:4]))
+    return lluvia
 
 
-def lluvia_de_parte(parte: str, hora: datetime) -> tuple[float, int] | None:
-    """Lluvia (mm) y período (h) de un parte SYNOP, o None si no informa lluvia.
+def lluvia_de_parte(parte: str) -> tuple[str, dict[int, float]] | None:
+    """Indicador iR y lluvia (mm) por período (h) de un parte SYNOP. None si no hay parte.
 
-    Indicador iR (primer dígito del grupo iRiXhVV): 0 o 1, grupo 6 en la sección 1;
-    2, en la sección 3; 3, no llovió (se toma el período de 6 h de las horas sinópticas
-    principales); 4, no se observó.
+    iR es el primer dígito del grupo iRiXhVV: 0, grupos 6 en las secciones 1 y 3; 1, solo
+    en la 1; 2, solo en la 3; 3, no llovió en el período; 4, no se observó. En la región,
+    a las 12 UTC la sección 1 trae la lluvia de 24 h y la sección 3, la de 6 h (o la de
+    12 h en las estaciones que cierran de noche).
     """
     g = parte.rstrip('=').split()
     if len(g) < 5 or g[0] != 'AAXX' or g[3] == 'NIL' or not g[3][0].isdigit():
@@ -91,17 +94,20 @@ def lluvia_de_parte(parte: str, hora: datetime) -> tuple[float, int] | None:
         i3 = resto.index('333')
         fin3 = next((i for i, x in enumerate(resto[i3 + 1:], i3 + 1) if x in ('444', '555')), len(resto))
         seccion3 = resto[i3 + 1:fin3]
+    lluvia: dict[int, float] = {}
+    if ir in ('0', '2'):
+        lluvia.update(_grupos_6(seccion3))
     if ir in ('0', '1'):
-        return _grupo_6(seccion1)
-    if ir == '2':
-        return _grupo_6(seccion3)
-    if ir == '3' and hora.hour % 6 == 0:
-        return 0.0, 6
-    return None
+        for periodo, mm in _grupos_6(seccion1).items():
+            lluvia.setdefault(periodo, mm)
+    return ir, lluvia
 
 
 def leer_synop(texto: str) -> pd.DataFrame:
-    """Lluvia de 6 h de los partes SYNOP de las 00, 06, 12 y 18 UTC."""
+    """Lluvia de 6 h y de 24 h de los partes SYNOP de las 00, 06, 12 y 18 UTC, como vino.
+
+    `lluvia6` y `lluvia24` quedan en NaN si el parte no las trae; `ir` es el indicador.
+    """
     filas = []
     for linea in texto.splitlines():
         partes = linea.split(',', 6)
@@ -111,11 +117,57 @@ def leer_synop(texto: str) -> pd.DataFrame:
         if estacion is None:
             continue
         hora = datetime(*(int(x) for x in partes[1:6]))
-        lluvia = lluvia_de_parte(partes[6], hora)
-        if lluvia is not None and lluvia[1] == 6 and hora.hour % 6 == 0 and hora.minute == 0:
-            filas.append((estacion.oaci, hora, lluvia[0]))
-    df = pd.DataFrame(filas, columns=['oaci', 'hora', 'lluvia'])
+        if hora.hour % 6 or hora.minute:
+            continue
+        leido = lluvia_de_parte(partes[6])
+        if leido is None:
+            continue
+        ir, lluvia = leido
+        filas.append((estacion.oaci, hora, ir, lluvia.get(6, np.nan), lluvia.get(24, np.nan)))
+    df = pd.DataFrame(filas, columns=['oaci', 'hora', 'ir', 'lluvia6', 'lluvia24'])
     return df.drop_duplicates(['oaci', 'hora'], keep='last')
+
+
+def _resolucion(mm: float) -> float:
+    """Media unidad de lo que el código RRR puede expresar: décimas bajo 1 mm, mm enteros desde 1 mm."""
+    return 0.05 if mm < 1 else 0.5
+
+
+def lluvia_6_horas(synop: pd.DataFrame) -> pd.DataFrame:
+    """Lluvia de 6 h por estación y fin de ventana (00, 06, 12 y 18 UTC), con su origen.
+
+    - `grupo`: el parte trae el grupo de 6 h.
+    - `ir3`: iR es 3, no llovió en el período (de 6 h o más): vale 0.
+    - `resta`: a las 12 UTC, si el parte solo trae la de 24 h, la de 6 h es esa menos las
+      de 6 h de las 18, 00 y 06 UTC anteriores. Si la resta da negativa por más de lo que
+      explica el redondeo del código RRR, los partes no cierran y la ventana queda sin dato.
+
+    La ventana de las 12 UTC cuenta solo si están las tres de 6 h anteriores, llueva o no.
+    Así las estaciones que no informan a las 06 UTC no dejan solo los días secos.
+    """
+    t = synop.sort_values(['oaci', 'hora']).reset_index(drop=True)
+    directa = t['lluvia6'].notna()
+    ir3 = (t['ir'] == '3') & ~directa
+    t = t.assign(lluvia=np.where(directa, t['lluvia6'], np.where(ir3, 0.0, np.nan)),
+                 origen=np.where(directa, 'grupo', np.where(ir3, 'ir3', '')))
+    doce = t['hora'].dt.hour == 12
+    seis = t[~doce].set_index(['oaci', 'hora'])['lluvia']
+    for i in t.index[doce]:
+        oaci, hora = t.at[i, 'oaci'], t.at[i, 'hora']
+        antes = [seis.get((oaci, hora - pd.Timedelta(hours=h)), np.nan) for h in (18, 12, 6)]
+        if any(np.isnan(antes)):
+            t.at[i, 'lluvia'] = np.nan
+            continue
+        if t.at[i, 'origen'] == 'ir3' and sum(antes) > 0:
+            t.at[i, 'lluvia'] = np.nan  # iR 3 dice que no llovió en 24 h y los partes anteriores, que sí
+        elif t.at[i, 'origen'] == '' and not np.isnan(t.at[i, 'lluvia24']):
+            total = t.at[i, 'lluvia24']
+            resto = total - sum(antes)
+            redondeo = sum(_resolucion(x) for x in (total, *antes))
+            if resto >= -redondeo:
+                t.at[i, 'lluvia'] = round(max(resto, 0.0), 1)
+                t.at[i, 'origen'] = 'resta'
+    return t.loc[t['lluvia'].notna(), ['oaci', 'hora', 'lluvia', 'origen']].reset_index(drop=True)
 
 
 VIENTO = re.compile(r'^(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?(KT|MPS)$')

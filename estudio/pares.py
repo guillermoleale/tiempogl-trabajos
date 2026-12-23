@@ -9,10 +9,11 @@ el fin de la ventana (t-6 h, t].
 |---|---|---|
 | temperatura | SMN, dato horario (°C) | `temperature_2m` de esa hora |
 | viento | SMN, dato horario (km/h) | `wind_speed_10m` de esa hora |
-| lluvia6 | SYNOP, lluvia de 6 h a las 00, 06, 12 y 18 UTC (mm) | suma de `precipitation` de las 6 horas (cada valor es la lluvia de la hora previa) |
+| lluvia6 | SYNOP, lluvia de 6 h a las 00, 06, 12 y 18 UTC (mm); a las 12 UTC, si el parte solo trae la de 24 h, la de 24 h menos las tres de 6 h anteriores | suma de `precipitation` de las 6 horas (cada valor es la lluvia de la hora previa) |
 | racha6 | METAR, la ráfaga más fuerte informada en la ventana, 0 si ninguno informa (km/h) | máximo de `wind_gusts_10m` de las 6 horas |
 | tormenta6 | METAR, 1 si algún parte de la ventana informa tormenta (TS, VCTS o RETS) | máximo de `cape` de las 6 horas; suma de lluvia en `{modelo}:lluvia` |
 
+En lluvia6, `origen` dice de dónde sale lo observado (ver `leer.lluvia_6_horas`).
 Las ventanas METAR cuentan solo si tienen al menos METAR_MINIMOS partes. Todas las
 horas de una ventana tienen que tener pronóstico; si falta una, ese modelo queda vacío.
 """
@@ -41,7 +42,8 @@ def observaciones_smn() -> pd.DataFrame:
 
 def observaciones_synop() -> pd.DataFrame:
     partes = [leer.leer_synop(local.leer(r).decode('latin-1')) for r in local.archivos('ogimet/synop/')]
-    return pd.concat(partes, ignore_index=True).drop_duplicates(['oaci', 'hora'], keep='last')
+    synop = pd.concat(partes, ignore_index=True).drop_duplicates(['oaci', 'hora'], keep='last')
+    return leer.lluvia_6_horas(synop)
 
 
 def observaciones_metar() -> pd.DataFrame:
@@ -115,12 +117,15 @@ def armar(variable: str, observado: pd.DataFrame, modelos: list[str],
     estaciones = ESTACIONES_METAR if variable in ('racha6', 'tormenta6') else tuple(e.oaci for e in ESTACIONES)
     filas = []
     for oaci in estaciones:
-        obs = observado[observado['oaci'] == oaci].set_index('hora')['obs'].dropna()
-        if obs.empty:
+        propio = observado[observado['oaci'] == oaci].dropna(subset=['obs']).set_index('hora')
+        if propio.empty:
             continue
+        obs = propio['obs']
         tablas = {m: leer_pronosticos(m, oaci) for m in modelos}
         for horizonte in range(1, 8):
             bloque = pd.DataFrame({'obs': obs})
+            if 'origen' in propio:
+                bloque['origen'] = propio['origen']
             for modelo, tabla in tablas.items():
                 if tabla.empty:
                     continue
@@ -130,7 +135,7 @@ def armar(variable: str, observado: pd.DataFrame, modelos: list[str],
             bloque.insert(0, 'oaci', oaci)
             filas.append(bloque.rename_axis('hora').reset_index())
     tabla = pd.concat(filas, ignore_index=True)
-    columnas_pronostico = [c for c in tabla.columns if c not in ('oaci', 'hora', 'horizonte', 'obs')]
+    columnas_pronostico = [c for c in tabla.columns if c not in ('oaci', 'hora', 'horizonte', 'obs', 'origen')]
     return tabla.dropna(subset=columnas_pronostico, how='all')
 
 

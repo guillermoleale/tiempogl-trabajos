@@ -25,27 +25,72 @@ def test_smn_pasa_la_hora_oficial_a_utc_y_respeta_los_blancos():
 
 
 @pytest.mark.parametrize('parte, esperado', [
-    ('AAXX 21004 87480 12965 60902 10273 20206 30070 40099 50008 60001 81084 333 10333=', (0.0, 6)),
-    ('AAXX 21124 87480 32665 60605 10268 20211 30068 40097 50011 81506 333 10273=', (0.0, 6)),
-    ('AAXX 21014 87480 42965 60502 10256 20214 30077 40106 50009 80004 333 56006=', None),
+    ('AAXX 21004 87480 12965 60902 10273 20206 30070 40099 50008 60001 81084 333 10333=', ('1', {6: 0.0})),
+    ('AAXX 21124 87480 32665 60605 10268 20211 30068 40097 50011 81506 333 10273=', ('3', {})),
+    ('AAXX 21014 87480 42965 60502 10256 20214 30077 40106 50009 80004 333 56006=', ('4', {})),
     ('AAXX 21064 87468 NIL=', None),
-    ('AAXX 21184 87480 12565 60308 10324 20248 30029 40057 57029 60121 81184=', (12.0, 6)),
-    ('AAXX 21184 87480 12565 60308 10324 20248 30029 40057 57029 69941 81184=', (0.4, 6)),
-    ('AAXX 21184 87480 12565 60308 10324 20248 30029 40057 57029 69901 81184=', (0.0, 6)),
-    ('AAXX 21184 87480 22565 60308 10324 20248 333 10330 60071 87070=', (7.0, 6)),
-    ('AAXX 21184 87480 12565 69999 00105 10324 20248 60252 81184=', (25.0, 12)),
+    ('AAXX 21184 87480 12565 60308 10324 20248 30029 40057 57029 60121 81184=', ('1', {6: 12.0})),
+    ('AAXX 21184 87480 12565 60308 10324 20248 30029 40057 57029 69941 81184=', ('1', {6: 0.4})),
+    ('AAXX 21184 87480 12565 60308 10324 20248 30029 40057 57029 69901 81184=', ('1', {6: 0.0})),
+    ('AAXX 21184 87480 22565 60308 10324 20248 333 10330 60071 87070=', ('2', {6: 7.0})),
+    ('AAXX 21184 87480 12565 69999 00105 10324 20248 60252 81184=', ('1', {12: 25.0})),
+    # 12 UTC con iR 0: 24 h en la sección 1 y 6 h en la 3 (parte real de Sauce Viejo).
+    ('AAXX 22124 87371 01362 73609 10247 20232 30040 40061 53001 60464 70196 83689 '
+     '333 10261 20220 56877 69951 83709 84360 86170=', ('0', {6: 0.5, 24: 46.0})),
+    # Marcos Juárez cierra de noche: a las 12 UTC, 12 h en la sección 3.
+    ('AAXX 22124 87467 01970 21403 10244 20226 39926 40057 50011 60544 700// 80005 '
+     '333 1//// 20193 32017 56009 60042 82270=', ('0', {12: 4.0, 24: 54.0})),
 ])
 def test_lluvia_de_un_parte_synop(parte, esperado):
-    hora = datetime(2026, 12, 21, int(parte[7:9]))  # GG de YYGGi
-    assert leer.lluvia_de_parte(parte, hora) == esperado
+    assert leer.lluvia_de_parte(parte) == esperado
 
 
 def test_synop_solo_6_horas_de_las_horas_principales():
     texto = ('87480,2026,12,21,18,00,AAXX 21184 87480 12565 60308 10324 20248 30029 40057 57029 60121 81184=\n'
+             '87480,2026,12,21,19,00,AAXX 21194 87480 42565 60308 10324 20248=\n'
              '87480,2026,12,21,12,00,AAXX 21124 87480 12665 60605 10268 20211 30068 40097 50011 60124 81506=\n'
              '99999,2026,12,21,18,00,AAXX 21184 99999 12565 60308 60121=\n')
-    t = leer.leer_synop(texto)
-    assert t.to_dict('records') == [{'oaci': 'SAAR', 'hora': pd.Timestamp('2026-12-21 18:00'), 'lluvia': 12.0}]
+    t = leer.lluvia_6_horas(leer.leer_synop(texto))
+    # La de las 12 UTC trae solo 24 h y faltan las de 6 h anteriores: queda sin dato.
+    assert t.to_dict('records') == [
+        {'oaci': 'SAAR', 'hora': pd.Timestamp('2026-12-21 18:00'), 'lluvia': 12.0, 'origen': 'grupo'}]
+
+
+def _synop(omm, dia, hora, ir, grupo6):
+    return f'{omm},2026,12,{dia:02d},{hora:02d},00,AAXX {dia:02d}{hora:02d}4 {omm} {ir}2565 60308 10324 {grupo6}='
+
+
+def test_synop_12_utc_con_las_tres_de_6_h_anteriores():
+    lineas = []
+    for omm, g18, g00, g06, g12 in (
+        (87480, '60051', '60021', '60001', '60074'),   # 7 - (5 + 2 + 0) = 0
+        (87371, '60001', '60001', '60001', '60034'),   # 3 - 0 = 3
+        (87374, '60021', '60001', None, '60054'),      # falta la de las 06: sin dato
+        (87548, '60101', '60001', '60001', '60054'),   # 5 - 10, más que el redondeo: no cierra
+        (87467, '60121', '60021', '60001', '60154'),   # 15 - 14: redondeo de mm enteros, vale 1
+        (87468, '60001', '60001', '60001', None),      # iR 3 y las anteriores en 0: vale 0
+        (87497, '60001', '60001', None, None),         # iR 3 sin la de las 06: sin dato, como si lloviera
+    ):
+        lineas.append(_synop(omm, 21, 18, 1, g18))
+        lineas.append(_synop(omm, 22, 0, 1, g00))
+        if g06:
+            lineas.append(_synop(omm, 22, 6, 1, g06))
+        lineas.append(_synop(omm, 22, 12, 1 if g12 else 3, g12 or ''))
+    t = leer.lluvia_6_horas(leer.leer_synop('\n'.join(lineas)))
+    doce = t[t['hora'] == pd.Timestamp('2026-12-22 12:00')].set_index('oaci')
+    assert doce['lluvia'].to_dict() == {'SAAR': 0.0, 'SAAV': 3.0, 'SAOM': 1.0, 'SAFV': 0.0}
+    assert doce['origen'].to_dict() == {'SAAR': 'resta', 'SAAV': 'resta', 'SAOM': 'resta', 'SAFV': 'ir3'}
+
+
+def test_synop_12_utc_con_grupo_de_6_h_tambien_pide_las_anteriores():
+    texto = '\n'.join([
+        _synop(87480, 22, 12, 0, '60244 333 60061'),
+        _synop(87371, 21, 18, 1, '60001'), _synop(87371, 22, 0, 1, '60001'), _synop(87371, 22, 6, 1, '60001'),
+        _synop(87371, 22, 12, 0, '60244 333 60061'),
+    ])
+    t = leer.lluvia_6_horas(leer.leer_synop(texto))
+    doce = t[t['hora'] == pd.Timestamp('2026-12-22 12:00')]
+    assert doce[['oaci', 'lluvia', 'origen']].to_dict('records') == [{'oaci': 'SAAV', 'lluvia': 6.0, 'origen': 'grupo'}]
 
 
 @pytest.mark.parametrize('metar, racha, tormenta', [
@@ -76,7 +121,7 @@ def test_par_calculado_a_mano():
     """Lluvia de 6 h que termina a las 12 UTC, pronosticada 2 días antes, y temperatura de las 12 UTC.
 
     Pronóstico de lluvia de la hora previa, de las 07 a las 12 UTC: 0, 0.5, 1.2, 0, 2.3 y 0.1 mm.
-    Suma a mano: 4.1 mm. El SYNOP de las 12 UTC informa 6 mm en 6 h (grupo 60061).
+    Suma a mano: 4.1 mm. El SYNOP de las 12 UTC informa 6 mm en 6 h (grupo 60061 de la sección 3).
     La temperatura de las 09 hora oficial (12 UTC) es 24.4 °C; el pronóstico, 23.9 °C.
     """
     horas = pd.date_range('2026-12-21 00:00', '2026-12-21 23:00', freq='h')
@@ -89,10 +134,15 @@ def test_par_calculado_a_mano():
     def leer_pronosticos(modelo, oaci):
         return tabla if oaci == 'SAAR' else pd.DataFrame()
 
-    synop = leer.leer_synop('87480,2026,12,21,12,00,AAXX 21124 87480 12665 60605 10268 20211 60061 81506=')
+    synop = leer.lluvia_6_horas(leer.leer_synop(
+        '87480,2026,12,20,18,00,AAXX 20184 87480 12665 60605 10268 60001=\n'
+        '87480,2026,12,21,00,00,AAXX 21004 87480 12665 60605 10268 60001=\n'
+        '87480,2026,12,21,06,00,AAXX 21064 87480 12665 60605 10268 60001=\n'
+        '87480,2026,12,21,12,00,AAXX 21124 87480 02665 60605 10268 20211 60064 81506 333 60061=\n'))
     obs = synop.rename(columns={'lluvia': 'obs'})
     t = pares.armar('lluvia6', obs, ['gfs_global'], leer_pronosticos)
-    fila = t[t['horizonte'] == 2].iloc[0]
+    fila = t[(t['horizonte'] == 2) & (t['hora'] == pd.Timestamp('2026-12-21 12:00'))].iloc[0]
+    assert fila['origen'] == 'grupo'
     assert fila['hora'] == pd.Timestamp('2026-12-21 12:00')
     assert fila['obs'] == 6.0
     assert fila['gfs_global'] == pytest.approx(4.1, abs=1e-5)

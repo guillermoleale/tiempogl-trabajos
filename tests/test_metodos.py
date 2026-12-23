@@ -61,3 +61,23 @@ def test_compuerta_pide_ganar_en_todos_los_pliegues():
     fila = evaluar.compuerta(resultados).iloc[0]
     assert not fila['pasa'] and fila['pliegues_ganados'] == 1
     assert fila['mejora_minima'] == pytest.approx(-0.05)
+
+
+def test_compuerta_cuenta_como_perdido_el_pliegue_sin_resultado():
+    resultados = pd.DataFrame([
+        {'variable': 'viento', 'horizonte': 3, 'mes': '2025-01', 'metodo': 'mejor_solo', 'error': 2.0},
+        {'variable': 'viento', 'horizonte': 3, 'mes': '2025-02', 'metodo': 'mejor_solo', 'error': 2.0},
+        {'variable': 'viento', 'horizonte': 3, 'mes': '2025-01', 'metodo': 'regresion', 'error': 1.0},
+    ])
+    fila = evaluar.compuerta(resultados).iloc[0]
+    assert (fila['pliegues'], fila['pliegues_ganados'], fila['pasa']) == (2, 1, False)
+
+
+def test_errores_por_modelo_y_por_hora():
+    horas = pd.to_datetime(['2026-01-01 00:00', '2026-01-01 12:00', '2026-01-02 12:00'])
+    t = pd.DataFrame({'oaci': 'SAAR', 'hora': horas,
+                      'horizonte': 1, 'obs': [20.0, 30.0, 28.0], 'gfs_global': [21.0, 27.0, 27.0]})
+    total = evaluar.errores_por_modelo(t, 'temperatura', 1).iloc[0]
+    assert (total['n'], total['ema'], total['sesgo']) == (3, pytest.approx(5 / 3), pytest.approx(-1.0))
+    hora = evaluar.errores_por_modelo(t, 'temperatura', 1, por_hora=True).set_index('hora_utc')
+    assert hora.loc[12, 'ema'] == 2.0 and hora.loc[12, 'sesgo'] == -2.0 and hora.loc[0, 'sesgo'] == 1.0

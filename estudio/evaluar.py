@@ -42,7 +42,7 @@ class Pliegue:
 
 
 def modelos_de(tabla: pd.DataFrame) -> list[str]:
-    return [c for c in tabla.columns if c not in ('oaci', 'hora', 'horizonte', 'obs') and ':' not in c]
+    return [c for c in tabla.columns if c not in ('oaci', 'hora', 'horizonte', 'obs', 'origen') and ':' not in c]
 
 
 def columnas(modelos: list[str], variable: str) -> list[str]:
@@ -125,15 +125,16 @@ def compuerta(resultados: pd.DataFrame) -> pd.DataFrame:
             if metodo == 'mejor_solo':
                 continue
             serie = grupo[grupo['metodo'] == metodo].set_index('mes')['error']
-            meses = base.index.intersection(serie.index)
-            if not len(meses):
+            if not len(base) or not len(serie):
                 continue
-            mejora = 1 - serie[meses] / base[meses]
+            # Un pliegue sin resultado del método cuenta como perdido.
+            mejora = 1 - serie.reindex(base.index) / base
+            ganados = int((mejora > 0).sum())
             filas.append({
-                'variable': variable, 'horizonte': horizonte, 'metodo': metodo, 'pliegues': len(meses),
-                'pliegues_ganados': int((mejora > 0).sum()), 'pasa': bool((mejora > 0).all()),
+                'variable': variable, 'horizonte': horizonte, 'metodo': metodo, 'pliegues': len(base),
+                'pliegues_ganados': ganados, 'pasa': ganados == len(base),
                 'mejora_media': float(mejora.mean()), 'mejora_minima': float(mejora.min()),
-                'desde': meses.min(), 'hasta': meses.max(),
+                'desde': base.index.min(), 'hasta': base.index.max(),
             })
     tabla = pd.DataFrame(filas)
     if tabla.empty:
@@ -145,15 +146,23 @@ def compuerta(resultados: pd.DataFrame) -> pd.DataFrame:
     return tabla
 
 
-def errores_por_modelo(tabla: pd.DataFrame, variable: str, horizonte: int) -> pd.DataFrame:
-    """Error y sesgo de cada modelo sin tocar, sobre todos sus pares (solo continuas)."""
+def errores_por_modelo(tabla: pd.DataFrame, variable: str, horizonte: int, por_hora: bool = False) -> pd.DataFrame:
+    """Error absoluto medio y sesgo (pronóstico menos observado) de cada modelo sin tocar.
+
+    Sobre todos los pares de cada modelo, o por hora UTC del día si `por_hora`.
+    """
     filas = []
     for m in modelos_de(tabla):
         t = tabla.dropna(subset=['obs', m])
         if t.empty:
             continue
-        dif = t[m].to_numpy(dtype=float) - t['obs'].to_numpy(dtype=float)
-        filas.append({'variable': variable, 'horizonte': horizonte, 'modelo': m, 'n': len(t),
-                      'ema': float(np.mean(np.abs(dif))), 'sesgo': float(np.mean(dif)),
-                      'desde': t['hora'].min().strftime('%Y-%m-%d'), 'hasta': t['hora'].max().strftime('%Y-%m-%d')})
+        grupos = t.groupby(t['hora'].dt.hour) if por_hora else [(None, t)]
+        for hora, g in grupos:
+            dif = g[m].to_numpy(dtype=float) - g['obs'].to_numpy(dtype=float)
+            fila = {'variable': variable, 'horizonte': horizonte, 'modelo': m, 'n': len(g),
+                    'ema': float(np.mean(np.abs(dif))), 'sesgo': float(np.mean(dif)),
+                    'desde': g['hora'].min().strftime('%Y-%m-%d'), 'hasta': g['hora'].max().strftime('%Y-%m-%d')}
+            if por_hora:
+                fila = {'hora_utc': int(hora), **fila}
+            filas.append(fila)
     return pd.DataFrame(filas)

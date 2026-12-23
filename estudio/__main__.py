@@ -17,6 +17,7 @@ import pandas as pd
 from . import evaluar, local, pares
 
 RESULTADOS = Path(__file__).resolve().parent.parent / 'resultados' / 'etapa-a'
+SIN_RESTA = 'lluvia6_sin_resta'
 
 
 def carpeta_pares() -> Path:
@@ -25,19 +26,26 @@ def carpeta_pares() -> Path:
 
 def correr_evaluacion() -> None:
     RESULTADOS.mkdir(parents=True, exist_ok=True)
-    todos, por_modelo = [], []
+    todos, por_modelo, por_hora = [], [], []
     for variable in pares.VARIABLES:
         tabla = pd.read_parquet(carpeta_pares() / f'{variable}.parquet')
         for horizonte in range(1, 8):
             parte = tabla[tabla['horizonte'] == horizonte]
             todos.append(evaluar.evaluar(parte, variable, horizonte))
-            if variable in evaluar.CONTINUAS:
+            if variable == 'lluvia6':
+                # La misma lluvia sin las ventanas de las 12 UTC calculadas por resta.
+                sin_resta = evaluar.evaluar(parte[parte['origen'] != 'resta'], variable, horizonte)
+                todos.append(sin_resta.assign(variable=SIN_RESTA))
+            if variable in evaluar.CONTINUAS or variable == 'lluvia6':
                 por_modelo.append(evaluar.errores_por_modelo(parte, variable, horizonte))
+                por_hora.append(evaluar.errores_por_modelo(parte, variable, horizonte, por_hora=True))
             print(f'{variable} día {horizonte}: listo', flush=True)
     resultados = pd.concat(todos, ignore_index=True)
     resultados.to_csv(RESULTADOS / 'pliegues.csv', index=False, float_format='%.5g')
     evaluar.compuerta(resultados).to_csv(RESULTADOS / 'compuerta.csv', index=False, float_format='%.4g')
     pd.concat(por_modelo, ignore_index=True).to_csv(RESULTADOS / 'modelos.csv', index=False, float_format='%.4g')
+    pd.concat(por_hora, ignore_index=True).to_csv(RESULTADOS / 'modelos-por-hora.csv', index=False,
+                                                  float_format='%.4g')
 
 
 def main(argumentos: list[str]) -> None:
