@@ -26,6 +26,7 @@ jobs:
           python-version-file: .python-version
       - run: python -m trabajos.pasado
         env:
+          PYTHONUNBUFFERED: '1'
           R2_CUENTA: ${{ secrets.R2_CUENTA }}
           R2_CLAVE_ID: ${{ secrets.R2_CLAVE_ID }}
           R2_SECRETO: ${{ secrets.R2_SECRETO }}

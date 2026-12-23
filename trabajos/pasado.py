@@ -61,6 +61,8 @@ PAUSA_IEM_S = 2.0
 # Open-Meteo va primero: es lo que tiene límite por día. Las observaciones siguen
 # hasta este tiempo, para terminar antes del límite de 55 min del flujo.
 TIEMPO_CORRIDA_S = 45 * 60
+# Un pedido de un año puede tardar 3 min: no se empieza otro después de este tiempo.
+TIEMPO_OPEN_METEO_S = 40 * 60
 ESPERA_OPEN_METEO_S = 180
 
 
@@ -212,23 +214,22 @@ def correr() -> None:
     disponible = presupuesto(usado)
     print(f'open-meteo: {usado:.0f} llamadas usadas hoy, {disponible:.0f} disponibles en esta corrida')
     gastado = 0.0
-    try:
-        for pedido in pendientes['open-meteo']:
-            if gastado + pedido.costo > disponible:
-                break
-            gastado += pedido.costo
-            try:
-                bajar(cred, pedido)
-            except urllib.error.HTTPError as e:
-                if e.code == 429:
-                    print('open-meteo respondió 429: la corrida para acá')
-                    break
-                print(f'{pedido.clave}: HTTP {e.code} {e.read()[:200]!r}')
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-                print(f'{pedido.clave}: {e}, queda para otra corrida')
-            time.sleep(pedido.costo * 60 / LLAMADAS_POR_MINUTO)
-    finally:
+    for pedido in pendientes['open-meteo']:
+        if gastado + pedido.costo > disponible or time.monotonic() - inicio > TIEMPO_OPEN_METEO_S:
+            break
+        # Se anota antes de pedir: si la corrida se corta, el consumo ya quedó escrito.
+        gastado += pedido.costo
         anotar_consumo(cred, hoy, usado + gastado)
+        try:
+            bajar(cred, pedido)
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                print('open-meteo respondió 429: la corrida para acá', flush=True)
+                break
+            print(f'{pedido.clave}: HTTP {e.code} {e.read()[:200]!r}', flush=True)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            print(f'{pedido.clave}: {e}, queda para otra corrida', flush=True)
+        time.sleep(pedido.costo * 60 / LLAMADAS_POR_MINUTO)
     print(f'open-meteo: {gastado:.0f} llamadas en esta corrida', flush=True)
 
     # Después, las observaciones, mientras quede tiempo en la corrida.
