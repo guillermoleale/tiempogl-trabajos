@@ -1,0 +1,35 @@
+# Publica en R2 la última corrida completa del WRF del SMN.
+# Las corridas son de 00, 06, 12 y 18 UTC y llegan al bucket de 2 h 25 min a
+# 2 h 45 min después: se revisa cada media hora entre las 2 y las 5 h de cada una.
+# Si una corrida llega más tarde, la toma la revisión de la corrida siguiente.
+# Las credenciales de R2 están en los secretos del repositorio, nunca en el código.
+name: WRF del SMN
+
+on:
+  schedule:
+    - cron: '15,45 2-4,8-10,14-16,20-22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wrf
+  cancel-in-progress: false
+
+jobs:
+  wrf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m trabajos.wrf
+        env:
+          R2_CUENTA: ${{ secrets.R2_CUENTA }}
+          R2_CLAVE_ID: ${{ secrets.R2_CLAVE_ID }}
+          R2_SECRETO: ${{ secrets.R2_SECRETO }}
