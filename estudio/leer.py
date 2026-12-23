@@ -139,8 +139,10 @@ def lluvia_6_horas(synop: pd.DataFrame) -> pd.DataFrame:
     - `grupo`: el parte trae el grupo de 6 h.
     - `ir3`: iR es 3, no llovió en el período (de 6 h o más): vale 0.
     - `resta`: a las 12 UTC, si el parte solo trae la de 24 h, la de 6 h es esa menos las
-      de 6 h de las 18, 00 y 06 UTC anteriores. Si la resta da negativa por más de lo que
-      explica el redondeo del código RRR, los partes no cierran y la ventana queda sin dato.
+      de 6 h de las 18, 00 y 06 UTC anteriores. Si la resta cabe en el redondeo del código
+      RRR, vale 0: en la región, que falte el grupo de 6 h quiere decir que no llovió en esas
+      6 h. Si da negativa por más que el redondeo, los partes no cierran y la ventana queda
+      sin dato.
 
     La ventana de las 12 UTC cuenta solo si están las tres de 6 h anteriores, llueva o no.
     Así las estaciones que no informan a las 06 UTC no dejan solo los días secos.
@@ -165,7 +167,7 @@ def lluvia_6_horas(synop: pd.DataFrame) -> pd.DataFrame:
             resto = total - sum(antes)
             redondeo = sum(_resolucion(x) for x in (total, *antes))
             if resto >= -redondeo:
-                t.at[i, 'lluvia'] = round(max(resto, 0.0), 1)
+                t.at[i, 'lluvia'] = round(resto, 1) if resto > redondeo else 0.0
                 t.at[i, 'origen'] = 'resta'
     return t.loc[t['lluvia'].notna(), ['oaci', 'hora', 'lluvia', 'origen']].reset_index(drop=True)
 
@@ -175,8 +177,15 @@ TORMENTA = re.compile(r'^(?:\+|-)?(?:VC)?TS[A-Z]*$|^RE(?:\+|-)?TS[A-Z]*$')
 
 
 def datos_metar(metar: str) -> tuple[float, bool]:
-    """Ráfaga (km/h, NaN si no informa) y si hay tormenta (TS, VCTS o RETS) en un METAR."""
-    cuerpo = metar.split(' RMK')[0].split()
+    """Ráfaga (km/h, NaN si no informa) y si hay tormenta (TS, VCTS o RETS) en un METAR.
+
+    Se lee solo lo observado: se corta en RMK y en el pronóstico de tendencia (TEMPO, BECMG, NOSIG).
+    """
+    cuerpo = []
+    for token in metar.split():
+        if token in ('RMK', 'TEMPO', 'BECMG', 'NOSIG'):
+            break
+        cuerpo.append(token)
     racha = np.nan
     tormenta = False
     for token in cuerpo[2:]:

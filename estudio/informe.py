@@ -80,10 +80,12 @@ def resumen_compuerta(puerta: pd.DataFrame) -> str:
                               f'{periodo}; {nota}'.rstrip('; ')])
             else:
                 f = g.sort_values(['pliegues_ganados', 'mejora_media'], ascending=False).iloc[0]
+                sin = int(f.get('sin_resultado', 0) or 0)
                 filas.append([NOMBRE_VARIABLE[variable], str(dia), str(n), 'ninguno',
                               porcentaje(f['mejora_media']), porcentaje(f['mejora_minima']),
                               f"{periodo}; el más cerca: {NOMBRE_METODO[f['metodo']]}, "
-                              f"ganó {int(f['pliegues_ganados'])} de {n}"])
+                              f"ganó {int(f['pliegues_ganados'])} de {n}"
+                              + (f', sin resultado en {sin}' if sin else '')])
     return tabla(['Variable', 'Día', 'Meses de prueba', 'Método que pasa', 'Mejora media', 'Mejora mínima',
                   'Período y notas'], filas)
 
@@ -147,7 +149,9 @@ def escribir(carpeta: Path) -> Path:
         partes += [f'## Error de cada modelo: {variable}', 'EMA (sesgo), pronóstico menos observado.',
                    errores_modelos(modelos, variable)]
     for variable in evaluar.EVENTOS:
-        partes += [f'## Brier medio de los meses de prueba: {variable}', brier_eventos(pliegues, variable)]
+        partes += [f'## Brier medio de los meses de prueba: {variable}',
+                   'Promedio simple de los meses. Climatología y métodos, de todos los meses; cada modelo '
+                   'calibrado, solo de los meses en que entró.', brier_eventos(pliegues, variable)]
     for variable in ('temperatura', 'viento'):
         for dia in (1, 5):
             partes += [f'## Sesgo por hora UTC: {variable}, día {dia}', por_hora(horas, variable, dia)]

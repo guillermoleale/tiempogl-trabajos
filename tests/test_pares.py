@@ -64,10 +64,10 @@ def test_synop_12_utc_con_las_tres_de_6_h_anteriores():
     lineas = []
     for omm, g18, g00, g06, g12 in (
         (87480, '60051', '60021', '60001', '60074'),   # 7 - (5 + 2 + 0) = 0
-        (87371, '60001', '60001', '60001', '60034'),   # 3 - 0 = 3
-        (87374, '60021', '60001', None, '60054'),      # falta la de las 06: sin dato
-        (87548, '60101', '60001', '60001', '60054'),   # 5 - 10, más que el redondeo: no cierra
-        (87467, '60121', '60021', '60001', '60154'),   # 15 - 14: redondeo de mm enteros, vale 1
+        (87371, '60001', '60001', '60001', '60034'),   # 3 - 0, más que el redondeo: vale 3
+        (87548, '60021', '60001', None, '60054'),      # falta la de las 06: sin dato
+        (87374, '60101', '60001', '60001', '60054'),   # 5 - 10, más que el redondeo: no cierra
+        (87467, '60121', '60021', '60001', '60154'),   # 15 - 14 cabe en el redondeo: vale 0
         (87468, '60001', '60001', '60001', None),      # iR 3 y las anteriores en 0: vale 0
         (87497, '60001', '60001', None, None),         # iR 3 sin la de las 06: sin dato, como si lloviera
     ):
@@ -78,7 +78,7 @@ def test_synop_12_utc_con_las_tres_de_6_h_anteriores():
         lineas.append(_synop(omm, 22, 12, 1 if g12 else 3, g12 or ''))
     t = leer.lluvia_6_horas(leer.leer_synop('\n'.join(lineas)))
     doce = t[t['hora'] == pd.Timestamp('2026-12-22 12:00')].set_index('oaci')
-    assert doce['lluvia'].to_dict() == {'SAAR': 0.0, 'SAAV': 3.0, 'SAOM': 1.0, 'SAFV': 0.0}
+    assert doce['lluvia'].to_dict() == {'SAAR': 0.0, 'SAAV': 3.0, 'SAOM': 0.0, 'SAFV': 0.0}
     assert doce['origen'].to_dict() == {'SAAR': 'resta', 'SAAV': 'resta', 'SAOM': 'resta', 'SAFV': 'ir3'}
 
 
@@ -100,6 +100,8 @@ def test_synop_12_utc_con_grupo_de_6_h_tambien_pide_las_anteriores():
     ('SAAV 210000Z 15005KT 9999 FEW040TCU BKN200 29/23 Q1010', None, False),
     ('SAAV 210000Z 15005KT 9999 VCTS 29/23 Q1010', None, True),
     ('SAAV 210000Z 15010G20MPS 9999 29/23 Q1010 RMK TS AL NORTE', 72.0, False),
+    # Lo que viene después de TEMPO o BECMG es pronóstico, no observación.
+    ('SAAR 220000Z 18014G40KT 9999 SCT040 28/22 Q1003 TEMPO 18015G28KT TSRA', 40 * 1.852, False),
 ])
 def test_metar(metar, racha, tormenta):
     r, t = leer.datos_metar(metar)
@@ -108,11 +110,14 @@ def test_metar(metar, racha, tormenta):
 
 
 def test_ventanas_metar():
-    horas = [datetime(2026, 12, 21, h, m) for h, m in ((1, 0), (2, 0), (3, 0), (4, 0), (5, 30), (6, 0), (7, 0))]
-    metar = pd.DataFrame({'oaci': 'SAAR', 'hora': horas, 'racha': [np.nan, 40, np.nan, np.nan, 55, np.nan, 90],
-                          'tormenta': [False, False, False, True, False, False, False]})
+    horas = [datetime(2026, 12, 21, h, m) for h, m in ((1, 0), (2, 0), (3, 0), (4, 0), (5, 30), (6, 0), (7, 0),
+                                                         (13, 0), (13, 10), (13, 20), (13, 30), (13, 40))]
+    metar = pd.DataFrame({'oaci': 'SAAR', 'hora': horas,
+                          'racha': [np.nan, 40, np.nan, np.nan, 55, np.nan, 90, 60, 70, 80, 60, 50],
+                          'tormenta': [False, False, False, True, False, False, False, True, True, True, True, True]})
     v = pares.ventanas_metar(metar)
-    # La ventana (00, 06] tiene 6 partes; la de (06, 12], uno solo: no cuenta.
+    # La ventana (00, 06] tiene partes en 6 horas; la de (06, 12], en una sola: no cuenta. La de
+    # (12, 18] tiene 5 partes, pero todos de la misma hora: tampoco cuenta.
     assert v.to_dict('records') == [
         {'oaci': 'SAAR', 'hora': pd.Timestamp('2026-12-21 06:00'), 'racha': 55.0, 'tormenta': 1.0}]
 

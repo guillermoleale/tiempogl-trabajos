@@ -141,6 +141,8 @@ def compuerta(resultados: pd.DataFrame) -> pd.DataFrame:
             filas.append({
                 'variable': variable, 'horizonte': horizonte, 'metodo': metodo, 'pliegues': len(base),
                 'pliegues_ganados': ganados, 'pasa': ganados == len(base),
+                # La mejora media y la mínima son de los meses con resultado del método.
+                'sin_resultado': int(mejora.isna().sum()),
                 'mejora_media': float(mejora.mean()), 'mejora_minima': float(mejora.min()),
                 'desde': base.index.min(), 'hasta': base.index.max(),
             })

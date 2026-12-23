@@ -14,7 +14,7 @@ el fin de la ventana (t-6 h, t].
 | tormenta6 | METAR, 1 si algún parte de la ventana informa tormenta (TS, VCTS o RETS) | máximo de `cape` de las 6 horas, si el modelo la trae; suma de lluvia en `{modelo}:lluvia` |
 
 En lluvia6, `origen` dice de dónde sale lo observado (ver `leer.lluvia_6_horas`).
-Las ventanas METAR cuentan solo si tienen al menos METAR_MINIMOS partes. Todas las
+Las ventanas METAR cuentan solo si tienen partes en al menos METAR_MINIMOS horas distintas. Todas las
 horas de una ventana tienen que tener pronóstico; si falta una, ese modelo queda vacío.
 """
 
@@ -58,9 +58,10 @@ def ventanas_metar(metar: pd.DataFrame) -> pd.DataFrame:
     # (uno de las 06:00 justo cae en la que termina a las 06:00).
     fin = m['hora'].dt.ceil(f'{VENTANA}h')
     m['fin'] = fin
+    m['hora_entera'] = m['hora'].dt.floor('h')
     g = m.groupby(['oaci', 'fin'])
     tabla = pd.DataFrame({
-        'partes': g.size(),
+        'partes': g['hora_entera'].nunique(),  # horas con parte: los SPECI de una misma hora cuentan una vez
         'racha': g['racha'].max().fillna(0.0),
         'tormenta': g['tormenta'].any().astype(float),
     }).reset_index().rename(columns={'fin': 'hora'})
