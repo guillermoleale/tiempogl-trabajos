@@ -1,0 +1,31 @@
+# Fase 8, etapa A: baja el pasado desde 2024 a tiempogl-crudo, en tandas de una hora.
+# Retoma donde quedó y respeta los límites del plan gratuito de Open-Meteo.
+# Se borra cuando termina la bajada.
+name: Bajada del pasado
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pasado
+  cancel-in-progress: false
+
+jobs:
+  pasado:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - run: python -m trabajos.pasado
+        env:
+          R2_CUENTA: ${{ secrets.R2_CUENTA }}
+          R2_CLAVE_ID: ${{ secrets.R2_CLAVE_ID }}
+          R2_SECRETO: ${{ secrets.R2_SECRETO }}

@@ -4,12 +4,16 @@ Trabajos programados del [Mapa del tiempo](https://tiempo.guillermoleale.com) ([
 
 El sitio es estático y no tiene backend. Estos trabajos corren en GitHub Actions, leen fuentes abiertas, arman archivos chicos y los publican en un bucket de Cloudflare R2. El sitio solo los lee desde `https://datos-tiempo.guillermoleale.com`.
 
+Desde la Fase 8, otros trabajos guardan datos de pronósticos y observaciones en un segundo bucket, `tiempogl-crudo`, privado y sin dominio público, para medir cuánto acierta cada modelo.
+
 ## Trabajos
 
 | Trabajo | Cada cuánto | Fuente | Qué publica |
 |---|---|---|---|
 | Rayos (`trabajos/rayos.py`) | 10 min | GLM de GOES-19, NOAA (`noaa-goes19`, `GLM-L2-LCFA`) | `rayos/AAAAMMDDTHHMMZ.json` por ventana de 10 min y el índice `rayos/ultimo.json` |
 | WRF (`trabajos/wrf.py`) | media hora, de 2 a 5 h después de cada corrida | WRF determinístico 4 km del SMN (`smn-ar-wrf`) | `wrf/AAAA/MM/DD/HHMMZ/AAAA-MM-DDTHHMM/{variable}.gz` por hora y variable, y el índice `wrf/ultimo.json` |
+| Archivo crudo (`trabajos/archivo.py`) | 6 h | Rayos publicados, SMN, OGIMET, IEM y Open-Meteo | En `tiempogl-crudo`: rayos a menos de 100 km de las estaciones, observaciones de cada día, la corrida de GFS de las 00 UTC y la probabilidad de lluvia de ECMWF |
+| Bajada del pasado (`trabajos/pasado.py`) | 1 h, hasta terminar | Open-Meteo (pronósticos pasados), SMN, OGIMET e IEM | En `tiempogl-crudo`: pronósticos de 1 a 7 días y observaciones desde el 01/02/2024 |
 
 ### Rayos
 
@@ -25,13 +29,30 @@ Cada archivo trae la grilla original del SMN, sin reproyectar, interpolar ni pro
 
 Datos del Servicio Meteorológico Nacional, bajo licencia CC BY 2.5 AR. Estos archivos son una copia reempaquetada: no son el dato original del SMN.
 
+### Archivo crudo (Fase 8)
+
+Lo crudo es lo bajado de cada fuente tal como vino, comprimido con gzip, con la URL pedida y la hora de bajada en los metadatos del objeto. No se reescribe nunca. Las estaciones son las 7 de la región que lista `trabajos/estaciones.py`, con número OMM y código OACI de la lista de estaciones del SMN.
+
+- `open-meteo/anteriores/{modelo}/{OACI}/{desde}_{hasta}.json.gz`: lo que cada modelo pronosticaba de 1 a 7 días antes (`*_previous_dayN`), hora por hora. Temperatura, lluvia y viento en las 7 estaciones; ráfagas y CAPE además en Rosario y Sauce Viejo, las únicas con METAR las 24 horas. Celda más cercana, sin corregir por altura (`elevation=nan`, `cell_selection=nearest`), como el panel del sitio.
+- `open-meteo/gfs/AAAA/MM/DD/00Z.json.gz`: la corrida entera de GFS de las 00 UTC, de 16 días.
+- `open-meteo/probabilidad/AAAA/MM/DD/HHMMZ.json.gz`: la probabilidad de lluvia de ECMWF que muestra el sitio, con los metadatos de la corrida del ensamble en `-meta.json.gz`.
+- `smn/datohorario/AAAA/datohorarioAAAAMMDD.txt.gz`: el dato horario del SMN de cada día, en hora oficial argentina.
+- `ogimet/synop/{OMM}/AAAA-MM.txt.gz` (por mes, del pasado) y `ogimet/synop/{OMM}/diario/AAAA-MM-DD.txt.gz` (por día, desde el archivador): partes SYNOP.
+- `iem/metar/AAAA.csv.gz` (por año) e `iem/metar/diario/AAAA-MM-DD.csv.gz` (por día): partes METAR.
+- `rayos/AAAA/MM/DD/HHMMZ.json.gz`: cada ventana de rayos publicada, con solo los rayos a menos de 100 km de alguna estación.
+- `control/open-meteo/AAAA-MM-DD.json.gz`: llamadas a Open-Meteo que hizo la bajada del pasado ese día UTC. Es lo único que se reescribe.
+
+La bajada del pasado pide como mucho 2.500 llamadas por corrida y 9.000 por día UTC a Open-Meteo, a no más de 400 por minuto, y para si recibe un 429. El plan gratuito pide menos de 10.000 por día, 5.000 por hora y 600 por minuto.
+
+Licencias: Open-Meteo, CC BY 4.0. SMN, CC BY 2.5 AR; los partes SYNOP de OGIMET son de los servicios de cada país, acá el SMN. IEM, dominio público.
+
 ## Reglas
 
 - Ninguna URL de fuente fuera de `trabajos/fuentes.py`.
-- Sin claves en el código. Las credenciales de R2 (`R2_CUENTA`, `R2_CLAVE_ID`, `R2_SECRETO`) están en los secretos del repositorio. La clave solo puede leer y escribir en el bucket `tiempogl`.
+- Sin claves en el código. Las credenciales de R2 (`R2_CUENTA`, `R2_CLAVE_ID`, `R2_SECRETO`) están en los secretos del repositorio. La clave solo puede leer y escribir en los buckets `tiempogl` y `tiempogl-crudo`.
 - No se generan ni se corrigen datos: se recortan y se ordenan.
 - Horas en UTC.
-- R2 borra solo lo viejo: `rayos/` a 1 día y `wrf/` a 3 días.
+- R2 borra solo lo viejo: `rayos/` a 1 día y `wrf/` a 3 días. En `tiempogl-crudo` no se borra nada.
 
 ## Pruebas
 
