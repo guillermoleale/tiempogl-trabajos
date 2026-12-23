@@ -7,8 +7,22 @@ GLM_PRODUCTO = 'GLM-L2-LCFA'
 # Pronóstico WRF del SMN, datos abiertos en AWS. Sin key.
 WRF_BUCKET = 'https://smn-ar-wrf.s3.amazonaws.com'
 
+# Pronósticos pasados y corridas enteras de Open-Meteo. Sin key; datos bajo CC BY 4.0.
+OPEN_METEO_ANTERIORES = 'https://previous-runs-api.open-meteo.com/v1/forecast'
+OPEN_METEO_CORRIDA = 'https://single-runs-api.open-meteo.com/v1/forecast'
+OPEN_METEO_PRONOSTICO = 'https://api.open-meteo.com/v1/forecast'
+OPEN_METEO_DATOS = 'https://api.open-meteo.com/data'
+
+# Observaciones. SMN: dato horario de sus estaciones (CC BY 2.5 AR). OGIMET: partes
+# SYNOP. IEM: archivo de partes METAR (dominio público).
+SMN_DATOS_ABIERTOS = 'https://ssl.smn.gob.ar/dpd/descarga_opendata.php'
+OGIMET_SYNOP = 'https://www.ogimet.com/cgi-bin/getsynop'
+IEM_METAR = 'https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py'
+
 # Destino: bucket R2 «tiempogl», que el sitio lee por su dominio propio.
 R2_BUCKET = 'tiempogl'
+# Archivo crudo de la Fase 8: bucket R2 privado, sin dominio público.
+R2_BUCKET_CRUDO = 'tiempogl-crudo'
 DESTINO_PUBLICO = 'https://datos-tiempo.guillermoleale.com'
 
 

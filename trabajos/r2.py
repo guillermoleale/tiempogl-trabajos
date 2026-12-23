@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import html
 import os
+import re
 import urllib.error
 import urllib.parse
 from dataclasses import dataclass
@@ -77,21 +79,26 @@ class Credenciales:
         return Credenciales(os.environ['R2_CUENTA'], os.environ['R2_CLAVE_ID'], os.environ['R2_SECRETO'])
 
 
-def _url(cred: Credenciales, clave: str) -> str:
-    return f'{fuentes.endpoint_r2(cred.cuenta)}/{fuentes.R2_BUCKET}/{urllib.parse.quote(clave)}'
+def _url(cred: Credenciales, clave: str, bucket: str) -> str:
+    return f'{fuentes.endpoint_r2(cred.cuenta)}/{bucket}/{urllib.parse.quote(clave)}'
 
 
-def subir(cred: Credenciales, clave: str, cuerpo: bytes, tipo: str, cache: str) -> None:
-    """Escribe un objeto en el bucket. `cache` es la cabecera Cache-Control con que se sirve."""
-    url = _url(cred, clave)
-    enc = firmar('PUT', url, cuerpo, {'Content-Type': tipo, 'Cache-Control': cache},
-                 cred.clave_id, cred.secreto, datetime.now(timezone.utc))
+def subir(cred: Credenciales, clave: str, cuerpo: bytes, tipo: str, cache: str,
+          bucket: str = fuentes.R2_BUCKET, metadatos: dict[str, str] | None = None) -> None:
+    """Escribe un objeto en el bucket. `cache` es la cabecera Cache-Control con que se sirve.
+
+    `metadatos` se guardan con el objeto como `x-amz-meta-*`; los valores tienen que ser ASCII.
+    """
+    url = _url(cred, clave, bucket)
+    encabezados = {'Content-Type': tipo, 'Cache-Control': cache}
+    encabezados.update({f'x-amz-meta-{k}': v for k, v in (metadatos or {}).items()})
+    enc = firmar('PUT', url, cuerpo, encabezados, cred.clave_id, cred.secreto, datetime.now(timezone.utc))
     red.pedir(url, 'PUT', cuerpo, enc)
 
 
-def leer(cred: Credenciales, clave: str) -> bytes | None:
+def leer(cred: Credenciales, clave: str, bucket: str = fuentes.R2_BUCKET) -> bytes | None:
     """Lee un objeto del bucket sin pasar por el caché del dominio público. None si no existe."""
-    url = _url(cred, clave)
+    url = _url(cred, clave, bucket)
     enc = firmar('GET', url, b'', {}, cred.clave_id, cred.secreto, datetime.now(timezone.utc))
     try:
         return red.pedir(url, 'GET', None, enc)
@@ -99,3 +106,22 @@ def leer(cred: Credenciales, clave: str) -> bytes | None:
         if e.code == 404:
             return None
         raise
+
+
+def listar(cred: Credenciales, prefijo: str, bucket: str = fuentes.R2_BUCKET) -> list[str]:
+    """Claves bajo un prefijo, en orden, con la API S3 firmada (ListObjectsV2)."""
+    claves: list[str] = []
+    token: str | None = None
+    base = f'{fuentes.endpoint_r2(cred.cuenta)}/{bucket}'
+    while True:
+        params = {'list-type': '2', 'prefix': prefijo}
+        if token:
+            params['continuation-token'] = token
+        url = f'{base}?{urllib.parse.urlencode(params)}'
+        enc = firmar('GET', url, b'', {}, cred.clave_id, cred.secreto, datetime.now(timezone.utc))
+        xml = red.pedir(url, 'GET', None, enc).decode()
+        claves += [html.unescape(c) for c in re.findall(r'<Key>([^<]*)</Key>', xml)]
+        siguiente = re.search(r'<NextContinuationToken>([^<]*)</NextContinuationToken>', xml)
+        if '<IsTruncated>true</IsTruncated>' not in xml or not siguiente:
+            return claves
+        token = html.unescape(siguiente.group(1))

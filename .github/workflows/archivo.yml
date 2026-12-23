@@ -1,0 +1,32 @@
+# Fase 8: guarda cada 6 horas en el bucket privado tiempogl-crudo lo que después no
+# se recupera: rayos cerca de las estaciones, observaciones del día, la corrida entera
+# de GFS y la probabilidad de lluvia de ECMWF.
+# Las credenciales de R2 están en los secretos del repositorio, nunca en el código.
+name: Archivo crudo
+
+on:
+  schedule:
+    - cron: '40 0,6,12,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archivo
+  cancel-in-progress: false
+
+jobs:
+  archivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - run: python -m trabajos.archivo
+        env:
+          R2_CUENTA: ${{ secrets.R2_CUENTA }}
+          R2_CLAVE_ID: ${{ secrets.R2_CLAVE_ID }}
+          R2_SECRETO: ${{ secrets.R2_SECRETO }}
