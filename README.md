@@ -46,6 +46,14 @@ La bajada del pasado pide como mucho 2.500 llamadas por corrida y 9.000 por día
 
 Licencias: Open-Meteo, CC BY 4.0. SMN, CC BY 2.5 AR; los partes SYNOP de OGIMET son de los servicios de cada país, acá el SMN. IEM, dominio público.
 
+### Estudio (Fase 8, etapa A)
+
+La carpeta `estudio/` no es un trabajo programado: corre a mano, en una computadora, sobre una copia local de `tiempogl-crudo`. Mide cuánto acierta cada modelo en las estaciones. No publica nada: sus resultados van al informe de la etapa A, en el repositorio del sitio. Necesita `requirements-estudio.txt`.
+
+- `estudio/local.py`: la copia local de lo crudo, en la carpeta de `CRUDO_LOCAL` o en `~/.cache/tiempogl-crudo`. Baja solo lo que falta.
+- `estudio/leer.py`: lee el dato horario del SMN (pasa la hora oficial a UTC), la lluvia de 6 h de los partes SYNOP y las ráfagas y tormentas de los METAR.
+- `estudio/pares.py`: arma los pares de pronóstico y observación, una tabla por variable, con las horas en UTC. La lluvia del pronóstico se suma en las mismas ventanas de 6 h del SYNOP.
+
 ## Reglas
 
 - Ninguna URL de fuente fuera de `trabajos/fuentes.py`.
@@ -57,7 +65,7 @@ Licencias: Open-Meteo, CC BY 4.0. SMN, CC BY 2.5 AR; los partes SYNOP de OGIMET 
 ## Pruebas
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-estudio.txt
 python -m pytest            # sin red
 python -m pytest -m red     # compara lo publicado con los archivos del GLM y del SMN
 ```

@@ -1,0 +1,5 @@
+# Solo para el estudio de la Fase 8 (carpeta estudio/), que corre fuera de los trabajos
+# programados. Versiones fijas. Licencias: pandas y scipy BSD-3-Clause, pyarrow Apache-2.0.
+pandas==3.1.2
+pyarrow==27.0.0
+scipy==1.18.1
