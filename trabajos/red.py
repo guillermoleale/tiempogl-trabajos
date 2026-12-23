@@ -15,14 +15,15 @@ AGENTE = 'tiempogl-trabajos (+https://github.com/guillermoleale/tiempogl-trabajo
 
 
 def pedir(url: str, metodo: str = 'GET', cuerpo: bytes | None = None,
-          encabezados: dict[str, str] | None = None) -> bytes:
+          encabezados: dict[str, str] | None = None, espera_s: float = ESPERA_S,
+          reintentos: int = REINTENTOS) -> bytes:
     """Hace el pedido y devuelve el cuerpo. Reintenta ante errores de red y 5xx."""
     enc = {'User-Agent': AGENTE, **(encabezados or {})}
     ultimo: Exception | None = None
-    for intento in range(REINTENTOS):
+    for intento in range(reintentos):
         try:
             req = urllib.request.Request(url, data=cuerpo, method=metodo, headers=enc)
-            with urllib.request.urlopen(req, timeout=ESPERA_S) as r:
+            with urllib.request.urlopen(req, timeout=espera_s) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
             if e.code < 500:

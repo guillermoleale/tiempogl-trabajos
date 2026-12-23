@@ -61,6 +61,7 @@ PAUSA_IEM_S = 2.0
 # Open-Meteo va primero: es lo que tiene límite por día. Las observaciones siguen
 # hasta este tiempo, para terminar antes del límite de 55 min del flujo.
 TIEMPO_CORRIDA_S = 45 * 60
+ESPERA_OPEN_METEO_S = 180
 
 
 def tramos_anuales(desde: date, hasta: date) -> list[tuple[date, date]]:
@@ -168,7 +169,12 @@ def clave_consumo(dia: date) -> str:
 def bajar(cred: r2.Credenciales, pedido: Pedido) -> bool:
     """Baja y guarda un pedido. False si la respuesta no sirve."""
     bajado = datetime.now(timezone.utc)
-    cuerpo = red.pedir(pedido.url)
+    if pedido.fuente == 'open-meteo':
+        # Un año de 21 series tarda más de 30 s. Sin reintentos: cada intento cuenta en el límite
+        # de Open-Meteo y el consumo anotado tiene que ser el real.
+        cuerpo = red.pedir(pedido.url, espera_s=ESPERA_OPEN_METEO_S, reintentos=1)
+    else:
+        cuerpo = red.pedir(pedido.url)
     if not respuesta_valida(pedido.fuente, cuerpo):
         print(f'{pedido.clave}: respuesta que no sirve ({len(cuerpo)} bytes), queda para otra corrida')
         return False
