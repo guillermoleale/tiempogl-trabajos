@@ -1,0 +1,4 @@
+# Versiones fijas. Licencias: h5py y numpy BSD-3-Clause, pytest MIT.
+h5py==3.16.0
+numpy==2.5.5
+pytest==9.2.0

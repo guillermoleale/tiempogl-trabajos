@@ -1,0 +1,11 @@
+[project]
+name = "tiempogl-trabajos"
+version = "0.1.0"
+description = "Trabajos programados que arman capas extra para tiempogl y las publican en R2"
+license = "GPL-2.0-or-later"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not red'"
+markers = ["red: usa la red y los datos publicados (correr con -m red)"]
