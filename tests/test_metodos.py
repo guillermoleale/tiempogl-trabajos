@@ -81,3 +81,14 @@ def test_errores_por_modelo_y_por_hora():
     assert (total['n'], total['ema'], total['sesgo']) == (3, pytest.approx(5 / 3), pytest.approx(-1.0))
     hora = evaluar.errores_por_modelo(t, 'temperatura', 1, por_hora=True).set_index('hora_utc')
     assert hora.loc[12, 'ema'] == 2.0 and hora.loc[12, 'sesgo'] == -2.0 and hora.loc[0, 'sesgo'] == 1.0
+
+
+def test_tormenta_con_un_modelo_sin_cape():
+    t = pd.DataFrame({'oaci': 'SAAR', 'hora': pd.date_range('2026-01-01', periods=4, freq='6h'), 'horizonte': 1,
+                      'obs': [0.0, 1.0, 0.0, 1.0], 'gfs_global': [0.0, 900.0, 10.0, 1500.0],
+                      'gfs_global:lluvia': [0.0, 3.0, 0.0, 8.0], 'icon_global:lluvia': [0.0, 2.0, 1.0, 5.0]})
+    assert evaluar.modelos_de(t) == ['gfs_global', 'icon_global']
+    assert evaluar.columnas(['gfs_global', 'icon_global'], 'tormenta6', t.columns) == [
+        'gfs_global', 'gfs_global:lluvia', 'icon_global:lluvia']
+    assert metodos.rasgos(t, 'icon_global', 'tormenta6').shape == (4, 1)
+    assert metodos.rasgos(t, 'gfs_global', 'tormenta6').shape == (4, 2)

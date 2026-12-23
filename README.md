@@ -60,6 +60,7 @@ pip install -r requirements.txt -r requirements-estudio.txt
 python -m estudio bajar      # copia local; pide R2_CUENTA, R2_CLAVE_ID y R2_SECRETO en el entorno
 python -m estudio pares      # una tabla Parquet por variable, en la copia local
 python -m estudio evaluar    # resultados en resultados/etapa-a/
+python -m estudio informe    # tablas en Markdown, en resultados/etapa-a/tablas.md
 ```
 
 ## Reglas

@@ -3,6 +3,7 @@
     python -m estudio bajar      # copia local de lo crudo (pide las credenciales de R2)
     python -m estudio pares      # arma los pares en Parquet
     python -m estudio evaluar    # pliegues, compuerta y error de cada modelo, en CSV
+    python -m estudio informe    # tablas en Markdown para el informe
 
 Los pares quedan en la copia local (`pares/`). Los resultados, en `resultados/etapa-a/`.
 """
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import evaluar, local, pares
+from . import evaluar, informe, local, pares
 
 RESULTADOS = Path(__file__).resolve().parent.parent / 'resultados' / 'etapa-a'
 SIN_RESTA = 'lluvia6_sin_resta'
@@ -57,6 +58,8 @@ def main(argumentos: list[str]) -> None:
             print(f'{variable}: {filas} filas')
     elif paso == 'evaluar':
         correr_evaluacion()
+    elif paso == 'informe':
+        print(informe.escribir(RESULTADOS))
     else:
         print(__doc__)
 

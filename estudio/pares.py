@@ -11,7 +11,7 @@ el fin de la ventana (t-6 h, t].
 | viento | SMN, dato horario (km/h) | `wind_speed_10m` de esa hora |
 | lluvia6 | SYNOP, lluvia de 6 h a las 00, 06, 12 y 18 UTC (mm); a las 12 UTC, si el parte solo trae la de 24 h, la de 24 h menos las tres de 6 h anteriores | suma de `precipitation` de las 6 horas (cada valor es la lluvia de la hora previa) |
 | racha6 | METAR, la ráfaga más fuerte informada en la ventana, 0 si ninguno informa (km/h) | máximo de `wind_gusts_10m` de las 6 horas |
-| tormenta6 | METAR, 1 si algún parte de la ventana informa tormenta (TS, VCTS o RETS) | máximo de `cape` de las 6 horas; suma de lluvia en `{modelo}:lluvia` |
+| tormenta6 | METAR, 1 si algún parte de la ventana informa tormenta (TS, VCTS o RETS) | máximo de `cape` de las 6 horas, si el modelo la trae; suma de lluvia en `{modelo}:lluvia` |
 
 En lluvia6, `origen` dice de dónde sale lo observado (ver `leer.lluvia_6_horas`).
 Las ventanas METAR cuentan solo si tienen al menos METAR_MINIMOS partes. Todas las
@@ -136,7 +136,12 @@ def armar(variable: str, observado: pd.DataFrame, modelos: list[str],
             filas.append(bloque.rename_axis('hora').reset_index())
     tabla = pd.concat(filas, ignore_index=True)
     columnas_pronostico = [c for c in tabla.columns if c not in ('oaci', 'hora', 'horizonte', 'obs', 'origen')]
-    return tabla.dropna(subset=columnas_pronostico, how='all')
+    tabla = tabla.dropna(subset=columnas_pronostico, how='all')
+    if variable == 'tormenta6':
+        # Un modelo que no trae CAPE entra solo con su lluvia.
+        sin_cape = [c for c in columnas_pronostico if ':' not in c and tabla[c].isna().all()]
+        tabla = tabla.drop(columns=sin_cape)
+    return tabla
 
 
 def observado(variable: str) -> pd.DataFrame:

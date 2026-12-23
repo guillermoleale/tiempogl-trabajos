@@ -41,19 +41,27 @@ class Pliegue:
     modelos: list[str]
 
 
+FIJAS = ('oaci', 'hora', 'horizonte', 'obs', 'origen')
+
+
 def modelos_de(tabla: pd.DataFrame) -> list[str]:
-    return [c for c in tabla.columns if c not in ('oaci', 'hora', 'horizonte', 'obs', 'origen') and ':' not in c]
+    """Modelos de una tabla de pares. En tormenta6, un modelo sin CAPE está solo por su lluvia."""
+    nombres = [c.split(':')[0] for c in tabla.columns if c not in FIJAS]
+    return list(dict.fromkeys(nombres))
 
 
-def columnas(modelos: list[str], variable: str) -> list[str]:
-    return modelos + ([f'{m}:lluvia' for m in modelos] if variable == 'tormenta6' else [])
+def columnas(modelos: list[str], variable: str, disponibles) -> list[str]:
+    """Columnas que usa cada modelo. En tormenta6, CAPE si el modelo la trae y lluvia."""
+    if variable != 'tormenta6':
+        return list(modelos)
+    return [c for m in modelos for c in (m, f'{m}:lluvia') if c in disponibles]
 
 
 def elegir_modelos(entreno: pd.DataFrame, prueba: pd.DataFrame, candidatos: list[str], variable: str) -> list[str]:
     elegidos = []
     for m in candidatos:
-        cols = columnas([m], variable)
-        if all(c in entreno and c in prueba for c in cols) and len(entreno) and len(prueba):
+        cols = columnas([m], variable, entreno.columns)
+        if cols and all(c in prueba for c in cols) and len(entreno) and len(prueba):
             cobertura = min(entreno[cols].notna().all(axis=1).mean(), prueba[cols].notna().all(axis=1).mean())
             if cobertura >= COBERTURA:
                 elegidos.append(m)
@@ -79,7 +87,7 @@ def pliegues(tabla: pd.DataFrame, variable: str) -> list[Pliegue]:
         modelos = elegir_modelos(entreno, prueba, candidatos, variable)
         if len(modelos) < 2:
             continue
-        cols = columnas(modelos, variable)
+        cols = columnas(modelos, variable, tabla.columns)
         entreno = entreno.dropna(subset=cols).reset_index(drop=True)
         prueba = prueba.dropna(subset=cols).reset_index(drop=True)
         if not len(prueba) or not len(entreno):

@@ -111,7 +111,8 @@ def rasgos(tabla: pd.DataFrame, modelo: str, variable: str) -> np.ndarray:
     if variable == 'racha6':
         return tabla[[modelo]].to_numpy(dtype=float) / 10
     if variable == 'tormenta6':
-        return np.log1p(np.maximum(tabla[[modelo, f'{modelo}:lluvia']].to_numpy(dtype=float), 0))
+        cols = [c for c in (modelo, f'{modelo}:lluvia') if c in tabla.columns]  # sin CAPE, solo la lluvia
+        return np.log1p(np.maximum(tabla[cols].to_numpy(dtype=float), 0))
     raise ValueError(variable)
 
 
