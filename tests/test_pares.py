@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from estudio import leer, pares
+from estudio import controles, leer, pares
 
 SMN = """FECHA     HORA  TEMP   HUM   PNM    DD    FF     NOMBRE
          [HOA]  [ºC]   [%]  [hPa]  [gr] [km/hr]
@@ -163,3 +163,24 @@ def test_par_calculado_a_mano():
     t = pares.armar('temperatura', smn, ['gfs_global'], leer_pronosticos)
     fila = t[(t['horizonte'] == 2) & (t['hora'] == pd.Timestamp('2026-12-21 12:00'))].iloc[0]
     assert (fila['obs'], round(float(fila['gfs_global']), 4)) == (24.4, 23.9)
+
+
+def test_control_de_las_12_utc():
+    h = pd.Timestamp('2025-03-02 12:00')
+    fila = lambda oaci, hora, ir, l6, l24=np.nan: {'oaci': oaci, 'hora': hora, 'ir': ir, 'lluvia6': l6, 'lluvia24': l24}
+    synop = pd.DataFrame([
+        # SAAR: 2 + 0 + 3 = 5 y la de 24 h dice 5: iguales.
+        fila('SAAR', h - pd.Timedelta(hours=18), '1', 2.0), fila('SAAR', h - pd.Timedelta(hours=12), '3', np.nan),
+        fila('SAAR', h - pd.Timedelta(hours=6), '1', 3.0), fila('SAAR', h, '1', np.nan, 5.0),
+        # SAAV: 0,4 + 0 + 0 contra 1: la diferencia, 0,6, entra en el redondeo (0,5 + 3 × 0,05 = 0,65).
+        fila('SAAV', h - pd.Timedelta(hours=18), '1', 0.4), fila('SAAV', h - pd.Timedelta(hours=12), '3', np.nan),
+        fila('SAAV', h - pd.Timedelta(hours=6), '3', np.nan), fila('SAAV', h, '1', np.nan, 1.0),
+        # SAAP: 10 en 6 h y la de 24 h dice 2: no cierran.
+        fila('SAAP', h - pd.Timedelta(hours=18), '1', 10.0), fila('SAAP', h - pd.Timedelta(hours=12), '3', np.nan),
+        fila('SAAP', h - pd.Timedelta(hours=6), '3', np.nan), fila('SAAP', h, '1', np.nan, 2.0),
+        # SAAJ: falta la de las 00 UTC: no entra al control.
+        fila('SAAJ', h - pd.Timedelta(hours=18), '3', np.nan), fila('SAAJ', h - pd.Timedelta(hours=6), '3', np.nan),
+        fila('SAAJ', h, '1', np.nan, 1.0),
+    ])
+    assert controles.control_12_utc(synop) == {
+        'candidatos': 4, 'completos': 3, 'iguales': 1, 'dentro_del_redondeo': 2, 'no_cierran': 1}

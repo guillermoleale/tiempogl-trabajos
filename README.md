@@ -54,6 +54,7 @@ La carpeta `estudio/` no es un trabajo programado: corre a mano, en una computad
 - `estudio/leer.py`: lee el dato horario del SMN (pasa la hora oficial a UTC), la lluvia de 6 h de los partes SYNOP y las ráfagas y tormentas de los METAR.
 - `estudio/pares.py`: arma los pares de pronóstico y observación, una tabla por variable, con las horas en UTC. La lluvia del pronóstico se suma en las mismas ventanas de 6 h del SYNOP.
 - `estudio/metodos.py` y `estudio/evaluar.py`: los métodos del plan, del más simple al más complejo (mejor modelo solo, promedio, promedio corregido por sesgo, pesos por error y regresión), la validación mes a mes hacia adelante y la compuerta: un método pasa en una variable y un horizonte solo si le gana al mejor modelo solo en todos los meses de prueba.
+- `estudio/informe.py` y `estudio/controles.py`: las tablas del informe y los controles de los datos que cita (lluvia de las 12 UTC, ventanas por estación, qué trae cada modelo y lluvia negativa).
 
 ```bash
 pip install -r requirements.txt -r requirements-estudio.txt
@@ -61,6 +62,7 @@ python -m estudio bajar      # copia local; pide R2_CUENTA, R2_CLAVE_ID y R2_SEC
 python -m estudio pares      # una tabla Parquet por variable, en la copia local
 python -m estudio evaluar    # resultados en resultados/etapa-a/
 python -m estudio informe    # tablas en Markdown, en resultados/etapa-a/tablas.md
+python -m estudio controles  # controles de los datos, en resultados/etapa-a/controles.md
 ```
 
 ## Reglas

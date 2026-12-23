@@ -40,10 +40,13 @@ def observaciones_smn() -> pd.DataFrame:
     return pd.concat(partes, ignore_index=True).drop_duplicates(['oaci', 'hora'], keep='last')
 
 
-def observaciones_synop() -> pd.DataFrame:
+def partes_synop() -> pd.DataFrame:
     partes = [leer.leer_synop(local.leer(r).decode('latin-1')) for r in local.archivos('ogimet/synop/')]
-    synop = pd.concat(partes, ignore_index=True).drop_duplicates(['oaci', 'hora'], keep='last')
-    return leer.lluvia_6_horas(synop)
+    return pd.concat(partes, ignore_index=True).drop_duplicates(['oaci', 'hora'], keep='last')
+
+
+def observaciones_synop() -> pd.DataFrame:
+    return leer.lluvia_6_horas(partes_synop())
 
 
 def observaciones_metar() -> pd.DataFrame:

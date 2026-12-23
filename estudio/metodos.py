@@ -42,6 +42,11 @@ def brier(prob: np.ndarray, obs: np.ndarray) -> float:
 
 # --- Continuas ---------------------------------------------------------------------
 
+def filas_minimas_regresion(modelos: int) -> int:
+    """Filas de entrenamiento que necesita una estación para su regresión: 2 por modelo, más 2."""
+    return 2 * modelos + 2
+
+
 def predecir_continua(ent: pd.DataFrame, pru: pd.DataFrame, modelos: list[str]) -> tuple[dict[str, np.ndarray], str]:
     """Predicciones de cada método sobre `pru`, y el nombre del mejor modelo solo."""
     errores = {m: ema(ent[m].to_numpy(), ent['obs'].to_numpy()) for m in modelos}
@@ -64,7 +69,7 @@ def predecir_continua(ent: pd.DataFrame, pru: pd.DataFrame, modelos: list[str]) 
     regresion = np.full(len(pru), np.nan)
     for oaci, filas in pru.groupby('oaci').indices.items():
         e = ent[ent['oaci'] == oaci]
-        if len(e) < 2 * len(modelos) + 2:
+        if len(e) < filas_minimas_regresion(len(modelos)):
             continue
         x = e[modelos].to_numpy(dtype=float)
         a = np.column_stack([np.ones(len(e)), -np.ones(len(e)), x])

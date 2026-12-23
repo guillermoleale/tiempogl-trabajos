@@ -101,7 +101,14 @@ def pliegues(tabla: pd.DataFrame, variable: str) -> list[Pliegue]:
         entreno, prueba = entreno.drop(columns=sin_cape), prueba.drop(columns=sin_cape)
         cols = columnas(modelos, variable, entreno.columns)
         entreno = entreno.dropna(subset=cols).reset_index(drop=True)
-        prueba = prueba.dropna(subset=cols).reset_index(drop=True)
+        prueba = prueba.dropna(subset=cols)
+        if continua:
+            # Una estación entra al mes de prueba solo si tiene entrenamiento para ajustar su
+            # sesgo y su regresión: así todos los métodos dan resultado sobre las mismas filas.
+            filas = entreno['oaci'].value_counts()
+            con_entreno = filas.index[filas >= metodos.filas_minimas_regresion(len(modelos))]
+            prueba = prueba[prueba['oaci'].isin(con_entreno)]
+        prueba = prueba.reset_index(drop=True)
         if not len(prueba) or not len(entreno):
             continue
         if not continua and (entreno['obs'] >= EVENTOS[variable]).sum() < EVENTOS_MINIMOS:

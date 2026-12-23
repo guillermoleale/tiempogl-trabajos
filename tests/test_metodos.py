@@ -52,6 +52,19 @@ def test_pliegues_hacia_adelante_y_compuerta():
     assert elegidos == ['promedio_corregido']
 
 
+def test_estacion_sin_entrenamiento_no_entra_al_mes_de_prueba():
+    t = tabla_continua(n_dias=200)
+    # Una segunda estación que aparece recién en el último mes: no tiene con qué ajustar
+    # su sesgo ni su regresión, así que no entra en ese mes.
+    nueva = t[t['hora'] >= '2025-07-01'].assign(oaci='SAFV')
+    ps = evaluar.pliegues(pd.concat([t, nueva], ignore_index=True), 'temperatura')
+    julio = next(p for p in ps if p.mes == pd.Timestamp('2025-07-01'))
+    assert set(julio.prueba['oaci']) == {'SAAR'}
+    resultados = evaluar.evaluar(pd.concat([t, nueva], ignore_index=True), 'temperatura', 1)
+    assert set(resultados[resultados['mes'] == '2025-07']['metodo']) >= {
+        'mejor_solo', 'promedio', 'promedio_corregido', 'pesos_error', 'regresion'}
+
+
 def test_compuerta_pide_ganar_en_todos_los_pliegues():
     resultados = pd.DataFrame([
         {'variable': 'viento', 'horizonte': 3, 'mes': m, 'metodo': metodo, 'error': e}

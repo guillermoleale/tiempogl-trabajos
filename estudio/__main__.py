@@ -4,6 +4,7 @@
     python -m estudio pares      # arma los pares en Parquet
     python -m estudio evaluar    # pliegues, compuerta y error de cada modelo, en CSV
     python -m estudio informe    # tablas en Markdown para el informe
+    python -m estudio controles  # controles de los datos que cita el informe
 
 Los pares quedan en la copia local (`pares/`). Los resultados, en `resultados/etapa-a/`.
 """
@@ -15,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import evaluar, informe, local, pares
+from . import controles, evaluar, informe, local, pares
 
 RESULTADOS = Path(__file__).resolve().parent.parent / 'resultados' / 'etapa-a'
 DIRECTA = 'lluvia6_directa'
@@ -42,7 +43,7 @@ def correr_evaluacion() -> None:
                 por_hora.append(evaluar.errores_por_modelo(parte, variable, horizonte, por_hora=True))
             print(f'{variable} día {horizonte}: listo', flush=True)
     resultados = pd.concat(todos, ignore_index=True)
-    resultados.to_csv(RESULTADOS / 'pliegues.csv', index=False, float_format='%.5g')
+    resultados.to_csv(RESULTADOS / 'pliegues.csv', index=False, float_format='%.8g')
     evaluar.compuerta(resultados).to_csv(RESULTADOS / 'compuerta.csv', index=False, float_format='%.4g')
     pd.concat(por_modelo, ignore_index=True).to_csv(RESULTADOS / 'modelos.csv', index=False, float_format='%.4g')
     pd.concat(por_hora, ignore_index=True).to_csv(RESULTADOS / 'modelos-por-hora.csv', index=False,
@@ -60,6 +61,8 @@ def main(argumentos: list[str]) -> None:
         correr_evaluacion()
     elif paso == 'informe':
         print(informe.escribir(RESULTADOS))
+    elif paso == 'controles':
+        print(controles.escribir(RESULTADOS))
     else:
         print(__doc__)
 
