@@ -58,6 +58,9 @@ OGIMET_POR_CORRIDA = 40
 PAUSA_SMN_S = 1.0
 PAUSA_OGIMET_S = 10.0
 PAUSA_IEM_S = 2.0
+# Open-Meteo va primero: es lo que tiene límite por día. Las observaciones siguen
+# hasta este tiempo, para terminar antes del límite de 55 min del flujo.
+TIEMPO_CORRIDA_S = 45 * 60
 
 
 def tramos_anuales(desde: date, hasta: date) -> list[tuple[date, date]]:
@@ -185,6 +188,7 @@ def anotar_consumo(cred: r2.Credenciales, dia: date, llamadas: float) -> None:
 
 
 def correr() -> None:
+    inicio = time.monotonic()
     cred = r2.Credenciales.del_entorno()
     hechos = crudo.existentes(cred, '')
     pendientes = {
@@ -196,15 +200,6 @@ def correr() -> None:
     for fuente, lista in pendientes.items():
         extra = f', unas {sum(p.costo for p in lista):.0f} llamadas' if fuente == 'open-meteo' else ''
         print(f'{fuente}: {len(lista)} pedidos pendientes{extra}')
-
-    for fuente, cuantos, pausa in (('iem', None, PAUSA_IEM_S), ('smn', SMN_POR_CORRIDA, PAUSA_SMN_S),
-                                   ('ogimet', OGIMET_POR_CORRIDA, PAUSA_OGIMET_S)):
-        for pedido in pendientes[fuente][:cuantos]:
-            try:
-                bajar(cred, pedido)
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
-                print(f'{pedido.clave}: {e}, queda para otra corrida')
-            time.sleep(pausa)
 
     hoy = datetime.now(timezone.utc).date()
     usado = leer_consumo(cred, hoy)
@@ -228,7 +223,22 @@ def correr() -> None:
             time.sleep(pedido.costo * 60 / LLAMADAS_POR_MINUTO)
     finally:
         anotar_consumo(cred, hoy, usado + gastado)
-    print(f'open-meteo: {gastado:.0f} llamadas en esta corrida')
+    print(f'open-meteo: {gastado:.0f} llamadas en esta corrida', flush=True)
+
+    # Después, las observaciones, mientras quede tiempo en la corrida.
+    for fuente, cuantos, pausa in (('iem', None, PAUSA_IEM_S), ('smn', SMN_POR_CORRIDA, PAUSA_SMN_S),
+                                   ('ogimet', OGIMET_POR_CORRIDA, PAUSA_OGIMET_S)):
+        hechos_fuente = 0
+        for pedido in pendientes[fuente][:cuantos]:
+            if time.monotonic() - inicio > TIEMPO_CORRIDA_S:
+                break
+            try:
+                bajar(cred, pedido)
+                hechos_fuente += 1
+            except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+                print(f'{pedido.clave}: {e}, queda para otra corrida')
+            time.sleep(pausa)
+        print(f'{fuente}: {hechos_fuente} bajados', flush=True)
 
 
 if __name__ == '__main__':
