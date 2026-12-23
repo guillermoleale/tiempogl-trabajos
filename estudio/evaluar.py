@@ -57,15 +57,26 @@ def columnas(modelos: list[str], variable: str, disponibles) -> list[str]:
     return [c for m in modelos for c in (m, f'{m}:lluvia') if c in disponibles]
 
 
-def elegir_modelos(entreno: pd.DataFrame, prueba: pd.DataFrame, candidatos: list[str], variable: str) -> list[str]:
-    elegidos = []
+def _cobertura(entreno: pd.DataFrame, prueba: pd.DataFrame, cols: list[str]) -> float:
+    if not cols or not len(entreno) or not len(prueba) or not all(c in entreno and c in prueba for c in cols):
+        return 0.0
+    return min(entreno[cols].notna().all(axis=1).mean(), prueba[cols].notna().all(axis=1).mean())
+
+
+def elegir_modelos(entreno: pd.DataFrame, prueba: pd.DataFrame, candidatos: list[str],
+                   variable: str) -> tuple[list[str], list[str]]:
+    """Modelos con cobertura suficiente, y las columnas de CAPE que el pliegue deja de lado.
+
+    En tormenta6, un modelo con CAPE solo en parte del pliegue entra con su lluvia.
+    """
+    elegidos, sin_cape = [], []
     for m in candidatos:
-        cols = columnas([m], variable, entreno.columns)
-        if cols and all(c in prueba for c in cols) and len(entreno) and len(prueba):
-            cobertura = min(entreno[cols].notna().all(axis=1).mean(), prueba[cols].notna().all(axis=1).mean())
-            if cobertura >= COBERTURA:
-                elegidos.append(m)
-    return elegidos
+        if _cobertura(entreno, prueba, columnas([m], variable, entreno.columns)) >= COBERTURA:
+            elegidos.append(m)
+        elif variable == 'tormenta6' and m in entreno and _cobertura(entreno, prueba, [f'{m}:lluvia']) >= COBERTURA:
+            elegidos.append(m)
+            sin_cape.append(m)
+    return elegidos, sin_cape
 
 
 def pliegues(tabla: pd.DataFrame, variable: str) -> list[Pliegue]:
@@ -84,10 +95,11 @@ def pliegues(tabla: pd.DataFrame, variable: str) -> list[Pliegue]:
             continue
         entreno = tabla[(tabla['hora'] >= desde) & (tabla['hora'] < mes)]
         prueba = tabla[(tabla['hora'] >= mes) & (tabla['hora'] < mes + pd.offsets.MonthBegin(1))]
-        modelos = elegir_modelos(entreno, prueba, candidatos, variable)
+        modelos, sin_cape = elegir_modelos(entreno, prueba, candidatos, variable)
         if len(modelos) < 2:
             continue
-        cols = columnas(modelos, variable, tabla.columns)
+        entreno, prueba = entreno.drop(columns=sin_cape), prueba.drop(columns=sin_cape)
+        cols = columnas(modelos, variable, entreno.columns)
         entreno = entreno.dropna(subset=cols).reset_index(drop=True)
         prueba = prueba.dropna(subset=cols).reset_index(drop=True)
         if not len(prueba) or not len(entreno):

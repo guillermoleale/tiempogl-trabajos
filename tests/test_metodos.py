@@ -92,3 +92,13 @@ def test_tormenta_con_un_modelo_sin_cape():
         'gfs_global', 'gfs_global:lluvia', 'icon_global:lluvia']
     assert metodos.rasgos(t, 'icon_global', 'tormenta6').shape == (4, 1)
     assert metodos.rasgos(t, 'gfs_global', 'tormenta6').shape == (4, 2)
+
+
+def test_tormenta_con_cape_en_parte_del_pliegue_entra_con_su_lluvia():
+    horas = pd.date_range('2026-01-01', periods=8, freq='6h')
+    t = pd.DataFrame({'oaci': 'SAAR', 'hora': horas, 'horizonte': 1, 'obs': [0.0, 1.0] * 4,
+                      'gem_global': [np.nan] * 4 + [100.0, 900.0, 50.0, 1200.0],
+                      'gem_global:lluvia': [0.0, 3.0] * 4, 'gfs_global': [10.0, 900.0] * 4,
+                      'gfs_global:lluvia': [0.0, 5.0] * 4})
+    modelos, sin_cape = evaluar.elegir_modelos(t.iloc[:4], t.iloc[4:], ['gem_global', 'gfs_global'], 'tormenta6')
+    assert modelos == ['gem_global', 'gfs_global'] and sin_cape == ['gem_global']
