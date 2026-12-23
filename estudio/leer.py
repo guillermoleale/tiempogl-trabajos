@@ -138,14 +138,14 @@ def lluvia_6_horas(synop: pd.DataFrame) -> pd.DataFrame:
 
     - `grupo`: el parte trae el grupo de 6 h.
     - `ir3`: iR es 3, no llovió en el período (de 6 h o más): vale 0.
-    - `resta`: a las 12 UTC, si el parte solo trae la de 24 h, la de 6 h es esa menos las
-      de 6 h de las 18, 00 y 06 UTC anteriores. Si la resta cabe en el redondeo del código
-      RRR, vale 0: en la región, que falte el grupo de 6 h quiere decir que no llovió en esas
-      6 h. Si da negativa por más que el redondeo, los partes no cierran y la ventana queda
-      sin dato.
+    - `sin_grupo`: a las 12 UTC, el parte trae la lluvia de 24 h y no la de 6 h. En la
+      región eso quiere decir que no llovió en esas 6 h: vale 0. Si están las de 6 h de las
+      18, 00 y 06 UTC anteriores, se controla: si la de 24 h y su suma difieren por más que
+      el redondeo del código RRR, los partes no cierran y la ventana queda sin dato.
 
-    La ventana de las 12 UTC cuenta solo si están las tres de 6 h anteriores, llueva o no.
-    Así las estaciones que no informan a las 06 UTC no dejan solo los días secos.
+    La ventana de las 12 UTC cuenta solo si la estación dio la de 6 h de las 06 UTC de ese
+    día. Las que cierran de noche dan a las 12 UTC la de 12 h, y en los días con lluvia no
+    se puede saber la de 6 h: sin esta regla quedarían solo sus días secos.
     """
     t = synop.sort_values(['oaci', 'hora']).reset_index(drop=True)
     directa = t['lluvia6'].notna()
@@ -157,18 +157,20 @@ def lluvia_6_horas(synop: pd.DataFrame) -> pd.DataFrame:
     for i in t.index[doce]:
         oaci, hora = t.at[i, 'oaci'], t.at[i, 'hora']
         antes = [seis.get((oaci, hora - pd.Timedelta(hours=h)), np.nan) for h in (18, 12, 6)]
-        if any(np.isnan(antes)):
+        if np.isnan(antes[2]):
             t.at[i, 'lluvia'] = np.nan
             continue
-        if t.at[i, 'origen'] == 'ir3' and sum(antes) > 0:
+        completas = not any(np.isnan(antes))
+        if t.at[i, 'origen'] == 'ir3' and completas and sum(antes) > 0:
             t.at[i, 'lluvia'] = np.nan  # iR 3 dice que no llovió en 24 h y los partes anteriores, que sí
         elif t.at[i, 'origen'] == '' and not np.isnan(t.at[i, 'lluvia24']):
             total = t.at[i, 'lluvia24']
-            resto = total - sum(antes)
-            redondeo = sum(_resolucion(x) for x in (total, *antes))
-            if resto >= -redondeo:
-                t.at[i, 'lluvia'] = round(resto, 1) if resto > redondeo else 0.0
-                t.at[i, 'origen'] = 'resta'
+            if completas:
+                redondeo = sum(_resolucion(x) for x in (total, *antes))
+                if abs(total - sum(antes)) > redondeo:
+                    continue  # los partes no cierran: sin dato
+            t.at[i, 'lluvia'] = 0.0
+            t.at[i, 'origen'] = 'sin_grupo'
     return t.loc[t['lluvia'].notna(), ['oaci', 'hora', 'lluvia', 'origen']].reset_index(drop=True)
 
 

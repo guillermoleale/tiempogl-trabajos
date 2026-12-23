@@ -9,7 +9,7 @@ el fin de la ventana (t-6 h, t].
 |---|---|---|
 | temperatura | SMN, dato horario (°C) | `temperature_2m` de esa hora |
 | viento | SMN, dato horario (km/h) | `wind_speed_10m` de esa hora |
-| lluvia6 | SYNOP, lluvia de 6 h a las 00, 06, 12 y 18 UTC (mm); a las 12 UTC, si el parte solo trae la de 24 h, la de 24 h menos las tres de 6 h anteriores | suma de `precipitation` de las 6 horas (cada valor es la lluvia de la hora previa) |
+| lluvia6 | SYNOP, lluvia de 6 h a las 00, 06, 12 y 18 UTC (mm); a las 12 UTC, 0 si el parte trae la de 24 h y no la de 6 h (ver `leer.lluvia_6_horas`) | suma de `precipitation` de las 6 horas (cada valor es la lluvia de la hora previa) |
 | racha6 | METAR, la ráfaga más fuerte informada en la ventana, 0 si ninguno informa (km/h) | máximo de `wind_gusts_10m` de las 6 horas |
 | tormenta6 | METAR, 1 si algún parte de la ventana informa tormenta (TS, VCTS o RETS) | máximo de `cape` de las 6 horas, si el modelo la trae; suma de lluvia en `{modelo}:lluvia` |
 

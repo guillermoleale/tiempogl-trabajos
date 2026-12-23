@@ -60,15 +60,15 @@ def _synop(omm, dia, hora, ir, grupo6):
     return f'{omm},2026,12,{dia:02d},{hora:02d},00,AAXX {dia:02d}{hora:02d}4 {omm} {ir}2565 60308 10324 {grupo6}='
 
 
-def test_synop_12_utc_con_las_tres_de_6_h_anteriores():
+def test_synop_12_utc():
     lineas = []
     for omm, g18, g00, g06, g12 in (
-        (87480, '60051', '60021', '60001', '60074'),   # 7 - (5 + 2 + 0) = 0
-        (87371, '60001', '60001', '60001', '60034'),   # 3 - 0, más que el redondeo: vale 3
-        (87548, '60021', '60001', None, '60054'),      # falta la de las 06: sin dato
-        (87374, '60101', '60001', '60001', '60054'),   # 5 - 10, más que el redondeo: no cierra
-        (87467, '60121', '60021', '60001', '60154'),   # 15 - 14 cabe en el redondeo: vale 0
-        (87468, '60001', '60001', '60001', None),      # iR 3 y las anteriores en 0: vale 0
+        (87480, '60051', '60021', '60001', '60074'),   # 24 h = 5 + 2 + 0: sin grupo de 6 h, vale 0
+        (87467, '60121', '60021', '60001', '60154'),   # 15 contra 14, dentro del redondeo: vale 0
+        (87371, '60001', '60001', '60001', '60034'),   # 3 contra 0: no cierra, sin dato
+        (87374, '60101', '60001', '60001', '60054'),   # 5 contra 10: no cierra, sin dato
+        (87548, '60021', '60001', None, '60054'),      # sin la de las 06: sin dato
+        (87468, '60001', '60001', '60001', None),      # iR 3: vale 0
         (87497, '60001', '60001', None, None),         # iR 3 sin la de las 06: sin dato, como si lloviera
     ):
         lineas.append(_synop(omm, 21, 18, 1, g18))
@@ -76,16 +76,19 @@ def test_synop_12_utc_con_las_tres_de_6_h_anteriores():
         if g06:
             lineas.append(_synop(omm, 22, 6, 1, g06))
         lineas.append(_synop(omm, 22, 12, 1 if g12 else 3, g12 or ''))
+    # Con la de las 06 pero sin las de las 18 y las 00 no se puede controlar: vale 0.
+    lineas += [_synop(87480, 23, 6, 1, '60001'), _synop(87480, 23, 12, 1, '60024')]
     t = leer.lluvia_6_horas(leer.leer_synop('\n'.join(lineas)))
-    doce = t[t['hora'] == pd.Timestamp('2026-12-22 12:00')].set_index('oaci')
-    assert doce['lluvia'].to_dict() == {'SAAR': 0.0, 'SAAV': 3.0, 'SAOM': 0.0, 'SAFV': 0.0}
-    assert doce['origen'].to_dict() == {'SAAR': 'resta', 'SAAV': 'resta', 'SAOM': 'resta', 'SAFV': 'ir3'}
+    doce = t[t['hora'].dt.hour == 12].set_index(['oaci', t.loc[t['hora'].dt.hour == 12, 'hora'].dt.day])
+    assert doce['lluvia'].to_dict() == {('SAAR', 22): 0.0, ('SAOM', 22): 0.0, ('SAFV', 22): 0.0, ('SAAR', 23): 0.0}
+    assert doce['origen'].to_dict() == {('SAAR', 22): 'sin_grupo', ('SAOM', 22): 'sin_grupo',
+                                        ('SAFV', 22): 'ir3', ('SAAR', 23): 'sin_grupo'}
 
 
-def test_synop_12_utc_con_grupo_de_6_h_tambien_pide_las_anteriores():
+def test_synop_12_utc_con_grupo_de_6_h_pide_la_de_las_06():
     texto = '\n'.join([
         _synop(87480, 22, 12, 0, '60244 333 60061'),
-        _synop(87371, 21, 18, 1, '60001'), _synop(87371, 22, 0, 1, '60001'), _synop(87371, 22, 6, 1, '60001'),
+        _synop(87371, 22, 6, 1, '60001'),
         _synop(87371, 22, 12, 0, '60244 333 60061'),
     ])
     t = leer.lluvia_6_horas(leer.leer_synop(texto))

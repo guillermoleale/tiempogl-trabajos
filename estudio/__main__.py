@@ -18,7 +18,7 @@ import pandas as pd
 from . import evaluar, informe, local, pares
 
 RESULTADOS = Path(__file__).resolve().parent.parent / 'resultados' / 'etapa-a'
-SIN_RESTA = 'lluvia6_sin_resta'
+DIRECTA = 'lluvia6_directa'
 
 
 def carpeta_pares() -> Path:
@@ -34,9 +34,9 @@ def correr_evaluacion() -> None:
             parte = tabla[tabla['horizonte'] == horizonte]
             todos.append(evaluar.evaluar(parte, variable, horizonte))
             if variable == 'lluvia6':
-                # La misma lluvia sin las ventanas de las 12 UTC calculadas por resta.
-                sin_resta = evaluar.evaluar(parte[parte['origen'] != 'resta'], variable, horizonte)
-                todos.append(sin_resta.assign(variable=SIN_RESTA))
+                # La misma lluvia sin las ventanas de las 12 UTC que valen 0 por no traer el grupo de 6 h.
+                directa = evaluar.evaluar(parte[parte['origen'] != 'sin_grupo'], variable, horizonte)
+                todos.append(directa.assign(variable=DIRECTA))
             if variable in evaluar.CONTINUAS or variable == 'lluvia6':
                 por_modelo.append(evaluar.errores_por_modelo(parte, variable, horizonte))
                 por_hora.append(evaluar.errores_por_modelo(parte, variable, horizonte, por_hora=True))

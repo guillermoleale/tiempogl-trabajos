@@ -38,7 +38,7 @@ NOMBRE_VARIABLE = {
     'temperatura': 'Temperatura (EMA, °C)',
     'viento': 'Viento (EMA, km/h)',
     'lluvia6': 'Lluvia ≥ 1 mm en 6 h (Brier)',
-    'lluvia6_sin_resta': 'Lluvia ≥ 1 mm en 6 h, sin las restas de las 12 UTC (Brier)',
+    'lluvia6_directa': 'Lluvia ≥ 1 mm en 6 h, sin las ventanas de las 12 UTC sin grupo de 6 h (Brier)',
     'racha6': 'Ráfaga ≥ 50 km/h en 6 h (Brier)',
     'tormenta6': 'Tormenta en 6 h (Brier)',
 }
