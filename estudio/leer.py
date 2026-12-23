@@ -92,7 +92,9 @@ def lluvia_de_parte(parte: str) -> tuple[str, dict[int, float]] | None:
     seccion3: list[str] = []
     if '333' in resto:
         i3 = resto.index('333')
-        fin3 = next((i for i, x in enumerate(resto[i3 + 1:], i3 + 1) if x in ('444', '555')), len(resto))
+        # Algunos partes traen el comienzo de la sección 5 mal escrito (55, 5555): también corta.
+        fin3 = next((i for i, x in enumerate(resto[i3 + 1:], i3 + 1) if x in ('444', '555', '55', '5555', '55555')),
+                    len(resto))
         seccion3 = resto[i3 + 1:fin3]
     lluvia: dict[int, float] = {}
     if ir in ('0', '2'):

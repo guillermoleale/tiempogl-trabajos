@@ -37,6 +37,8 @@ def test_smn_pasa_la_hora_oficial_a_utc_y_respeta_los_blancos():
     # 12 UTC con iR 0: 24 h en la sección 1 y 6 h en la 3 (parte real de Sauce Viejo).
     ('AAXX 22124 87371 01362 73609 10247 20232 30040 40061 53001 60464 70196 83689 '
      '333 10261 20220 56877 69951 83709 84360 86170=', ('0', {6: 0.5, 24: 46.0})),
+    # Sección 5 mal marcada (5555): su grupo 61322 no es lluvia (parte real de Sauce Viejo).
+    ('AAXX 19124 87371 01962 00000 10259 20171 30090 40100 52010 333 10259 20171 5555 10099 61322 73618=', ('0', {})),
     # Marcos Juárez cierra de noche: a las 12 UTC, 12 h en la sección 3.
     ('AAXX 22124 87467 01970 21403 10244 20226 39926 40057 50011 60544 700// 80005 '
      '333 1//// 20193 32017 56009 60042 82270=', ('0', {12: 4.0, 24: 54.0})),
