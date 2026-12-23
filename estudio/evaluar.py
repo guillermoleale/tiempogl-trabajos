@@ -1,0 +1,159 @@
+"""Validación hacia adelante y compuerta de la etapa A.
+
+Cada pliegue prueba un mes calendario y entrena con lo anterior, nunca con datos
+del mes probado:
+
+- continuas: los ENTRENO_CONTINUAS días antes del mes;
+- eventos: hasta ENTRENO_EVENTOS días antes, con al menos ENTRENO_MINIMO días y
+  EVENTOS_MINIMOS casos con evento.
+
+En cada pliegue entran los modelos con pronóstico en al menos COBERTURA de las filas
+del entrenamiento y del mes probado, y solo las filas donde todos ellos tienen dato.
+Así todos los métodos se miden sobre las mismas filas.
+
+Compuerta (PLAN.md, Fase 8): un método pasa en una variable y un horizonte si le
+gana al mejor modelo solo en todos los pliegues. Si pasan varios, queda el más simple.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from . import metodos
+
+CONTINUAS = ('temperatura', 'viento')
+EVENTOS = {'lluvia6': 1.0, 'racha6': 50.0, 'tormenta6': 0.5}
+ENTRENO_CONTINUAS = 90
+ENTRENO_EVENTOS = 365
+ENTRENO_MINIMO = 180
+EVENTOS_MINIMOS = 10
+COBERTURA = 0.9
+
+
+@dataclass(frozen=True)
+class Pliegue:
+    mes: pd.Timestamp
+    entreno: pd.DataFrame
+    prueba: pd.DataFrame
+    modelos: list[str]
+
+
+def modelos_de(tabla: pd.DataFrame) -> list[str]:
+    return [c for c in tabla.columns if c not in ('oaci', 'hora', 'horizonte', 'obs') and ':' not in c]
+
+
+def columnas(modelos: list[str], variable: str) -> list[str]:
+    return modelos + ([f'{m}:lluvia' for m in modelos] if variable == 'tormenta6' else [])
+
+
+def elegir_modelos(entreno: pd.DataFrame, prueba: pd.DataFrame, candidatos: list[str], variable: str) -> list[str]:
+    elegidos = []
+    for m in candidatos:
+        cols = columnas([m], variable)
+        if all(c in entreno and c in prueba for c in cols) and len(entreno) and len(prueba):
+            cobertura = min(entreno[cols].notna().all(axis=1).mean(), prueba[cols].notna().all(axis=1).mean())
+            if cobertura >= COBERTURA:
+                elegidos.append(m)
+    return elegidos
+
+
+def pliegues(tabla: pd.DataFrame, variable: str) -> list[Pliegue]:
+    """Pliegues mensuales de una tabla de pares de un solo horizonte."""
+    tabla = tabla.dropna(subset=['obs'])
+    candidatos = modelos_de(tabla)
+    continua = variable in CONTINUAS
+    inicio_datos = tabla['hora'].min()
+    lista = []
+    for mes in pd.date_range(inicio_datos.to_period('M').to_timestamp(), tabla['hora'].max(), freq='MS'):
+        dias = ENTRENO_CONTINUAS if continua else ENTRENO_EVENTOS
+        desde = mes - pd.Timedelta(days=dias)
+        if continua and desde < inicio_datos:
+            continue
+        if not continua and mes - max(desde, inicio_datos) < pd.Timedelta(days=ENTRENO_MINIMO):
+            continue
+        entreno = tabla[(tabla['hora'] >= desde) & (tabla['hora'] < mes)]
+        prueba = tabla[(tabla['hora'] >= mes) & (tabla['hora'] < mes + pd.offsets.MonthBegin(1))]
+        modelos = elegir_modelos(entreno, prueba, candidatos, variable)
+        if len(modelos) < 2:
+            continue
+        cols = columnas(modelos, variable)
+        entreno = entreno.dropna(subset=cols).reset_index(drop=True)
+        prueba = prueba.dropna(subset=cols).reset_index(drop=True)
+        if not len(prueba) or not len(entreno):
+            continue
+        if not continua and (entreno['obs'] >= EVENTOS[variable]).sum() < EVENTOS_MINIMOS:
+            continue
+        lista.append(Pliegue(mes, entreno, prueba, modelos))
+    return lista
+
+
+def evaluar(tabla: pd.DataFrame, variable: str, horizonte: int) -> pd.DataFrame:
+    """Error de cada método en cada pliegue: EMA (continuas) o Brier (eventos)."""
+    filas = []
+    for p in pliegues(tabla, variable):
+        if variable in CONTINUAS:
+            pred, mejor = metodos.predecir_continua(p.entreno, p.prueba, p.modelos)
+            obs = p.prueba['obs'].to_numpy(dtype=float)
+            errores = {m: metodos.ema(v, obs) for m, v in pred.items() if not np.isnan(v).any()}
+            extra = {f'modelo:{m}': metodos.ema(p.prueba[m].to_numpy(dtype=float), obs) for m in p.modelos}
+        else:
+            umbral = EVENTOS[variable]
+            y_ent = (p.entreno['obs'].to_numpy(dtype=float) >= umbral).astype(float)
+            obs = (p.prueba['obs'].to_numpy(dtype=float) >= umbral).astype(float)
+            pred, mejor = metodos.predecir_evento(p.entreno, p.prueba, p.modelos, variable, y_ent)
+            errores = {m: metodos.brier(v, obs) for m, v in pred.items()}
+            extra = {'climatologia': metodos.brier(np.full(len(obs), y_ent.mean()), obs)}
+        for metodo, error in {**errores, **extra}.items():
+            filas.append({
+                'variable': variable, 'horizonte': horizonte, 'mes': p.mes.strftime('%Y-%m'),
+                'metodo': metodo, 'error': error, 'n': len(p.prueba),
+                'eventos': int(obs.sum()) if variable not in CONTINUAS else None,
+                'mejor_modelo': mejor, 'modelos': ' '.join(p.modelos),
+            })
+    return pd.DataFrame(filas)
+
+
+def compuerta(resultados: pd.DataFrame) -> pd.DataFrame:
+    """Por variable, horizonte y método: si gana en todos los pliegues y por cuánto."""
+    filas = []
+    for (variable, horizonte), grupo in resultados.groupby(['variable', 'horizonte']):
+        base = grupo[grupo['metodo'] == 'mejor_solo'].set_index('mes')['error']
+        for metodo in metodos.METODOS:
+            if metodo == 'mejor_solo':
+                continue
+            serie = grupo[grupo['metodo'] == metodo].set_index('mes')['error']
+            meses = base.index.intersection(serie.index)
+            if not len(meses):
+                continue
+            mejora = 1 - serie[meses] / base[meses]
+            filas.append({
+                'variable': variable, 'horizonte': horizonte, 'metodo': metodo, 'pliegues': len(meses),
+                'pliegues_ganados': int((mejora > 0).sum()), 'pasa': bool((mejora > 0).all()),
+                'mejora_media': float(mejora.mean()), 'mejora_minima': float(mejora.min()),
+                'desde': meses.min(), 'hasta': meses.max(),
+            })
+    tabla = pd.DataFrame(filas)
+    if tabla.empty:
+        return tabla
+    tabla['elegido'] = False
+    for _, grupo in tabla[tabla['pasa']].groupby(['variable', 'horizonte']):
+        elegido = min(grupo.index, key=lambda i: metodos.ORDEN[tabla.at[i, 'metodo']])
+        tabla.at[elegido, 'elegido'] = True
+    return tabla
+
+
+def errores_por_modelo(tabla: pd.DataFrame, variable: str, horizonte: int) -> pd.DataFrame:
+    """Error y sesgo de cada modelo sin tocar, sobre todos sus pares (solo continuas)."""
+    filas = []
+    for m in modelos_de(tabla):
+        t = tabla.dropna(subset=['obs', m])
+        if t.empty:
+            continue
+        dif = t[m].to_numpy(dtype=float) - t['obs'].to_numpy(dtype=float)
+        filas.append({'variable': variable, 'horizonte': horizonte, 'modelo': m, 'n': len(t),
+                      'ema': float(np.mean(np.abs(dif))), 'sesgo': float(np.mean(dif)),
+                      'desde': t['hora'].min().strftime('%Y-%m-%d'), 'hasta': t['hora'].max().strftime('%Y-%m-%d')})
+    return pd.DataFrame(filas)
