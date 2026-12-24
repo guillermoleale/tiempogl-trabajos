@@ -184,3 +184,18 @@ def test_control_de_las_12_utc():
     ])
     assert controles.control_12_utc(synop) == {
         'candidatos': 4, 'completos': 3, 'iguales': 1, 'dentro_del_redondeo': 2, 'no_cierran': 1}
+
+
+def test_orden_de_modelos_con_una_serie():
+    serie = pd.Series(['jma_gsm', 'gfs_global', 'zz_otro'])
+    assert controles._en_orden(serie) == ['gfs_global', 'jma_gsm', 'zz_otro']
+
+
+def test_temperatura_sin_fuera_de_rango(tmp_path):
+    pd.DataFrame({'horizonte': [1, 1, 1, 2], 'obs': [10.0, 10.0, 10.0, 5.0],
+                  'm': [11.0, -50.0, 10.0, 7.0]}).to_parquet(tmp_path / 'temperatura.parquet', index=False)
+    t = controles.temperatura_sin_fuera_de_rango(tmp_path, 'm')
+    assert t.loc[1, 'todos'] == pytest.approx(61 / 3)
+    assert t.loc[1, 'sin_fuera'] == pytest.approx(0.5)
+    assert t.loc[1, 'pares_fuera'] == 1
+    assert t.loc[2, 'pares_fuera'] == 0

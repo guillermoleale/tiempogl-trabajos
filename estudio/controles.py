@@ -34,6 +34,16 @@ VARIABLES_PRONOSTICO = {
 }
 
 
+# Rango posible en la región para cada variable pronosticada. Un valor afuera no puede ser real.
+# Solo se cuenta: el estudio usa los valores como vienen. La lluvia negativa tiene su propia tabla.
+RANGOS = {
+    'temperature_2m': (-20.0, 50.0),
+    'wind_speed_10m': (0.0, 150.0),
+    'wind_gusts_10m': (0.0, 250.0),
+    'cape': (0.0, 10000.0),
+}
+
+
 def control_12_utc(synop: pd.DataFrame) -> dict[str, int]:
     """Partes de las 12 UTC con la lluvia de 24 h y sin la de 6 h, contra las tres de 6 h previas.
 
@@ -101,7 +111,46 @@ def lluvia_negativa(carpeta_pares: Path) -> pd.DataFrame:
                                         'sumas_negativas', 'sumas', 'minimo_suma'])
 
 
+def fuera_de_rango() -> pd.DataFrame:
+    """Por modelo, variable y día: horas pronosticadas fuera de RANGOS, en todas las estaciones."""
+    filas = []
+    for modelo in pares.modelos_bajados():
+        for estacion in ESTACIONES:
+            datos = pares.pronosticos(modelo, estacion.oaci)
+            for columna in datos.columns:
+                base, _, dia = columna.partition('_previous_day')
+                if base not in RANGOS or not dia:
+                    continue
+                bajo, alto = RANGOS[base]
+                serie = datos[columna]
+                mal = serie[(serie < bajo) | (serie > alto)]
+                if len(mal):
+                    filas.append((modelo, base, int(dia), estacion.oaci, len(mal), float(mal.min()),
+                                  float(mal.max()), mal.index.min(), mal.index.max()))
+    columnas = ['modelo', 'variable', 'dia', 'oaci', 'horas', 'minimo', 'maximo', 'desde', 'hasta']
+    tabla = pd.DataFrame(filas, columns=columnas)
+    return (tabla.groupby(['modelo', 'variable', 'dia'])
+            .agg(estaciones=('oaci', 'nunique'), horas=('horas', 'sum'), minimo=('minimo', 'min'),
+                 maximo=('maximo', 'max'), desde=('desde', 'min'), hasta=('hasta', 'max'))
+            .reset_index())
+
+
+def temperatura_sin_fuera_de_rango(carpeta_pares: Path, modelo: str) -> pd.DataFrame:
+    """EMA de temperatura de un modelo por día: con todos sus pares y sin los que están fuera de rango."""
+    t = pd.read_parquet(carpeta_pares / 'temperatura.parquet', columns=['horizonte', 'obs', modelo]).dropna()
+    bajo, alto = RANGOS['temperature_2m']
+    dentro = t[modelo].between(bajo, alto)
+    error = (t[modelo] - t['obs']).abs()
+    return pd.DataFrame({
+        'todos': error.groupby(t['horizonte']).mean(),
+        'sin_fuera': error[dentro].groupby(t.loc[dentro, 'horizonte']).mean(),
+        'pares_fuera': (~dentro).groupby(t['horizonte']).sum(),
+    })
+
+
 def _en_orden(modelos) -> list[str]:
+    # Con una Series, `in` miraría el índice y no los valores: se pasa a conjunto.
+    modelos = set(modelos)
     return [m for m in NOMBRE_MODELO if m in modelos] + sorted(m for m in modelos if m not in NOMBRE_MODELO)
 
 
@@ -152,6 +201,25 @@ def escribir(carpeta: Path) -> Path:
                  + ['—' if pd.isna(primera.get(m)) else f'{primera[m]:%d/%m/%Y}'] for m in _en_orden(media.index)]
         partes += [f'### {nombre.capitalize()}', '',
                    tabla(['Modelo'] + [f'Día {d}' for d in range(1, 8)] + ['Desde'], filas), '']
+
+    fuera = fuera_de_rango()
+    hora = '%d/%m/%Y %H UTC'
+    partes += ['## Pronósticos fuera de rango', '',
+               'Horas pronosticadas fuera de un rango posible en la región: temperatura de −20 a 50 °C, viento '
+               'de 0 a 150 km/h, ráfagas de 0 a 250 km/h y CAPE de 0 a 10.000 J/kg. La lluvia negativa va '
+               'en la sección siguiente. El estudio usa estos valores como vienen.', '',
+               tabla(['Modelo', 'Variable', 'Día', 'Estaciones', 'Horas', 'Mínimo', 'Máximo', 'Desde', 'Hasta'],
+                     [[NOMBRE_MODELO.get(f.modelo, f.modelo), VARIABLES_PRONOSTICO[f.variable], str(f.dia),
+                       str(f.estaciones), str(f.horas), numero(f.minimo, 1), numero(f.maximo, 1),
+                       f'{f.desde:{hora}}', f'{f.hasta:{hora}}']
+                      for f in fuera.sort_values(['modelo', 'variable', 'dia']).itertuples()]), '']
+    for modelo in _en_orden(fuera.loc[fuera['variable'] == 'temperature_2m', 'modelo']):
+        t = temperatura_sin_fuera_de_rango(local.carpeta() / 'pares', modelo)
+        partes += [f'EMA de temperatura de {NOMBRE_MODELO.get(modelo, modelo)}, con todos sus pares y sin los '
+                   'que están fuera de rango, en °C.', '',
+                   tabla(['Día', 'Con todos', 'Sin los de fuera de rango', 'Pares fuera de rango'],
+                         [[str(d), numero(f.todos), numero(f.sin_fuera), str(int(f.pares_fuera))]
+                          for d, f in t.iterrows()]), '']
 
     neg = lluvia_negativa(local.carpeta() / 'pares')
     partes += ['## Lluvia negativa en los pronósticos', '',
