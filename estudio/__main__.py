@@ -5,6 +5,7 @@
     python -m estudio evaluar    # pliegues, compuerta y error de cada modelo, en CSV
     python -m estudio informe    # tablas en Markdown para el informe
     python -m estudio controles  # controles de los datos que cita el informe
+    python -m estudio ajustar    # ajuste semanal del modelo propio (etapa C; pide las credenciales de R2)
 
 Los pares quedan en la copia local (`pares/`). Los resultados, en `resultados/etapa-a/`.
 """
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import controles, evaluar, informe, local, pares
+from . import ajuste, controles, evaluar, informe, local, pares
 
 RESULTADOS = Path(__file__).resolve().parent.parent / 'resultados' / 'etapa-a'
 DIRECTA = 'lluvia6_directa'
@@ -63,6 +64,8 @@ def main(argumentos: list[str]) -> None:
         print(informe.escribir(RESULTADOS))
     elif paso == 'controles':
         print(controles.escribir(RESULTADOS))
+    elif paso == 'ajustar':
+        ajuste.correr()
     else:
         print(__doc__)
 

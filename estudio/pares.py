@@ -37,7 +37,9 @@ ESTACIONES_METAR = tuple(e.oaci for e in ESTACIONES if e.metar_completo)
 
 def observaciones_smn() -> pd.DataFrame:
     partes = [leer.leer_smn(local.leer(r).decode('latin-1')) for r in local.archivos('smn/datohorario/')]
-    return pd.concat(partes, ignore_index=True).drop_duplicates(['oaci', 'hora'], keep='last')
+    # Un archivo sin las estaciones de la región da una tabla vacía, que deja las columnas como objeto.
+    tabla = pd.concat(partes, ignore_index=True).astype({'temperatura': float, 'viento': float})
+    return tabla.drop_duplicates(['oaci', 'hora'], keep='last')
 
 
 def partes_synop() -> pd.DataFrame:
@@ -71,17 +73,20 @@ def ventanas_metar(metar: pd.DataFrame) -> pd.DataFrame:
     return tabla[tabla['partes'] >= METAR_MINIMOS].drop(columns='partes')
 
 
-def pronosticos(modelo: str, oaci: str) -> pd.DataFrame:
-    """Todas las series de un modelo en una estación, con una fila por hora UTC."""
+def pronosticos(modelo: str, oaci: str, prefijos: tuple[str, ...] = ('open-meteo/anteriores/',)) -> pd.DataFrame:
+    """Todas las series de un modelo en una estación, con una fila por hora UTC.
+
+    Lee los archivos de cada prefijo, en ese orden. Si dos traen la misma hora, queda el último.
+    """
     partes = []
-    for ruta in local.archivos(f'open-meteo/anteriores/{modelo}/{oaci}/'):
+    for ruta in [r for p in prefijos for r in local.archivos(f'{p}{modelo}/{oaci}/')]:
         datos = json.loads(local.leer(ruta))
         h = datos['hourly']
         partes.append(pd.DataFrame({k: np.asarray(v, dtype='float32') for k, v in h.items() if k != 'time'},
                                    index=pd.to_datetime(h['time'])))
     if not partes:
         return pd.DataFrame()
-    tabla = pd.concat(partes).sort_index()
+    tabla = pd.concat(partes).sort_index(kind='stable')
     tabla = tabla[~tabla.index.duplicated(keep='last')]
     completo = pd.date_range(tabla.index[0], tabla.index[-1], freq='h')
     return tabla.reindex(completo)

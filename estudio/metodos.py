@@ -47,6 +47,18 @@ def filas_minimas_regresion(modelos: int) -> int:
     return 2 * modelos + 2
 
 
+def ajustar_regresion(ent: pd.DataFrame, modelos: list[str]) -> tuple[float, np.ndarray]:
+    """Constante c y pesos w ≥ 0 de obs ≈ c + Σ w·modelo, por mínimos cuadrados no negativos.
+
+    La constante entra como dos columnas (+1 y −1) para que pueda ser negativa. La usan la
+    compuerta y el ajuste semanal del modelo propio (`estudio/ajuste.py`).
+    """
+    x = ent[modelos].to_numpy(dtype=float)
+    a = np.column_stack([np.ones(len(ent)), -np.ones(len(ent)), x])
+    w, _ = nnls(a, ent['obs'].to_numpy(dtype=float))
+    return float(w[0] - w[1]), w[2:]
+
+
 def predecir_continua(ent: pd.DataFrame, pru: pd.DataFrame, modelos: list[str]) -> tuple[dict[str, np.ndarray], str]:
     """Predicciones de cada método sobre `pru`, y el nombre del mejor modelo solo."""
     errores = {m: ema(ent[m].to_numpy(), ent['obs'].to_numpy()) for m in modelos}
@@ -71,11 +83,8 @@ def predecir_continua(ent: pd.DataFrame, pru: pd.DataFrame, modelos: list[str]) 
         e = ent[ent['oaci'] == oaci]
         if len(e) < filas_minimas_regresion(len(modelos)):
             continue
-        x = e[modelos].to_numpy(dtype=float)
-        a = np.column_stack([np.ones(len(e)), -np.ones(len(e)), x])
-        w, _ = nnls(a, e['obs'].to_numpy(dtype=float))
-        x_pru = f_pru[filas]
-        regresion[filas] = w[0] - w[1] + x_pru @ w[2:]
+        constante, pesos = ajustar_regresion(e, modelos)
+        regresion[filas] = constante + f_pru[filas] @ pesos
     salida['regresion'] = regresion
     return salida, mejor
 

@@ -1,0 +1,32 @@
+# Fase 8, etapa C: publica el modelo propio (viento a 10 m en Rosario Aero) con la última corrida de
+# cada modelo de entrada. Corre cada 6 h, después de que llegan las corridas más lentas (JMA y CMA,
+# unas 9 h y media después de su hora de inicio). Las credenciales de R2 están en los secretos del
+# repositorio, nunca en el código.
+name: Modelo propio
+
+on:
+  schedule:
+    - cron: '15 4,10,16,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: propio
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - run: python -m trabajos.propio publicar
+        env:
+          R2_CUENTA: ${{ secrets.R2_CUENTA }}
+          R2_CLAVE_ID: ${{ secrets.R2_CLAVE_ID }}
+          R2_SECRETO: ${{ secrets.R2_SECRETO }}

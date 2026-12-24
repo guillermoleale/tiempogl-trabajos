@@ -15,6 +15,8 @@ Desde la Fase 8, otros trabajos guardan datos de pronósticos y observaciones en
 | Archivo crudo (`trabajos/archivo.py`) | 6 h | Rayos publicados, SMN, OGIMET, IEM y Open-Meteo | En `tiempogl-crudo`: rayos a menos de 100 km de las estaciones, observaciones de cada día, la corrida de GFS de las 00 UTC y la probabilidad de lluvia de ECMWF |
 | Bajada del pasado (`trabajos/pasado.py`) | a mano; terminó el 24/12/2026 | Open-Meteo (pronósticos pasados), SMN, OGIMET e IEM | En `tiempogl-crudo`: pronósticos de 1 a 7 días y observaciones desde el 01/02/2024 |
 | Verificación en Rosario (`trabajos/verificacion.py`) | 2 veces por día, después del archivador | Open-Meteo (pronósticos pasados) y el dato horario del SMN guardado en `tiempogl-crudo` | `verificacion/rosario.json`: error de la temperatura de los modelos del panel en Rosario Aero |
+| Modelo propio (`trabajos/propio.py publicar`) | 6 h | Open-Meteo (pronóstico de 9 modelos y `meta.json` de cada uno) y el último ajuste | `propio/rosario.json`: viento a 10 m del modelo propio en Rosario Aero, con sus entradas |
+| Ajuste del modelo propio (`trabajos/propio.py bajar` y `estudio/ajuste.py`) | los lunes | Open-Meteo (pronósticos pasados) y el dato horario del SMN guardado en `tiempogl-crudo` | En `tiempogl-crudo`: el viento pasado de los días nuevos y el ajuste de la semana |
 
 ### Rayos
 
@@ -40,6 +42,22 @@ Mide la temperatura que pronosticaban los modelos del panel del sitio (ECMWF IFS
 
 Datos: Open-Meteo (CC BY 4.0) y SMN (CC BY 2.5 AR). El error es un cálculo de este proyecto, no un dato de las fuentes.
 
+### Modelo propio (Fase 8, etapa C)
+
+Un modelo más para el viento a 10 m en Rosario Aero (SAAR), armado con los pronósticos de 9 modelos globales. Es experimental y es un cálculo de este proyecto, no un dato de las fuentes: el sitio lo muestra en una columna aparte, al lado de los modelos de las fuentes, y nunca en su lugar.
+
+- **Entradas:** `ecmwf_ifs025`, `ecmwf_ifs`, `ecmwf_aifs025_single`, `gfs_global`, `icon_global`, `gem_global`, `jma_gsm`, `meteofrance_arpege_world` y `cma_grapes_global`, de Open-Meteo, en la celda más cercana a la estación y sin corregir por altura. UKMO no entra: su licencia (CC BY-SA 4.0) pasaría al resultado.
+- **Método, el que eligió el estudio de la etapa A:** los días 1 a 3, regresión (una constante más pesos no negativos, ajustados con los últimos 90 días de Rosario Aero); los días 4 a 7, promedio simple. En cada día entran los modelos con dato en al menos el 90 % de las filas de entrenamiento de las 7 estaciones. Si la cuenta da negativo, el viento vale 0.
+- **Ajuste semanal, los lunes:** `python -m trabajos.propio bajar` suma a `tiempogl-crudo` el viento pasado de los días nuevos (unas 63 llamadas a Open-Meteo por semana). `python -m estudio ajustar` arma los pares de las 7 estaciones, vuelve a pasar la compuerta de la etapa A con los meses cerrados y rehace los pesos. Un día que deja de ganarle al mejor modelo solo en todos los meses deja de publicarse. Cada ajuste queda guardado.
+- **Publicación, cada 6 h:** `python -m trabajos.propio publicar` lee en `meta.json` la última corrida de cada modelo y hasta dónde llega (`data_end_time` menos un paso), pide la serie a la API (una llamada) y publica `propio/rosario.json`. Cada modelo entra solo con su última corrida: pasado su fin, la API completa con corridas anteriores, y eso no se usa. Si falta una entrada en una hora, esa hora queda sin valor. El día de anticipación de cada hora es ⌈(hora − corrida más vieja de las entradas) / 24 h⌉, al menos 1; pasado el día 7 no hay valor. Si el último ajuste tiene más de 15 días, no se publican valores.
+- **Hasta dónde llega:** después de las corridas de las 06 y las 18 UTC, ICON termina a +120 h y JMA a +132 h, y el modelo propio llega a unos 5 días. Después de las de las 00 y las 12 UTC llega más lejos.
+- **Qué trae el archivo:** cada hora lleva su día de anticipación, el valor y, de cada modelo de entrada, su corrida y su valor. Además trae el ajuste (método, modelos, constante y pesos de cada día, período de entrenamiento, fecha del ajuste y resultado de la compuerta contra el mejor modelo solo) y la corrida de cada modelo.
+- **Aceptación:** `tests/test_ajuste.py::test_un_dia_que_deja_de_pasar_la_compuerta_no_se_publica` arma un ajuste en el que un día no pasa la compuerta y comprueba que la publicación no tiene valores en ese día.
+
+Los nombres de `meta.json` de cada modelo se revisaron el 24/12/2026 contra la API de corridas sueltas: el viento de `gfs_global` es el de `ncep_gfs013`, `dwd_icon` redirige a `dwd_icon_global_native` y la de GEM vigente es `cmc_gem_gdps_15km` (`cmc_gem_gdps` quedó en mayo de 2026). Una `meta.json` cuya corrida tiene más de 4 pasos de actualización deja a ese modelo sin dato.
+
+Datos: Open-Meteo (CC BY 4.0) y SMN (CC BY 2.5 AR).
+
 ### Archivo crudo (Fase 8)
 
 Lo crudo es lo bajado de cada fuente tal como vino, comprimido con gzip, con la URL pedida y la hora de bajada en los metadatos del objeto. No se reescribe nunca. Las estaciones son las 7 de la región que lista `trabajos/estaciones.py`, con número OMM y código OACI de la lista de estaciones del SMN.
@@ -48,6 +66,8 @@ Lo crudo es lo bajado de cada fuente tal como vino, comprimido con gzip, con la 
 - `open-meteo/gfs/AAAA/MM/DD/00Z.json.gz`: la corrida entera de GFS de las 00 UTC, de 16 días.
 - `open-meteo/probabilidad/AAAA/MM/DD/HHMMZ.json.gz`: la probabilidad de lluvia de ECMWF que muestra el sitio, con los metadatos de la corrida del ensamble en `-meta.json.gz`.
 - `open-meteo/verificacion/{modelo}/SAAR/{desde}_{hasta}.json.gz`: lo que pidió la verificación en Rosario (ver arriba).
+- `open-meteo/propio/{modelo}/{OACI}/{desde}_{hasta}.json.gz`: el viento de 1 a 7 días antes (`wind_speed_10m_previous_dayN`) de los modelos del modelo propio en las 7 estaciones, desde el 23/12/2026, el día siguiente al último de la bajada del pasado.
+- `propio/viento/AAAAMMDDTHHMMZ.json`: cada ajuste semanal del modelo propio. No se reescribe: el que publica es el último.
 - `smn/datohorario/AAAA/datohorarioAAAAMMDD.txt.gz`: el dato horario del SMN de cada día, en hora oficial argentina.
 - `ogimet/synop/{OMM}/AAAA-MM.txt.gz` (por mes, del pasado) y `ogimet/synop/{OMM}/diario/AAAA-MM-DD.txt.gz` (por día, desde el archivador): partes SYNOP.
 - `iem/metar/AAAA.csv.gz` (por año) e `iem/metar/diario/AAAA-MM-DD.csv.gz` (por día): partes METAR.
@@ -75,13 +95,14 @@ python -m estudio pares      # una tabla Parquet por variable, en la copia local
 python -m estudio evaluar    # resultados en resultados/etapa-a/
 python -m estudio informe    # tablas en Markdown, en resultados/etapa-a/tablas.md
 python -m estudio controles  # controles de los datos, en resultados/etapa-a/controles.md
+python -m estudio ajustar    # ajuste del modelo propio (etapa C); lo corre el trabajo de los lunes
 ```
 
 ## Reglas
 
 - Ninguna URL de fuente fuera de `trabajos/fuentes.py`.
 - Sin claves en el código. Las credenciales de R2 (`R2_CUENTA`, `R2_CLAVE_ID`, `R2_SECRETO`) están en los secretos del repositorio. La clave solo puede leer y escribir en los buckets `tiempogl` y `tiempogl-crudo`.
-- No se generan ni se corrigen datos: se recortan y se ordenan.
+- No se generan ni se corrigen datos de las fuentes: se recortan y se ordenan. La única excepción es el modelo propio de la Fase 8, que se publica aparte y rotulado como cálculo de este proyecto.
 - Horas en UTC.
 - R2 borra solo lo viejo: `rayos/` a 1 día y `wrf/` a 3 días. En `tiempogl-crudo` no se borra nada.
 
