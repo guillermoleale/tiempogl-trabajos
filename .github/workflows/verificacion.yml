@@ -1,0 +1,31 @@
+# Fase 8, etapa B: error reciente de los modelos del panel en Rosario Aero. Corre
+# después del archivador, que guarda el dato horario del SMN en tiempogl-crudo.
+# Las credenciales de R2 están en los secretos del repositorio, nunca en el código.
+name: Verificación en Rosario
+
+on:
+  schedule:
+    - cron: '10 7,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacion
+  cancel-in-progress: false
+
+jobs:
+  verificacion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+      - run: python -m trabajos.verificacion
+        env:
+          R2_CUENTA: ${{ secrets.R2_CUENTA }}
+          R2_CLAVE_ID: ${{ secrets.R2_CLAVE_ID }}
+          R2_SECRETO: ${{ secrets.R2_SECRETO }}
