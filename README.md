@@ -13,7 +13,7 @@ Desde la Fase 8, otros trabajos guardan datos de pronósticos y observaciones en
 | Rayos (`trabajos/rayos.py`) | 10 min | GLM de GOES-19, NOAA (`noaa-goes19`, `GLM-L2-LCFA`) | `rayos/AAAAMMDDTHHMMZ.json` por ventana de 10 min y el índice `rayos/ultimo.json` |
 | WRF (`trabajos/wrf.py`) | media hora, de 2 a 5 h después de cada corrida | WRF determinístico 4 km del SMN (`smn-ar-wrf`) | `wrf/AAAA/MM/DD/HHMMZ/AAAA-MM-DDTHHMM/{variable}.gz` por hora y variable, y el índice `wrf/ultimo.json` |
 | Archivo crudo (`trabajos/archivo.py`) | 6 h | Rayos publicados, SMN, OGIMET, IEM y Open-Meteo | En `tiempogl-crudo`: rayos a menos de 100 km de las estaciones, observaciones de cada día, la corrida de GFS de las 00 UTC y la probabilidad de lluvia de ECMWF |
-| Bajada del pasado (`trabajos/pasado.py`) | 1 h, hasta terminar | Open-Meteo (pronósticos pasados), SMN, OGIMET e IEM | En `tiempogl-crudo`: pronósticos de 1 a 7 días y observaciones desde el 01/02/2024 |
+| Bajada del pasado (`trabajos/pasado.py`) | a mano; terminó el 24/12/2026 | Open-Meteo (pronósticos pasados), SMN, OGIMET e IEM | En `tiempogl-crudo`: pronósticos de 1 a 7 días y observaciones desde el 01/02/2024 |
 
 ### Rayos
 
