@@ -9,9 +9,13 @@ Corre cada semana, después de `python -m trabajos.propio bajar`:
 3. Compuerta de la etapa A con los meses cerrados: en cada día de anticipación, el método de ese día
    (regresión los días 1 a 3, promedio del 4 al 7, los que eligió el estudio) tiene que ganarle al
    mejor modelo solo en todos los meses. Si un día deja de pasar, la publicación no lo muestra.
-4. Ajuste con los últimos ENTRENO días: entran los modelos con dato en al menos el 90 % de las filas
+4. Compuerta de traslado (etapa D), con los mismos meses: los pesos de Rosario Aero de cada mes,
+   aplicados en las otras 6 estaciones, tienen que ganarle al mejor modelo solo de esas estaciones en
+   todos los meses. Solo decide qué días van al mapa: el panel de Rosario Aero sigue la compuerta del
+   paso 3.
+5. Ajuste con los últimos ENTRENO días: entran los modelos con dato en al menos el 90 % de las filas
    de entrenamiento de las 7 estaciones, como en la compuerta. Los pesos son los de Rosario Aero.
-5. Guarda el ajuste en `tiempogl-crudo`, en `propio/viento/AAAAMMDDTHHMMZ.json`. Cada ajuste es un
+6. Guarda el ajuste en `tiempogl-crudo`, en `propio/viento/AAAAMMDDTHHMMZ.json`. Cada ajuste es un
    archivo nuevo: los anteriores quedan.
 
 Cada método se guarda como constante + Σ peso·modelo, que es lo que aplica `trabajos.propio`.
@@ -22,6 +26,7 @@ from __future__ import annotations
 import json
 from datetime import date, datetime, timedelta, timezone
 
+import numpy as np
 import pandas as pd
 
 from trabajos import fuentes, propio, r2
@@ -78,6 +83,45 @@ def compuerta(tabla: pd.DataFrame) -> dict[int, dict]:
     return resultado
 
 
+def traslado(tabla: pd.DataFrame) -> dict[int, dict]:
+    """Compuerta de traslado de cada día, con los meses de `tabla`.
+
+    En cada mes, la constante y los pesos de Rosario Aero (los de su entrenamiento, como en la compuerta)
+    se aplican en las otras estaciones. Se compara el error de todas sus filas del mes con el del mejor
+    modelo solo, elegido con el entrenamiento de esas mismas estaciones. Un mes sin pesos de Rosario Aero
+    cuenta como perdido. Pasa el día que gana todos los meses.
+    """
+    resultado = {}
+    for dia, metodo in METODO.items():
+        mejoras: dict[str, float | None] = {}
+        for p in evaluar.pliegues(tabla[tabla['horizonte'] == dia], 'viento'):
+            otras = p.prueba[p.prueba['oaci'] != ESTACION]
+            ent_otras = p.entreno[p.entreno['oaci'] != ESTACION]
+            if not len(otras) or not len(ent_otras):
+                continue
+            mes = p.mes.strftime('%Y-%m')
+            propias = int((p.entreno['oaci'] == ESTACION).sum())
+            if metodo == 'regresion' and propias < metodos.filas_minimas_regresion(len(p.modelos)):
+                mejoras[mes] = None
+                continue
+            constante, pesos = coeficientes(p.entreno, p.modelos, metodo, ESTACION)
+            obs = otras['obs'].to_numpy(dtype=float)
+            propio_mes = constante + otras[p.modelos].to_numpy(dtype=float) @ np.array([pesos[m] for m in p.modelos])
+            obs_ent = ent_otras['obs'].to_numpy(dtype=float)
+            mejor = min(p.modelos, key=lambda m: metodos.ema(ent_otras[m].to_numpy(dtype=float), obs_ent))
+            mejoras[mes] = 1 - metodos.ema(propio_mes, obs) / metodos.ema(otras[mejor].to_numpy(dtype=float), obs)
+        validas = [m for m in mejoras.values() if m is not None]
+        resultado[dia] = {
+            'pasa': bool(mejoras) and all(m is not None and m > 0 for m in mejoras.values()),
+            'meses': len(mejoras), 'ganados': sum(m > 0 for m in validas),
+            'mejoraMedia': round(float(np.mean(validas)), 4) if validas else None,
+            'mejoraMinima': round(float(np.min(validas)), 4) if validas else None,
+            'desde': min(mejoras) if mejoras else None, 'hasta': max(mejoras) if mejoras else None,
+            'estaciones': sorted(set(tabla['oaci']) - {ESTACION}),
+        }
+    return resultado
+
+
 def coeficientes(ent: pd.DataFrame, modelos: list[str], metodo: str, oaci: str) -> tuple[float, dict[str, float]]:
     """Constante y pesos del método para una estación, con lo mismo que usa `metodos.predecir_continua`."""
     if metodo == 'promedio':
@@ -112,7 +156,9 @@ def ajustar(tabla: pd.DataFrame, ahora: datetime) -> dict:
     tabla = tabla.dropna(subset=['obs'])
     hasta = min(tabla['hora'].max().date(), ultimo_dia_cerrado(ahora))
     tabla = tabla[tabla['hora'] < pd.Timestamp(hasta) + pd.Timedelta(days=1)]
-    resultado = compuerta(tabla[tabla['hora'] < fin_meses_cerrados(hasta)])
+    cerrados = tabla[tabla['hora'] < fin_meses_cerrados(hasta)]
+    resultado = compuerta(cerrados)
+    resultado_traslado = traslado(cerrados)
     dias = []
     for dia in METODO:
         ajuste = ajustar_dia(tabla, dia, hasta)
@@ -122,7 +168,8 @@ def ajustar(tabla: pd.DataFrame, ahora: datetime) -> dict:
             ajuste = {**ajuste, 'constante': None, 'pesos': None}
         motivo = None if pasa else ('sin datos para ajustar' if sin_ajuste and resultado[dia]['pasa']
                                     else 'no le gana al mejor modelo solo en todos los meses')
-        dias.append({**ajuste, 'pasa': pasa, 'motivo': motivo, 'compuerta': resultado[dia]})
+        dias.append({**ajuste, 'pasa': pasa, 'motivo': motivo, 'compuerta': resultado[dia],
+                     'traslado': resultado_traslado[dia]})
     return {
         'version': 1,
         'calculado': propio.iso(ahora),
@@ -155,6 +202,8 @@ def correr(ahora: datetime | None = None) -> None:
     for d in datos['dias']:
         c = d['compuerta']
         mejora = '' if c['mejoraMedia'] is None else f', mejora media {c["mejoraMedia"]:.1%}, peor mes {c["mejoraMinima"]:.1%}'
+        t = d['traslado']
         print(f'día {d["dia"]}: {d["metodo"]}, {"pasa" if d["pasa"] else "NO pasa"} '
-              f'({c["ganados"]} de {c["meses"]} meses{mejora}), {len(d["modelos"])} modelos', flush=True)
+              f'({c["ganados"]} de {c["meses"]} meses{mejora}), {len(d["modelos"])} modelos; traslado: '
+              f'{"pasa" if t["pasa"] else "NO pasa"} ({t["ganados"]} de {t["meses"]} meses)', flush=True)
 

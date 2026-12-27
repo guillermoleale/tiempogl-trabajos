@@ -20,6 +20,10 @@ Formato de cada archivo, antes de comprimir:
 - Los valores: un entero de 16 bits con signo por celda, fila por fila de sur a
   norte y cada fila de oeste a este. Primero va el byte bajo de todas las celdas
   y después el alto: así gzip comprime mejor.
+
+El modelo propio en el mapa (`trabajos.propio_mapa`) usa la misma forma con la grilla
+en grados: `proyeccion` es `{"tipo": "latlon"}`, `x0` y `y0` son la longitud y la
+latitud del centro de la primera celda, y `dx` y `dy` el paso en grados.
 """
 
 from __future__ import annotations

@@ -16,6 +16,7 @@ Desde la Fase 8, otros trabajos guardan datos de pronósticos y observaciones en
 | Bajada del pasado (`trabajos/pasado.py`) | a mano; terminó el 24/12/2026 | Open-Meteo (pronósticos pasados), SMN, OGIMET e IEM | En `tiempogl-crudo`: pronósticos de 1 a 7 días y observaciones desde el 01/02/2024 |
 | Verificación en Rosario (`trabajos/verificacion.py`) | 2 veces por día, después del archivador | Open-Meteo (pronósticos pasados) y el dato horario del SMN guardado en `tiempogl-crudo` | `verificacion/rosario.json`: error de la temperatura de los modelos del panel en Rosario Aero |
 | Modelo propio (`trabajos/propio.py publicar`) | 6 h | Open-Meteo (pronóstico de 9 modelos y `meta.json` de cada uno) y el último ajuste | `propio/rosario.json`: viento a 10 m del modelo propio en Rosario Aero, con sus entradas |
+| Modelo propio en el mapa (`trabajos/propio_mapa.py`) | 6 h, después del anterior | Archivos de grilla de Open-Meteo en S3 (9 modelos) y el último ajuste | `propio/mapa/AAAA/MM/DD/HHMMZ/AAAA-MM-DDTHHMM/wind_speed_10m.gz` por hora y el índice `propio/mapa/ultimo.json` |
 | Ajuste del modelo propio (`trabajos/propio.py bajar` y `estudio/ajuste.py`) | los lunes | Open-Meteo (pronósticos pasados) y el dato horario del SMN guardado en `tiempogl-crudo` | En `tiempogl-crudo`: el viento pasado de los días nuevos y el ajuste de la semana |
 
 ### Rayos
@@ -55,6 +56,19 @@ Un modelo más para el viento a 10 m en Rosario Aero (SAAR), armado con los pron
 - **Aceptación:** `tests/test_ajuste.py::test_un_dia_que_deja_de_pasar_la_compuerta_no_se_publica` arma un ajuste en el que un día no pasa la compuerta y comprueba que la publicación no tiene valores en ese día.
 
 Los nombres de `meta.json` de cada modelo se revisaron el 24/12/2026 contra la API de corridas sueltas: el viento de `gfs_global` es el de `ncep_gfs013`, `dwd_icon` redirige a `dwd_icon_global_native` y la de GEM vigente es `cmc_gem_gdps_15km` (`cmc_gem_gdps` quedó en mayo de 2026). Una `meta.json` cuya corrida tiene más de 4 pasos de actualización deja a ese modelo sin dato.
+
+Datos: Open-Meteo (CC BY 4.0) y SMN (CC BY 2.5 AR).
+
+### Modelo propio en el mapa (Fase 8, etapa D)
+
+El mismo modelo propio, sobre una grilla de 0,1° que cubre las 7 estaciones con unos 25 km de margen (35 × 43 celdas, con el centro de una en Rosario Aero). Es experimental y es un cálculo de este proyecto: el sitio lo muestra como un modelo más del mapa, rotulado, solo para el viento, y nunca en lugar de las fuentes.
+
+- **Qué días:** los que pasan dos compuertas. La de Rosario Aero es la del panel. La de traslado la suma el ajuste de los lunes: la constante y los pesos de Rosario Aero de cada mes, aplicados en las otras 6 estaciones, tienen que ganarle al mejor modelo solo de esas estaciones en todos los meses cerrados. Al 24/12/2026 pasan los días 4 a 7 (promedio simple, 30 de 30 meses); los días 1 a 3 (regresión) no pasan: ganan 23, 28 y 28 de 30 meses.
+- **Qué horas:** las 00, 06, 12 y 18 UTC, las únicas que tienen los 9 modelos. Las demás no se calculan: no hay interpolación en el tiempo. El día de anticipación se cuenta como en el panel, desde la corrida más vieja de las entradas.
+- **Entradas:** los archivos de grilla que Open-Meteo publica en S3 (`data_spatial`), los mismos que lee el mapa del sitio, en la última corrida terminada de cada modelo. No pide nada a la API. Lee por rangos solo el rectángulo de la zona: de 4 a 9 pedidos por archivo. La grilla de ICON sale de `coordinates.om` (18 MB, un pedido por corrida del trabajo).
+- **Cuenta:** en cada celda, la celda más cercana de cada modelo, sin interpolar ni mezclar celdas; la velocidad de cada modelo sale de u y v (GEM la trae hecha); después, constante + Σ peso·modelo en km/h, como en el panel, y 0 si da negativo. Se guarda en m/s, la unidad de la escala de colores del mapa.
+- **Archivos:** uno por hora, con la forma de los del WRF y la grilla en grados (ver `trabajos/wrf.py`), en una carpeta por publicación. La cabecera de cada archivo trae el día, el método y la corrida de cada entrada. El índice `propio/mapa/ultimo.json` va al final y trae el ajuste de cada día con sus dos compuertas, las corridas, la zona y las horas. Si el ajuste y las corridas no cambiaron, no se sube nada.
+- **Aceptación:** sin red, `tests/test_propio_mapa.py::test_un_dia_que_no_pasa_la_compuerta_de_traslado_no_se_publica`. Con red (`pytest -m red`), `tests/test_propio_mapa_publicado.py`: cada entrada leída en S3 da en Rosario Aero lo mismo que la API de corridas sueltas, y la celda de Rosario Aero publicada es la cuenta del panel con los valores de la API, con 0,1 km/h de tolerancia.
 
 Datos: Open-Meteo (CC BY 4.0) y SMN (CC BY 2.5 AR).
 
@@ -104,14 +118,14 @@ python -m estudio ajustar    # ajuste del modelo propio (etapa C); lo corre el t
 - Sin claves en el código. Las credenciales de R2 (`R2_CUENTA`, `R2_CLAVE_ID`, `R2_SECRETO`) están en los secretos del repositorio. La clave solo puede leer y escribir en los buckets `tiempogl` y `tiempogl-crudo`.
 - No se generan ni se corrigen datos de las fuentes: se recortan y se ordenan. La única excepción es el modelo propio de la Fase 8, que se publica aparte y rotulado como cálculo de este proyecto.
 - Horas en UTC.
-- R2 borra solo lo viejo: `rayos/` a 1 día y `wrf/` a 3 días. En `tiempogl-crudo` no se borra nada.
+- R2 borra solo lo viejo: `rayos/` a 1 día, `wrf/` y `propio/mapa/` a 3 días. En `tiempogl-crudo` no se borra nada.
 
 ## Pruebas
 
 ```bash
 pip install -r requirements.txt -r requirements-estudio.txt
 python -m pytest            # sin red
-python -m pytest -m red     # compara lo publicado con los archivos del GLM y del SMN
+python -m pytest -m red     # compara lo publicado con los archivos del GLM y del SMN, y el mapa del modelo propio con la API
 ```
 
 ## Licencia

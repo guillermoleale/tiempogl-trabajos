@@ -106,6 +106,25 @@ def test_un_dia_que_deja_de_pasar_la_compuerta_no_se_publica():
     assert dia_2['dia'] == 2 and dia_2['pasa'] is False and dia_2['motivo']
 
 
+def test_compuerta_de_traslado():
+    """Etapa D: los pesos de Rosario Aero, aplicados en otra estación. Es otra compuerta: el panel sigue
+    con la de Rosario Aero."""
+    saar = pares_inventados(corrimiento_dia_2=False)
+    otra = pares_inventados(semilla=5, corrimiento_dia_2=False).assign(oaci='SAAP')
+    # En Paraná, ICON viene corrido +6 km/h los días 1 a 3: los pesos de Rosario Aero, que lo usan,
+    # pierden ahí contra GFS solo. El promedio de los días 4 a 7 le gana a cada modelo en las dos.
+    otra.loc[otra['horizonte'] <= 3, 'icon_global'] += 6
+    datos = ajuste.ajustar(pd.concat([saar, otra], ignore_index=True), AHORA)
+    dias = {d['dia']: d for d in datos['dias']}
+    assert [dias[n]['traslado']['pasa'] for n in range(1, 8)] == [False] * 3 + [True] * 4
+    assert all(dias[n]['pasa'] for n in range(1, 8))
+    t = dias[1]['traslado']
+    assert t['estaciones'] == ['SAAP'] and t['ganados'] == 0 and t['meses'] == 7 and t['mejoraMedia'] < 0
+    assert dias[4]['traslado'] | {'mejoraMedia': None, 'mejoraMinima': None} == {
+        'pasa': True, 'meses': 7, 'ganados': 7, 'mejoraMedia': None, 'mejoraMinima': None,
+        'desde': '2026-04', 'hasta': '2026-10', 'estaciones': ['SAAP']}
+
+
 def test_sin_datos_para_ajustar():
     tabla = pares_inventados(corrimiento_dia_2=False)
     # En los últimos 90 días, ICON falta en el día 6: queda un solo modelo y no hay ajuste.

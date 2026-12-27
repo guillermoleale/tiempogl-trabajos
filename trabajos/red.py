@@ -8,23 +8,22 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from email.message import Message
 
 ESPERA_S = 30
 REINTENTOS = 3
 AGENTE = 'tiempogl-trabajos (+https://github.com/guillermoleale/tiempogl-trabajos)'
 
 
-def pedir(url: str, metodo: str = 'GET', cuerpo: bytes | None = None,
-          encabezados: dict[str, str] | None = None, espera_s: float = ESPERA_S,
-          reintentos: int = REINTENTOS) -> bytes:
-    """Hace el pedido y devuelve el cuerpo. Reintenta ante errores de red y 5xx."""
+def _pedir(url: str, metodo: str, cuerpo: bytes | None, encabezados: dict[str, str] | None,
+           espera_s: float, reintentos: int) -> tuple[bytes, Message]:
     enc = {'User-Agent': AGENTE, **(encabezados or {})}
     ultimo: Exception | None = None
     for intento in range(reintentos):
         try:
             req = urllib.request.Request(url, data=cuerpo, method=metodo, headers=enc)
             with urllib.request.urlopen(req, timeout=espera_s) as r:
-                return r.read()
+                return r.read(), r.headers
         except urllib.error.HTTPError as e:
             if e.code < 500:
                 raise
@@ -34,6 +33,19 @@ def pedir(url: str, metodo: str = 'GET', cuerpo: bytes | None = None,
         time.sleep(2 ** intento)
     assert ultimo is not None
     raise ultimo
+
+
+def pedir(url: str, metodo: str = 'GET', cuerpo: bytes | None = None,
+          encabezados: dict[str, str] | None = None, espera_s: float = ESPERA_S,
+          reintentos: int = REINTENTOS) -> bytes:
+    """Hace el pedido y devuelve el cuerpo. Reintenta ante errores de red y 5xx."""
+    return _pedir(url, metodo, cuerpo, encabezados, espera_s, reintentos)[0]
+
+
+def largo(url: str, espera_s: float = ESPERA_S) -> int:
+    """Tamaño en bytes de un archivo remoto, por la cabecera Content-Length de un pedido HEAD."""
+    _, cabeceras = _pedir(url, 'HEAD', None, None, espera_s, REINTENTOS)
+    return int(cabeceras['Content-Length'])
 
 
 def listar(bucket: str, prefijo: str) -> list[tuple[str, int]]:

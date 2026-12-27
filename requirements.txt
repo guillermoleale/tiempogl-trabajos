@@ -1,4 +1,6 @@
-# Versiones fijas. Licencias: h5py y numpy BSD-3-Clause, pytest MIT.
+# Versiones fijas. Licencias: h5py y numpy BSD-3-Clause, pytest MIT, omfiles GPL-2.0-only (se puede
+# combinar: este repositorio es GPL-2.0-or-later).
 h5py==3.16.0
 numpy==2.5.5
+omfiles==1.2.0
 pytest==9.2.0

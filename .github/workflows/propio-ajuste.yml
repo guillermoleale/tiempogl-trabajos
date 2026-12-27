@@ -1,6 +1,6 @@
 # Fase 8, etapa C: ajuste semanal del modelo propio. Suma a tiempogl-crudo los días nuevos de
 # pronósticos pasados de viento, vuelve a pasar la compuerta de la etapa A con los meses cerrados,
-# rehace los pesos y publica con el ajuste nuevo. Corre los lunes. Las credenciales de R2 están en
+# rehace los pesos, suma la compuerta de traslado del mapa y publica con el ajuste nuevo. Corre los lunes. Las credenciales de R2 están en
 # los secretos del repositorio, nunca en el código.
 name: Ajuste del modelo propio
 
@@ -34,3 +34,4 @@ jobs:
       - run: python -m trabajos.propio bajar
       - run: python -m estudio ajustar
       - run: python -m trabajos.propio publicar
+      - run: python -m trabajos.propio_mapa

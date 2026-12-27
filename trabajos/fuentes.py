@@ -12,6 +12,9 @@ OPEN_METEO_ANTERIORES = 'https://previous-runs-api.open-meteo.com/v1/forecast'
 OPEN_METEO_CORRIDA = 'https://single-runs-api.open-meteo.com/v1/forecast'
 OPEN_METEO_PRONOSTICO = 'https://api.open-meteo.com/v1/forecast'
 OPEN_METEO_DATOS = 'https://api.open-meteo.com/data'
+# Archivos de grilla de Open-Meteo en su bucket S3 público (datos abiertos en AWS), los mismos que
+# lee el mapa del sitio. Sin key.
+OPEN_METEO_S3 = 'https://openmeteo.s3.amazonaws.com'
 
 # Observaciones. SMN: dato horario de sus estaciones (CC BY 2.5 AR). OGIMET: partes
 # SYNOP. IEM: archivo de partes METAR (dominio público).
