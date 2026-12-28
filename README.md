@@ -112,11 +112,37 @@ python -m estudio controles  # controles de los datos, en resultados/etapa-a/con
 python -m estudio ajustar    # ajuste del modelo propio (etapa C); lo corre el trabajo de los lunes
 ```
 
+### Estudio del pronóstico inmediato (Fase 9, etapa A)
+
+La carpeta `inmediato/` tampoco es un trabajo programado. Estudia si un pronóstico de las próximas 6 horas, hecho desde lo observado, les gana a la persistencia y al mejor modelo de las fuentes en cada estación, con rayos del GLM y con lluvia en los METAR. No publica nada: el informe está en el repositorio del sitio. Importa de `estudio/` solo `ajustar_logistica`, `sigmoide` y `brier`, y la copia local.
+
+Bajadas del pasado, al crudo:
+
+- `inmediato/glm.py`: los rayos del GLM desde el 01/02/2024, recortados a 600 km de Rosario Aero, con la llegada de cada archivo al bucket. Corre en el flujo `inmediato-pasado.yml`, un trabajo por mes.
+- `inmediato/wrf.py`: la lluvia de las horas 1 a 24 de cada corrida del WRF del SMN en la celda de cada estación. Mismo flujo.
+- `inmediato/ecmwf.py`: las corridas de ECMWF IFS de la API de corridas sueltas, 7 llamadas por corrida. Antes de cada pedido relee y anota el registro compartido de Open-Meteo, y para en 7.000 llamadas propias, en 9.000 en el registro o con un 429.
+
+El estudio:
+
+- `inmediato/reglas.py`: todo lo que se fija antes de medir la compuerta. Lo que sale de medir las demoras queda en `resultados/fase9-etapa-a/fijado.json`.
+- `inmediato/demoras.py`: demoras del GLM, del WRF, de ECMWF IFS y del METAR, y la edad de los rayos que ve quien mira el sitio, con todo el historial del trabajo de rayos.
+- `inmediato/calculo.py` y `inmediato/celdas.py`: el cálculo de los métodos en una hora de las observaciones. Es el único camino: el trabajo de la etapa B tiene que usar estas mismas funciones.
+- `inmediato/datos.py`, `inmediato/filas.py` y `inmediato/compuerta.py`: las filas de cada estación, horizonte y hora de las observaciones, la validación mes a mes hacia adelante y la compuerta.
+
+```bash
+pip install -r requirements.txt -r requirements-estudio.txt
+python -m inmediato sincronizar   # copia local; pide R2_CUENTA, R2_CLAVE_ID y R2_SECRETO en el entorno
+python -m inmediato demoras       # demoras medidas, en resultados/fase9-etapa-a/demoras/; pide gh con sesión
+python -m inmediato controles     # lo pedido que falta y los archivos del GLM por hora
+python -m inmediato compuerta     # con fijado.json ya subido; resultados en resultados/fase9-etapa-a/
+python -m inmediato informe       # tablas en Markdown, en resultados/fase9-etapa-a/tablas.md
+```
+
 ## Reglas
 
 - Ninguna URL de fuente fuera de `trabajos/fuentes.py`.
 - Sin claves en el código. Las credenciales de R2 (`R2_CUENTA`, `R2_CLAVE_ID`, `R2_SECRETO`) están en los secretos del repositorio. La clave solo puede leer y escribir en los buckets `tiempogl` y `tiempogl-crudo`.
-- No se generan ni se corrigen datos de las fuentes: se recortan y se ordenan. La única excepción es el modelo propio de la Fase 8, que se publica aparte y rotulado como cálculo de este proyecto.
+- No se generan ni se corrigen datos de las fuentes: se recortan y se ordenan. Las excepciones son el modelo propio de la Fase 8, que se publica aparte y rotulado como cálculo de este proyecto, y el estudio del pronóstico inmediato de la Fase 9, que todavía no publica nada.
 - Horas en UTC.
 - R2 borra solo lo viejo: `rayos/` a 1 día, `wrf/` y `propio/mapa/` a 3 días. En `tiempogl-crudo` no se borra nada.
 
