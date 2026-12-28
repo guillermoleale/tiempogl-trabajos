@@ -13,8 +13,8 @@
    compuertas y todos los modelos de ese día la tienen.
 4. Grilla: 0,1°, con el centro de una celda en Rosario Aero, sobre las 7 estaciones con unos 25 km de
    margen. Cada punto toma la celda más cercana de cada modelo, sin interpolar ni mezclar celdas. De u y v
-   sale la velocidad de cada modelo, y después se aplica constante + Σ peso·modelo en km/h, como en el
-   panel. Se guarda en m/s, la unidad de la escala de colores del mapa.
+   sale la velocidad de cada modelo, y después se aplica constante + Σ peso·modelo en km/h, con los de la
+   hora UTC, como en el panel. Se guarda en m/s, la unidad de la escala de colores del mapa.
 5. Sube un archivo por hora, con la forma de los del WRF (`trabajos.wrf`) y la grilla en grados, y al
    final el índice `propio/mapa/ultimo.json`. Si el ajuste y las corridas son los del índice publicado,
    no sube nada.
@@ -403,11 +403,12 @@ def horas_del_mapa(ajuste: dict, corridas: dict[str, CorridaS3],
     return base, horas
 
 
-def combinar(dia: dict, velocidades: dict[str, np.ndarray]) -> np.ndarray:
-    """constante + Σ peso·modelo en cada punto, en km/h, como `propio.valor`: 0 si da menos. NaN donde
-    falta algún modelo."""
-    total = np.full(next(iter(velocidades.values())).shape, float(dia['constante']))
-    for modelo, peso in dia['pesos'].items():
+def combinar(dia: dict, velocidades: dict[str, np.ndarray], hora: datetime) -> np.ndarray:
+    """constante + Σ peso·modelo en cada punto, en km/h, con los de la hora UTC de `hora`, como
+    `propio.valor`: 0 si da menos. NaN donde falta algún modelo."""
+    constante, pesos = propio.coeficientes_hora(dia, hora)
+    total = np.full(next(iter(velocidades.values())).shape, constante)
+    for modelo, peso in pesos.items():
         total = total + peso * velocidades[modelo]
     return np.maximum(total, 0.0)
 
@@ -460,8 +461,9 @@ def armar_indice(ajuste: dict, corridas: dict[str, CorridaS3], base: datetime | 
         'carpeta': carpeta(publicado),
         'variable': VARIABLE,
         'unidad': UNIDAD,
-        'ajuste': {'calculado': ajuste['calculado'], 'estacion': ajuste['estacion'],
-                   'entrenamiento': ajuste['entrenamiento'], 'vigente': propio.vigente(ajuste, ahora)},
+        'ajuste': {'version': ajuste.get('version', 1), 'calculado': ajuste['calculado'],
+                   'estacion': ajuste['estacion'], 'entrenamiento': ajuste['entrenamiento'],
+                   'vigente': propio.vigente(ajuste, ahora)},
         'dias': [resumen_dia(d) for d in ajuste['dias']],
         'corridas': [{'modelo': m, 'dominio': corridas[m].dominio, 'inicio': iso(corridas[m].inicio)}
                      for m in entradas if m in corridas],
@@ -522,7 +524,7 @@ def calcular(ajuste: dict, corridas: dict[str, CorridaS3], ahora: datetime,
             except (OSError, ValueError, RuntimeError, urllib.error.URLError) as e:
                 print(f'{iso(hora)}: no se pudo leer un modelo de entrada ({e}), la hora no se publica', flush=True)
                 continue
-            kmh = combinar(dia, velocidades)
+            kmh = combinar(dia, velocidades, hora)
             cuerpo = armar_archivo(cabecera(zona, dia, hora, base, corridas, publicado), kmh / KMH_POR_MS)
             archivos[clave_archivo(publicado, hora)] = cuerpo
             publicadas.append((hora, n))

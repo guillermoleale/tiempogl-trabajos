@@ -1,8 +1,9 @@
 """Relevamiento de métodos de combinación y posproceso (Fase 8), aparte del ajuste semanal.
 
-Nada de este paquete lo importa `estudio.ajuste` ni el trabajo de cada lunes: la compuerta semanal
-y lo que publica el sitio no cambian por este código. Usa las funciones de la etapa A
-(`estudio.evaluar`, `estudio.metodos`, `estudio.pares`) sin cambiarlas.
+Usa las funciones de la etapa A (`estudio.evaluar`, `estudio.metodos`, `estudio.pares`) sin cambiarlas.
+Desde el 28/12/2026, el ajuste de cada lunes (`estudio.ajuste`) usa la medición corregida (`medicion`),
+los pares del día 0 (`pares0`) y, a través de `estudio.coeficientes`, los métodos por hora de
+`candidatos`: un cambio en esos módulos cambia la compuerta que se publica.
 
     python -m estudio.relevamiento bajar-dia0   # pronósticos de anticipación corta de Rosario Aero (Open-Meteo)
     python -m estudio.relevamiento pares        # pares del día 0, desde la copia local

@@ -68,4 +68,4 @@ def test_la_celda_de_rosario_publicada_es_la_cuenta_del_panel():
         assert cabecera['entradas'] == [{'modelo': m, 'corrida': pm.iso(corridas[m])} for m in dia['modelos']]
         publicado_kmh = valores[zona.fila, zona.columna] * pm.KMH_POR_MS
         entradas = {m: valor_api(m, corridas[m], hora) for m in dia['modelos']}
-        assert abs(publicado_kmh - propio.valor(dia['constante'], dia['pesos'], entradas)) <= TOLERANCIA_KMH
+        assert abs(publicado_kmh - propio.valor(*propio.coeficientes_hora(dia, hora), entradas)) <= TOLERANCIA_KMH

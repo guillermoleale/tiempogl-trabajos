@@ -162,10 +162,22 @@ def test_combinar_aplica_el_ajuste_a_la_velocidad_de_cada_modelo():
     dia = {'constante': -2.0, 'pesos': {'gfs_global': 0.5, 'icon_global': 0.5}}
     gfs = np.array([[10.0, 1.0, np.nan]])
     icon = np.array([[20.0, 1.0, 5.0]])
-    assert np.allclose(pm.combinar(dia, {'gfs_global': gfs, 'icon_global': icon}), [[13.0, 0.0, np.nan]],
+    hora = CORRIDA + timedelta(hours=96)
+    assert np.allclose(pm.combinar(dia, {'gfs_global': gfs, 'icon_global': icon}, hora), [[13.0, 0.0, np.nan]],
                        equal_nan=True)
     # Es la cuenta del panel: el promedio de las velocidades, no la velocidad del promedio de u y v.
     assert propio.valor(-2.0, dia['pesos'], {'gfs_global': 10.0, 'icon_global': 20.0}) == 13.0
+
+
+def test_combinar_usa_los_coeficientes_de_la_hora_utc():
+    """Ajuste de la versión 2: una constante y un peso por hora UTC."""
+    dia = {'constante': [float(h) for h in range(24)],
+           'pesos': {'gfs_global': [0.5] * 24, 'icon_global': [0.5 if h != 18 else 0.0 for h in range(24)]}}
+    gfs, icon = np.array([[10.0]]), np.array([[20.0]])
+    seis = datetime(2026, 12, 28, 6, tzinfo=UTC)
+    dieciocho = datetime(2026, 12, 28, 18, tzinfo=UTC)
+    assert pm.combinar(dia, {'gfs_global': gfs, 'icon_global': icon}, seis)[0, 0] == 6 + 15
+    assert pm.combinar(dia, {'gfs_global': gfs, 'icon_global': icon}, dieciocho)[0, 0] == 18 + 5
 
 
 def test_archivo_del_mapa_en_grados_y_en_m_por_s():

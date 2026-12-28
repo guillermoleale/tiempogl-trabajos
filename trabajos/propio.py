@@ -4,7 +4,9 @@ Dos pasos, cada uno con su comando:
 
 - `python -m trabajos.propio bajar` (cada semana, antes del ajuste): pide a la API de pronósticos
   pasados el viento de 1 a 7 días de los modelos de entrada en las 7 estaciones, para los días UTC
-  cerrados que falten desde el fin de la bajada del pasado. Lo guarda en `tiempogl-crudo` tal como vino.
+  cerrados que falten desde el fin de la bajada del pasado. Pide también el día 0 de Rosario Aero, el de
+  menos de 24 h, con los 9 modelos en un solo pedido: la compuerta lo usa para medir el comienzo del día
+  1. Lo guarda en `tiempogl-crudo` tal como vino.
 - `python -m trabajos.propio publicar` (cada 6 h): lee el último ajuste, que arma cada semana
   `python -m estudio ajustar`, y la última corrida de cada modelo de entrada. Publica
   `propio/rosario.json` en el bucket `tiempogl` con la serie horaria del modelo propio.
@@ -12,6 +14,8 @@ Dos pasos, cada uno con su comando:
 Cada modelo entra solo con su última corrida, cortada donde esa corrida termina: la API completa
 después con corridas anteriores, y eso no se usa. Si falta un modelo de entrada en una hora, esa hora
 queda sin valor. Un día de anticipación que no pasó la compuerta en el último ajuste no se publica.
+Cada hora usa la constante y los pesos de su hora UTC (ajuste de la versión 2; en la versión 1 eran los
+mismos para todas las horas).
 
 Es un cálculo de este proyecto, no un dato de las fuentes: el sitio lo muestra al lado de ellas y nunca
 en su lugar. No corrige ni reemplaza los pronósticos de las fuentes.
@@ -62,6 +66,11 @@ ESPERA_S = 120
 PAUSA_S = 1.0
 # Una respuesta se guarda si trae todas las horas y el día 1 tiene dato en al menos esta parte de ellas.
 COBERTURA_DIA_1 = 0.9
+# Día 0 de Rosario Aero, con la forma de la bajada del relevamiento (`estudio.relevamiento.dia0`), que
+# llega hasta el fin de la bajada del pasado: una carpeta por grupo de modelos y una serie
+# `wind_speed_10m_{modelo}` por modelo. En la API de pronósticos pasados, la variable sin sufijo es el
+# día 0. Los 9 modelos con una variable son 9 series: Open-Meteo lo cuenta como un pedido.
+PREFIJO_DIA0 = 'open-meteo/dia0/'
 
 # Ajustes semanales, en `tiempogl-crudo`: uno por corrida del ajuste, que no se reescribe.
 PREFIJO_AJUSTE = 'propio/viento/'
@@ -126,11 +135,78 @@ def respuesta_valida(cuerpo: bytes, desde: date, hasta: date) -> bool:
     return sum(v is not None for v in series[0]) >= COBERTURA_DIA_1 * horas
 
 
+def url_dia0(desde: date, hasta: date) -> str:
+    params = {
+        'latitude': f'{ESTACION.lat:.4f}',
+        'longitude': f'{ESTACION.lon:.4f}',
+        'hourly': VARIABLE,
+        'models': ','.join(MODELOS),
+        'start_date': desde.isoformat(),
+        'end_date': hasta.isoformat(),
+        'timezone': 'GMT',
+        'elevation': 'nan',
+        'cell_selection': 'nearest',
+    }
+    return f'{fuentes.OPEN_METEO_ANTERIORES}?{urllib.parse.urlencode(params, safe=",")}'
+
+
+def carpeta_dia0() -> str:
+    return f'{PREFIJO_DIA0}{ESTACION.oaci}/{"+".join(MODELOS)}/'
+
+
+def clave_dia0(desde: date, hasta: date) -> str:
+    return f'{carpeta_dia0()}{desde.isoformat()}_{hasta.isoformat()}.json.gz'
+
+
+def respuesta_dia0_valida(cuerpo: bytes, desde: date, hasta: date) -> bool:
+    """Todas las horas del tramo y la serie de cada modelo, con dato en casi todas las horas."""
+    try:
+        datos = json.loads(cuerpo)
+    except ValueError:
+        return False
+    horario = datos.get('hourly') if isinstance(datos, dict) else None
+    horas = 24 * ((hasta - desde).days + 1)
+    if not isinstance(horario, dict) or len(horario.get('time', [])) != horas:
+        return False
+    series = [horario.get(f'{VARIABLE}_{m}') for m in MODELOS]
+    return all(isinstance(s, list) and len(s) == horas and sum(v is not None for v in s) >= COBERTURA_DIA_1 * horas
+               for s in series)
+
+
+def bajar_dia0(cred: r2.Credenciales, cerrado: date) -> bool:
+    """Pide y guarda los días cerrados que faltan del día 0 de Rosario Aero. False si Open-Meteo dijo 429."""
+    dias = {INICIO + timedelta(days=i) for i in range((cerrado - INICIO).days + 1)}
+    hechas = crudo.existentes(cred, carpeta_dia0())
+    for desde, hasta in tramos(sorted(dias - dias_de_claves(hechas))):
+        url = url_dia0(desde, hasta)
+        try:
+            cuerpo = red.pedir(url, espera_s=ESPERA_S)
+        except urllib.error.HTTPError as e:
+            print(f'día 0 {ESTACION.oaci} {desde} a {hasta}: HTTP {e.code}, queda para otra corrida', flush=True)
+            if e.code == 429:
+                return False
+            continue
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            print(f'día 0 {ESTACION.oaci} {desde} a {hasta}: {e}, queda para otra corrida', flush=True)
+            continue
+        finally:
+            time.sleep(PAUSA_S)
+        if not respuesta_dia0_valida(cuerpo, desde, hasta):
+            print(f'día 0 {ESTACION.oaci} {desde} a {hasta}: respuesta incompleta, queda para otra corrida', flush=True)
+            continue
+        crudo.guardar(cred, clave_dia0(desde, hasta), cuerpo, url, datetime.now(timezone.utc))
+        print(f'día 0 {ESTACION.oaci} {desde} a {hasta}: guardado', flush=True)
+    return True
+
+
 def bajar(ahora: datetime | None = None) -> None:
-    """Pide y guarda los días cerrados que faltan de cada modelo y estación."""
+    """Pide y guarda los días cerrados que faltan de cada modelo y estación, y del día 0 de Rosario Aero."""
     ahora = ahora or datetime.now(timezone.utc)
     cred = r2.Credenciales.del_entorno()
     cerrado = ultimo_dia_cerrado(ahora)
+    if not bajar_dia0(cred, cerrado):
+        print('open-meteo respondió 429: la corrida para acá', flush=True)
+        return
     dias = {INICIO + timedelta(days=i) for i in range((cerrado - INICIO).days + 1)}
     pedidos = guardados = 0
     for modelo in MODELOS:
@@ -231,6 +307,18 @@ def dia_de(hora: datetime, mas_vieja: datetime) -> int | None:
     return n if n <= max(HORIZONTES) else None
 
 
+def coeficientes_hora(dia: dict, hora: datetime) -> tuple[float, dict[str, float]]:
+    """Constante y pesos de un día del ajuste para una hora de validez.
+
+    En un ajuste de la versión 2 son listas con un valor por hora UTC; en la versión 1, un solo valor.
+    """
+    h = hora.astimezone(timezone.utc).hour
+    constante = dia['constante']
+    if isinstance(constante, list):
+        return float(constante[h]), {m: float(w[h]) for m, w in dia['pesos'].items()}
+    return float(constante), {m: float(w) for m, w in dia['pesos'].items()}
+
+
 def valor(constante: float, pesos: dict[str, float], entradas: dict[str, float]) -> float:
     """El modelo propio en una hora: constante + Σ peso·modelo. El viento no puede ser negativo: 0 si da menos."""
     return max(0.0, constante + sum(w * entradas[m] for m, w in pesos.items()))
@@ -265,7 +353,7 @@ def armar(ajuste: dict, corridas: dict[str, Corrida], series: dict[str, dict[dat
             horas.append({
                 'hora': iso(hora),
                 'dia': n,
-                'valor': round(valor(dia['constante'], dia['pesos'], entradas), 1),
+                'valor': round(valor(*coeficientes_hora(dia, hora), entradas), 1),
                 'entradas': [{'modelo': m, 'corrida': iso(corridas[m].inicio), 'valor': entradas[m]}
                              for m in dia['modelos']],
             })

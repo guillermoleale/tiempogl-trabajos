@@ -160,6 +160,61 @@ def test_ajuste_vencido_sin_valores():
     assert datos['horas'] == [] and datos['ajuste']['vigente'] is False
 
 
+def ajuste_por_hora():
+    """Ajuste de la versión 2: en cada día, una constante y un peso por hora UTC."""
+    datos = ajuste()
+    datos['version'] = 2
+    for d in datos['dias']:
+        d['constante'] = [float(h) for h in range(24)]
+        d['pesos'] = {m: [w if h < 12 else 2 * w for h in range(24)] for m, w in d['pesos'].items()}
+    return datos
+
+
+def test_cada_hora_usa_los_coeficientes_de_su_hora_utc():
+    corridas, series = entradas()
+    horas = {p.desde_iso(h['hora']): h for h in p.armar(ajuste_por_hora(), corridas, series, AHORA)['horas']}
+    # 16 UTC: constante 16 y pesos dobles: 16 + 10 + 20.
+    assert horas[datetime(2026, 12, 24, 16, tzinfo=UTC)]['valor'] == 46.0
+    # 03 UTC del día siguiente: constante 3 y pesos simples: 3 + 5 + 10.
+    assert horas[datetime(2026, 12, 25, 3, tzinfo=UTC)]['valor'] == 18.0
+
+
+def test_coeficientes_de_las_dos_versiones():
+    hora = datetime(2026, 12, 24, 7, tzinfo=UTC)
+    assert p.coeficientes_hora({'constante': 1.5, 'pesos': {'a': 0.25}}, hora) == (1.5, {'a': 0.25})
+    v2 = {'constante': [float(h) for h in range(24)], 'pesos': {'a': [h / 100 for h in range(24)]}}
+    assert p.coeficientes_hora(v2, hora) == (7.0, {'a': 0.07})
+
+
+def test_pedido_del_dia_0():
+    desde, hasta = date(2026, 12, 23), date(2026, 12, 27)
+    url = p.url_dia0(desde, hasta)
+    assert url.startswith('https://previous-runs-api.open-meteo.com/v1/forecast?')
+    assert 'hourly=wind_speed_10m&' in url and 'previous_day' not in url
+    assert f'models={",".join(p.MODELOS)}&' in url and 'elevation=nan' in url and 'cell_selection=nearest' in url
+    assert p.clave_dia0(desde, hasta) == (
+        f'open-meteo/dia0/SAAR/{"+".join(p.MODELOS)}/2026-12-23_2026-12-27.json.gz')
+
+
+def respuesta_dia0(horas: int, faltan: int = 0, sin: str | None = None) -> bytes:
+    inicio = datetime(2026, 12, 23)
+    horario = {'time': [(inicio + timedelta(hours=i)).strftime('%Y-%m-%dT%H:%M') for i in range(horas)]}
+    for m in p.MODELOS:
+        if m != sin:
+            horario[f'wind_speed_10m_{m}'] = [10.0] * (horas - faltan) + [None] * faltan
+    return json.dumps({'hourly': horario}).encode()
+
+
+def test_respuesta_del_dia_0_valida_antes_de_guardar_en_lo_crudo():
+    d = date(2026, 12, 23)
+    assert p.respuesta_dia0_valida(respuesta_dia0(24), d, d)
+    assert p.respuesta_dia0_valida(respuesta_dia0(24, faltan=2), d, d)
+    assert not p.respuesta_dia0_valida(respuesta_dia0(24, faltan=4), d, d)
+    assert not p.respuesta_dia0_valida(respuesta_dia0(24, sin='jma_gsm'), d, d)
+    assert not p.respuesta_dia0_valida(respuesta_dia0(24), d, d + timedelta(days=1))
+    assert not p.respuesta_dia0_valida(b'{"error":true}', d, d)
+
+
 def test_el_viento_no_da_negativo():
     assert p.valor(-2.0, {'a': 0.5}, {'a': 1.0}) == 0.0
     assert p.valor(-0.5, {'a': 0.5, 'b': 0.5}, {'a': 4.0, 'b': 6.0}) == pytest.approx(4.5)
