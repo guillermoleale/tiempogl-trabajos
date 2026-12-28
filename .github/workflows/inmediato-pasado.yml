@@ -1,0 +1,73 @@
+# Fase 9, etapa A: baja a mano el pasado del GLM (recortado a 600 km de Rosario) o la lluvia de
+# las primeras horas del WRF del SMN, un trabajo por mes (inmediato/glm.py e inmediato/wrf.py).
+# Retoma donde quedó: lo que ya está en tiempogl-crudo no se vuelve a bajar.
+# Las credenciales de R2 están en los secretos del repositorio, nunca en el código.
+name: Pronóstico inmediato, GLM y WRF pasados
+
+on:
+  workflow_dispatch:
+    inputs:
+      fuente:
+        description: 'glm o wrf'
+        required: true
+        type: choice
+        options: [glm, wrf]
+      desde:
+        description: 'primer mes, AAAA-MM'
+        required: true
+        default: '2024-02'
+      hasta:
+        description: 'último mes, AAAA-MM'
+        required: true
+        default: '2026-12'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inmediato-pasado-${{ inputs.fuente }}
+  cancel-in-progress: false
+
+jobs:
+  meses:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.meses.outputs.lista }}
+    steps:
+      - id: meses
+        env:
+          DESDE: ${{ inputs.desde }}
+          HASTA: ${{ inputs.hasta }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          a, m = (int(x) for x in os.environ['DESDE'].split('-'))
+          fin = tuple(int(x) for x in os.environ['HASTA'].split('-'))
+          meses = []
+          while (a, m) <= fin:
+              meses.append(f'{a:04d}-{m:02d}')
+              a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+          print('lista=' + json.dumps(meses))
+          EOF
+
+  bajar:
+    needs: meses
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        mes: ${{ fromJson(needs.meses.outputs.lista) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m inmediato.${{ inputs.fuente }} ${{ matrix.mes }}
+        env:
+          R2_CUENTA: ${{ secrets.R2_CUENTA }}
+          R2_CLAVE_ID: ${{ secrets.R2_CLAVE_ID }}
+          R2_SECRETO: ${{ secrets.R2_SECRETO }}
