@@ -1,0 +1,386 @@
+variable,dia,entreno,estacion,metodo,bordes,pasa,mejora_minima,meses_lejano,ganados_lejano,mejora_media_lejano,mejora_minima_lejano,meses_cercano,ganados_cercano,mejora_media_cercano,mejora_minima_cercano
+lluvia6,1,SAAG,SAAG,logistica_media,lejano,False,-1.544,28,18,0.04592,-1.544,,,,
+lluvia6,1,SAAG,SAAG,pesos_error,lejano,False,-2.032,28,17,0.003865,-2.032,,,,
+lluvia6,1,SAAG,SAAG,promedio,lejano,False,-2.16,28,17,-0.004234,-2.16,,,,
+lluvia6,1,SAAG,SAAG,promedio_recalibrado,lejano,False,-2.038,28,17,0.002447,-2.038,,,,
+lluvia6,1,SAAG,SAAG,regresion,lejano,False,-0.8711,28,17,0.06064,-0.8711,,,,
+lluvia6,1,SAAJ,SAAJ,logistica_media,lejano,False,-0.8849,28,17,-0.001325,-0.8849,,,,
+lluvia6,1,SAAJ,SAAJ,pesos_error,lejano,False,-0.7882,28,11,-0.03379,-0.7882,,,,
+lluvia6,1,SAAJ,SAAJ,promedio,lejano,False,-0.8017,28,11,-0.0402,-0.8017,,,,
+lluvia6,1,SAAJ,SAAJ,promedio_recalibrado,lejano,False,-0.8614,28,17,0.01667,-0.8614,,,,
+lluvia6,1,SAAJ,SAAJ,regresion,lejano,False,-1.257,28,16,0.01435,-1.257,,,,
+lluvia6,1,SAAP,SAAP,logistica_media,lejano,False,-0.6209,28,23,0.1766,-0.6209,,,,
+lluvia6,1,SAAP,SAAP,pesos_error,lejano,False,-0.5263,28,16,0.06939,-0.5263,,,,
+lluvia6,1,SAAP,SAAP,promedio,lejano,False,-0.5696,28,16,0.06318,-0.5696,,,,
+lluvia6,1,SAAP,SAAP,promedio_recalibrado,lejano,False,-0.4545,28,25,0.1727,-0.4545,,,,
+lluvia6,1,SAAP,SAAP,regresion,lejano,False,-0.3164,28,24,0.1817,-0.3164,,,,
+lluvia6,1,SAAR,SAAR,logistica_media,cercano lejano,False,-1.529,28,21,0.09557,-0.4772,28,22,0.02086,-1.529
+lluvia6,1,SAAR,SAAR,pesos_error,cercano lejano,False,-3.15,28,17,0.0376,-0.6835,28,18,-0.09036,-3.15
+lluvia6,1,SAAR,SAAR,promedio,cercano lejano,False,-3.189,28,17,0.035,-0.701,28,18,-0.09312,-3.189
+lluvia6,1,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.569,28,18,0.06729,-0.5645,28,24,0.06001,-1.569
+lluvia6,1,SAAR,SAAR,regresion,cercano lejano,False,-1.187,28,21,0.05447,-0.8707,28,21,0.03082,-1.187
+lluvia6,1,SAAV,SAAV,logistica_media,lejano,False,-0.579,28,21,0.09231,-0.579,,,,
+lluvia6,1,SAAV,SAAV,pesos_error,lejano,False,-0.6725,28,12,0.01702,-0.6725,,,,
+lluvia6,1,SAAV,SAAV,promedio,lejano,False,-0.732,28,12,0.0119,-0.732,,,,
+lluvia6,1,SAAV,SAAV,promedio_recalibrado,lejano,False,-0.751,28,21,0.1113,-0.751,,,,
+lluvia6,1,SAAV,SAAV,regresion,lejano,False,-0.7312,28,22,0.1086,-0.7312,,,,
+lluvia6,1,SAFV,SAFV,logistica_media,lejano,False,-16.95,28,19,-0.5657,-16.95,,,,
+lluvia6,1,SAFV,SAFV,pesos_error,lejano,False,-11.19,28,15,-0.4041,-11.19,,,,
+lluvia6,1,SAFV,SAFV,promedio,lejano,False,-11.66,28,14,-0.4244,-11.66,,,,
+lluvia6,1,SAFV,SAFV,promedio_recalibrado,lejano,False,-17.08,28,21,-0.5113,-17.08,,,,
+lluvia6,1,SAFV,SAFV,regresion,lejano,False,-14.46,28,18,-0.4292,-14.46,,,,
+lluvia6,1,SAOM,SAOM,logistica_media,lejano,False,-1.63,28,16,0.03008,-1.63,,,,
+lluvia6,1,SAOM,SAOM,pesos_error,lejano,False,-0.8676,28,15,-0.04394,-0.8676,,,,
+lluvia6,1,SAOM,SAOM,promedio,lejano,False,-0.8591,28,15,-0.04776,-0.8591,,,,
+lluvia6,1,SAOM,SAOM,promedio_recalibrado,lejano,False,-2.32,28,17,0.03566,-2.32,,,,
+lluvia6,1,SAOM,SAOM,regresion,lejano,False,-2.64,28,20,0.04325,-2.64,,,,
+lluvia6,2,SAAG,SAAG,logistica_media,cercano lejano,False,-1.419,28,19,0.02137,-1.419,28,19,0.08352,-1.404
+lluvia6,2,SAAG,SAAG,pesos_error,cercano lejano,False,-1.924,28,14,-0.02556,-0.7754,28,16,-0.02305,-1.924
+lluvia6,2,SAAG,SAAG,promedio,cercano lejano,False,-2.008,28,14,-0.03288,-0.8157,28,16,-0.03075,-2.008
+lluvia6,2,SAAG,SAAG,promedio_recalibrado,cercano lejano,False,-1.793,28,16,0.01205,-1.195,28,18,0.0588,-1.793
+lluvia6,2,SAAG,SAAG,regresion,cercano lejano,False,-1.757,28,18,0.034,-1.218,28,21,0.05671,-1.757
+lluvia6,2,SAAJ,SAAJ,logistica_media,cercano lejano,False,-0.61,28,17,0.023,-0.61,28,19,0.07256,-0.4116
+lluvia6,2,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.4408,28,13,-0.02083,-0.4306,28,13,0.01958,-0.4408
+lluvia6,2,SAAJ,SAAJ,promedio,cercano lejano,False,-0.4668,28,13,-0.02567,-0.4573,28,13,0.01355,-0.4668
+lluvia6,2,SAAJ,SAAJ,promedio_recalibrado,cercano lejano,False,-0.6053,28,17,0.02372,-0.6053,28,19,0.08812,-0.3302
+lluvia6,2,SAAJ,SAAJ,regresion,cercano lejano,False,-0.7878,28,18,0.03148,-0.7878,28,20,0.09987,-0.3396
+lluvia6,2,SAAP,SAAP,logistica_media,cercano lejano,False,-1.394,28,14,-0.04506,-1.394,28,21,0.09847,-0.734
+lluvia6,2,SAAP,SAAP,pesos_error,cercano lejano,False,-1.422,28,14,-0.1577,-1.422,28,14,-0.06489,-1.175
+lluvia6,2,SAAP,SAAP,promedio,cercano lejano,False,-1.58,28,14,-0.1727,-1.58,28,14,-0.07434,-1.197
+lluvia6,2,SAAP,SAAP,promedio_recalibrado,cercano lejano,False,-2.344,28,15,-0.04747,-2.344,28,23,0.1221,-0.476
+lluvia6,2,SAAP,SAAP,regresion,cercano lejano,False,-1.498,28,18,0.0296,-1.498,28,25,0.1699,-0.3308
+lluvia6,2,SAAR,SAAR,logistica_media,cercano lejano,False,-0.7812,28,16,0.02206,-0.4593,28,15,0.006494,-0.7812
+lluvia6,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.6969,28,13,-0.01217,-0.4716,28,13,-0.04828,-0.6969
+lluvia6,2,SAAR,SAAR,promedio,cercano lejano,False,-0.7198,28,13,-0.01778,-0.4781,28,12,-0.05415,-0.7198
+lluvia6,2,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.6508,28,17,0.04028,-0.6508,28,15,-0.009227,-0.5146
+lluvia6,2,SAAR,SAAR,regresion,cercano lejano,False,-0.6598,28,20,0.05328,-0.6496,28,19,0.01764,-0.6598
+lluvia6,2,SAAV,SAAV,logistica_media,cercano lejano,False,-8.489,28,18,-0.2914,-8.489,28,21,0.08592,-0.3827
+lluvia6,2,SAAV,SAAV,pesos_error,cercano lejano,False,-8.809,28,12,-0.4147,-8.809,28,8,-0.01661,-0.6739
+lluvia6,2,SAAV,SAAV,promedio,cercano lejano,False,-9.225,28,12,-0.4386,-9.225,28,8,-0.02486,-0.7581
+lluvia6,2,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-6.617,28,18,-0.2326,-6.617,28,21,0.1226,-0.483
+lluvia6,2,SAAV,SAAV,regresion,cercano lejano,False,-3.891,28,19,-0.06451,-3.891,28,22,0.1417,-0.3355
+lluvia6,2,SAFV,SAFV,logistica_media,cercano lejano,False,-4.496,28,17,-0.1346,-4.496,28,17,0.04354,-0.826
+lluvia6,2,SAFV,SAFV,pesos_error,cercano lejano,False,-2.306,28,15,-0.1567,-2.306,28,12,-0.003468,-0.6738
+lluvia6,2,SAFV,SAFV,promedio,cercano lejano,False,-2.302,28,14,-0.1617,-2.302,28,12,-0.005412,-0.6759
+lluvia6,2,SAFV,SAFV,promedio_recalibrado,cercano lejano,False,-4.559,28,17,-0.1229,-4.559,28,20,0.07134,-0.674
+lluvia6,2,SAFV,SAFV,regresion,cercano lejano,False,-4.366,28,15,-0.1535,-4.366,28,17,0.05375,-0.7173
+lluvia6,2,SAOM,SAOM,logistica_media,cercano lejano,False,-3.128,28,12,-0.3169,-3.128,28,15,0.01218,-0.7357
+lluvia6,2,SAOM,SAOM,pesos_error,cercano lejano,False,-2.25,28,10,-0.3425,-2.25,28,12,-0.1031,-1.264
+lluvia6,2,SAOM,SAOM,promedio,cercano lejano,False,-2.539,28,10,-0.3708,-2.539,28,12,-0.1133,-1.324
+lluvia6,2,SAOM,SAOM,promedio_recalibrado,cercano lejano,False,-1.998,28,13,-0.2336,-1.998,28,15,0.04425,-0.863
+lluvia6,2,SAOM,SAOM,regresion,cercano lejano,False,-1.833,28,17,0.01219,-1.833,28,15,0.07081,-0.5998
+lluvia6,3,SAAG,SAAG,logistica_media,cercano lejano,False,-2.885,28,20,-0.02857,-2.885,28,19,0.05255,-1.427
+lluvia6,3,SAAG,SAAG,pesos_error,cercano lejano,False,-2.124,28,17,-0.05053,-2.124,28,14,0.002201,-0.8276
+lluvia6,3,SAAG,SAAG,promedio,cercano lejano,False,-2.169,28,17,-0.05655,-2.169,28,14,-0.00213,-0.8588
+lluvia6,3,SAAG,SAAG,promedio_recalibrado,cercano lejano,False,-2.33,28,18,-0.004266,-2.33,28,16,0.03451,-1.206
+lluvia6,3,SAAG,SAAG,regresion,cercano lejano,False,-1.781,28,17,0.03744,-1.781,28,19,0.05018,-0.8264
+lluvia6,3,SAAJ,SAAJ,logistica_media,cercano lejano,False,-1.113,28,17,-0.05949,-1.113,28,16,0.03589,-0.5933
+lluvia6,3,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.8452,28,13,-0.06031,-0.8452,28,16,-0.01335,-0.4782
+lluvia6,3,SAAJ,SAAJ,promedio,cercano lejano,False,-0.8887,28,13,-0.06677,-0.8887,28,16,-0.01795,-0.5086
+lluvia6,3,SAAJ,SAAJ,promedio_recalibrado,cercano lejano,False,-1.063,28,15,-0.06461,-1.063,28,18,0.03668,-0.6538
+lluvia6,3,SAAJ,SAAJ,regresion,cercano lejano,False,-0.3663,28,16,0.00433,-0.3663,28,18,0.05325,-0.3185
+lluvia6,3,SAAP,SAAP,logistica_media,cercano lejano,False,-2.893,28,18,-0.07745,-2.893,28,18,0.003451,-1.915
+lluvia6,3,SAAP,SAAP,pesos_error,cercano lejano,False,-1.172,28,14,-0.06302,-0.8419,28,16,-0.07309,-1.172
+lluvia6,3,SAAP,SAAP,promedio,cercano lejano,False,-1.27,28,14,-0.07188,-0.8862,28,16,-0.08498,-1.27
+lluvia6,3,SAAP,SAAP,promedio_recalibrado,cercano lejano,False,-2.707,28,18,-0.03316,-2.707,28,19,0.0159,-1.804
+lluvia6,3,SAAP,SAAP,regresion,cercano lejano,False,-1.209,28,16,0.04916,-0.4364,28,21,0.1106,-1.209
+lluvia6,3,SAAR,SAAR,logistica_media,cercano lejano,False,-1.064,28,19,0.03417,-1.064,28,18,0.009855,-0.4897
+lluvia6,3,SAAR,SAAR,pesos_error,cercano lejano,False,-0.9217,28,17,0.006423,-0.9217,28,12,-0.03867,-0.5069
+lluvia6,3,SAAR,SAAR,promedio,cercano lejano,False,-0.9761,28,17,0.001316,-0.9761,28,12,-0.04347,-0.5345
+lluvia6,3,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.03,28,19,0.04691,-1.03,28,17,0.01883,-0.5645
+lluvia6,3,SAAR,SAAR,regresion,cercano lejano,False,-0.9573,28,18,0.03986,-0.9573,28,19,0.0433,-0.5959
+lluvia6,3,SAAV,SAAV,logistica_media,cercano lejano,False,-5.487,28,16,-0.1658,-2.632,28,22,-0.2308,-5.487
+lluvia6,3,SAAV,SAAV,pesos_error,cercano lejano,False,-5.693,28,15,-0.1294,-2.002,28,16,-0.2448,-5.693
+lluvia6,3,SAAV,SAAV,promedio,cercano lejano,False,-6.021,28,15,-0.1417,-2.161,28,16,-0.2637,-6.021
+lluvia6,3,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-4.319,28,17,-0.08723,-2.072,28,22,-0.1168,-4.319
+lluvia6,3,SAAV,SAAV,regresion,cercano lejano,False,-1.727,28,17,-0.01055,-0.6651,28,22,0.06224,-1.727
+lluvia6,3,SAFV,SAFV,logistica_media,cercano lejano,False,-7.855,28,18,-0.2776,-7.855,28,14,-0.1864,-5.03
+lluvia6,3,SAFV,SAFV,pesos_error,cercano lejano,False,-3.982,28,15,-0.1418,-3.982,28,12,-0.1727,-1.956
+lluvia6,3,SAFV,SAFV,promedio,cercano lejano,False,-4.145,28,13,-0.1549,-4.145,28,12,-0.1872,-2.088
+lluvia6,3,SAFV,SAFV,promedio_recalibrado,cercano lejano,False,-12.9,28,18,-0.4337,-12.9,28,15,-0.1147,-3.986
+lluvia6,3,SAFV,SAFV,regresion,cercano lejano,False,-1.277,28,17,-0.0226,-0.7367,28,15,-0.06384,-1.277
+lluvia6,3,SAOM,SAOM,logistica_media,cercano lejano,False,-2.358,28,20,0.09361,-1.206,28,12,-0.1411,-2.358
+lluvia6,3,SAOM,SAOM,pesos_error,cercano lejano,False,-2.225,28,19,0.0831,-0.6291,28,13,-0.2074,-2.225
+lluvia6,3,SAOM,SAOM,promedio,cercano lejano,False,-2.351,28,19,0.07661,-0.6663,28,13,-0.227,-2.351
+lluvia6,3,SAOM,SAOM,promedio_recalibrado,cercano lejano,False,-2.117,28,20,0.1132,-0.4083,28,13,-0.1019,-2.117
+lluvia6,3,SAOM,SAOM,regresion,cercano lejano,False,-1.637,28,18,0.1072,-0.7666,28,14,-0.009975,-1.637
+lluvia6,4,SAAG,SAAG,logistica_media,cercano lejano,False,-2.867,28,13,-0.06329,-1.506,28,14,-0.08905,-2.867
+lluvia6,4,SAAG,SAAG,pesos_error,cercano lejano,False,-2.159,28,11,-0.08519,-1.656,28,13,-0.1194,-2.159
+lluvia6,4,SAAG,SAAG,promedio,cercano lejano,False,-2.256,28,11,-0.09427,-1.712,28,13,-0.1307,-2.256
+lluvia6,4,SAAG,SAAG,promedio_recalibrado,cercano lejano,False,-2.076,28,13,-0.05852,-1.614,28,16,-0.01443,-2.076
+lluvia6,4,SAAG,SAAG,regresion,cercano lejano,False,-1.96,28,16,0.01841,-0.6044,28,16,0.005724,-1.96
+lluvia6,4,SAAJ,SAAJ,logistica_media,cercano lejano,False,-0.8742,28,17,0.03424,-0.4183,28,19,0.04876,-0.8742
+lluvia6,4,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.8224,28,16,0.005084,-0.416,28,17,-0.002487,-0.8224
+lluvia6,4,SAAJ,SAAJ,promedio,cercano lejano,False,-0.8874,28,15,-0.0004637,-0.4242,28,17,-0.009632,-0.8874
+lluvia6,4,SAAJ,SAAJ,promedio_recalibrado,cercano lejano,False,-0.5301,28,20,0.0516,-0.281,28,20,0.06224,-0.5301
+lluvia6,4,SAAJ,SAAJ,regresion,cercano lejano,False,-0.2527,28,18,0.06559,-0.117,28,19,0.06662,-0.2527
+lluvia6,4,SAAP,SAAP,logistica_media,cercano lejano,False,-1.062,28,17,0.03147,-1.062,28,20,0.03578,-0.9539
+lluvia6,4,SAAP,SAAP,pesos_error,cercano lejano,False,-0.8442,28,16,-0.01001,-0.5825,28,14,-0.01094,-0.8442
+lluvia6,4,SAAP,SAAP,promedio,cercano lejano,False,-0.8913,28,16,-0.01496,-0.6114,28,14,-0.01766,-0.8913
+lluvia6,4,SAAP,SAAP,promedio_recalibrado,cercano lejano,False,-1.317,28,17,0.04637,-1.317,28,21,0.07375,-0.6213
+lluvia6,4,SAAP,SAAP,regresion,cercano lejano,False,-0.8691,28,19,0.06138,-0.8691,28,21,0.108,-0.3213
+lluvia6,4,SAAR,SAAR,logistica_media,cercano lejano,False,-0.9503,28,17,0.05621,-0.5046,28,19,-0.02441,-0.9503
+lluvia6,4,SAAR,SAAR,pesos_error,cercano lejano,False,-1.022,28,15,0.01318,-0.5194,28,13,-0.05302,-1.022
+lluvia6,4,SAAR,SAAR,promedio,cercano lejano,False,-1.061,28,15,0.009162,-0.5397,28,13,-0.05854,-1.061
+lluvia6,4,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.8076,28,19,0.06328,-0.3939,28,17,-0.003461,-0.8076
+lluvia6,4,SAAR,SAAR,regresion,cercano lejano,False,-0.9568,28,20,0.08594,-0.3292,28,21,0.01785,-0.9568
+lluvia6,4,SAAV,SAAV,logistica_media,cercano lejano,False,-2.195,28,17,0.008673,-1.295,28,19,-0.06147,-2.195
+lluvia6,4,SAAV,SAAV,pesos_error,cercano lejano,False,-2.097,28,19,-0.04023,-1.092,28,12,-0.09736,-2.097
+lluvia6,4,SAAV,SAAV,promedio,cercano lejano,False,-2.205,28,19,-0.04636,-1.145,28,11,-0.107,-2.205
+lluvia6,4,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-1.702,28,17,0.03352,-1.244,28,20,-0.01821,-1.702
+lluvia6,4,SAAV,SAAV,regresion,cercano lejano,False,-0.9319,28,20,0.06673,-0.9319,28,21,0.03494,-0.7902
+lluvia6,4,SAFV,SAFV,logistica_media,cercano lejano,False,-13.83,28,16,-0.6952,-13.83,28,18,-0.4142,-6.367
+lluvia6,4,SAFV,SAFV,pesos_error,cercano lejano,False,-4.712,28,14,-0.1668,-2.749,28,15,-0.2918,-4.712
+lluvia6,4,SAFV,SAFV,promedio,cercano lejano,False,-4.622,28,14,-0.1726,-2.833,28,15,-0.2927,-4.622
+lluvia6,4,SAFV,SAFV,promedio_recalibrado,cercano lejano,False,-11.69,28,16,-0.3985,-8.691,28,19,-0.5267,-11.69
+lluvia6,4,SAFV,SAFV,regresion,cercano lejano,False,-16.03,28,17,-0.4177,-7.517,28,18,-0.9077,-16.03
+lluvia6,4,SAOM,SAOM,logistica_media,cercano lejano,False,-2.722,28,17,-0.1645,-2.722,28,17,0.04336,-1.585
+lluvia6,4,SAOM,SAOM,pesos_error,cercano lejano,False,-1.097,28,15,0.02026,-1.097,28,16,0.02553,-0.7358
+lluvia6,4,SAOM,SAOM,promedio,cercano lejano,False,-1.151,28,15,0.01442,-1.151,28,16,0.01986,-0.7916
+lluvia6,4,SAOM,SAOM,promedio_recalibrado,cercano lejano,False,-2.511,28,18,-0.03919,-2.511,28,22,0.05439,-2.298
+lluvia6,4,SAOM,SAOM,regresion,cercano lejano,False,-1.847,28,17,0.04492,-1.553,28,20,0.04232,-1.847
+lluvia6,5,SAAG,SAAG,logistica_media,cercano lejano,False,-0.7985,28,22,0.1137,-0.1838,28,19,0.07741,-0.7985
+lluvia6,5,SAAG,SAAG,pesos_error,cercano lejano,False,-0.7276,28,22,0.06461,-0.3241,28,17,-0.008994,-0.7276
+lluvia6,5,SAAG,SAAG,promedio,cercano lejano,False,-0.7514,28,21,0.06314,-0.3376,28,17,-0.012,-0.7514
+lluvia6,5,SAAG,SAAG,promedio_recalibrado,cercano lejano,False,-0.7551,28,20,0.08292,-0.2284,28,19,0.06793,-0.7551
+lluvia6,5,SAAG,SAAG,regresion,cercano lejano,False,-0.3541,28,22,0.08202,-0.2841,28,22,0.1123,-0.3541
+lluvia6,5,SAAJ,SAAJ,logistica_media,cercano lejano,False,-0.4598,28,15,0.02771,-0.3514,28,15,0.01558,-0.4598
+lluvia6,5,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.3641,28,14,-0.006845,-0.3641,28,11,-0.02729,-0.3278
+lluvia6,5,SAAJ,SAAJ,promedio,cercano lejano,False,-0.3859,28,14,-0.009915,-0.3859,28,10,-0.03077,-0.3383
+lluvia6,5,SAAJ,SAAJ,promedio_recalibrado,cercano lejano,False,-1.107,28,17,0.01538,-0.5361,28,15,-0.0005854,-1.107
+lluvia6,5,SAAJ,SAAJ,regresion,cercano lejano,False,-0.8122,28,16,0.03495,-0.2712,28,17,0.02405,-0.8122
+lluvia6,5,SAAP,SAAP,logistica_media,cercano lejano,False,-4.191,28,15,-0.1494,-4.191,28,17,0.04979,-0.6829
+lluvia6,5,SAAP,SAAP,pesos_error,cercano lejano,False,-2.186,28,12,-0.149,-2.186,28,15,-0.02896,-0.5593
+lluvia6,5,SAAP,SAAP,promedio,cercano lejano,False,-2.293,28,12,-0.1597,-2.293,28,14,-0.03378,-0.587
+lluvia6,5,SAAP,SAAP,promedio_recalibrado,cercano lejano,False,-3.97,28,17,-0.1244,-3.97,28,18,0.07147,-0.5975
+lluvia6,5,SAAP,SAAP,regresion,cercano lejano,False,-1.729,28,21,-0.007855,-1.729,28,21,0.06204,-0.5186
+lluvia6,5,SAAR,SAAR,logistica_media,cercano lejano,False,-0.5191,28,15,0.05364,-0.3091,28,18,0.04277,-0.5191
+lluvia6,5,SAAR,SAAR,pesos_error,cercano lejano,False,-0.6518,28,18,0.03886,-0.6518,28,16,0.001554,-0.5158
+lluvia6,5,SAAR,SAAR,promedio,cercano lejano,False,-0.6563,28,18,0.03772,-0.6563,28,15,-0.001205,-0.5398
+lluvia6,5,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.5372,28,16,0.04999,-0.5072,28,17,0.04473,-0.5372
+lluvia6,5,SAAR,SAAR,regresion,cercano lejano,False,-0.4275,28,13,0.03792,-0.3736,28,16,0.04882,-0.4275
+lluvia6,5,SAAV,SAAV,logistica_media,cercano lejano,False,-1.124,28,19,0.05362,-1.103,28,20,0.1078,-1.124
+lluvia6,5,SAAV,SAAV,pesos_error,cercano lejano,False,-1.341,28,16,0.0009009,-1.341,28,19,0.007363,-1.002
+lluvia6,5,SAAV,SAAV,promedio,cercano lejano,False,-1.388,28,16,-0.003866,-1.388,28,19,0.004094,-1.037
+lluvia6,5,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-1.086,28,18,0.06399,-0.7439,28,20,0.1152,-1.086
+lluvia6,5,SAAV,SAAV,regresion,cercano lejano,False,-0.9205,28,20,0.07279,-0.5267,28,23,0.1199,-0.9205
+lluvia6,5,SAFV,SAFV,logistica_media,cercano lejano,False,-11.33,28,15,0.03016,-0.8827,28,17,-0.3378,-11.33
+lluvia6,5,SAFV,SAFV,pesos_error,cercano lejano,False,-1.703,28,16,0.0727,-0.1892,28,13,-0.01109,-1.703
+lluvia6,5,SAFV,SAFV,promedio,cercano lejano,False,-1.715,28,16,0.07221,-0.1932,28,13,-0.01243,-1.715
+lluvia6,5,SAFV,SAFV,promedio_recalibrado,cercano lejano,False,-6.586,28,16,0.07683,-0.2442,28,14,-0.1571,-6.586
+lluvia6,5,SAFV,SAFV,regresion,cercano lejano,False,-11.37,28,16,0.04642,-0.2708,28,17,-0.3553,-11.37
+lluvia6,5,SAOM,SAOM,logistica_media,cercano lejano,False,-9.213,28,12,-0.02853,-1.826,28,18,-0.4723,-9.213
+lluvia6,5,SAOM,SAOM,pesos_error,cercano lejano,False,-2.184,28,11,-0.05742,-0.9764,28,17,-0.06823,-2.184
+lluvia6,5,SAOM,SAOM,promedio,cercano lejano,False,-2.264,28,11,-0.062,-1.019,28,17,-0.07376,-2.264
+lluvia6,5,SAOM,SAOM,promedio_recalibrado,cercano lejano,False,-5.485,28,15,-0.02809,-2.956,28,18,-0.2032,-5.485
+lluvia6,5,SAOM,SAOM,regresion,cercano lejano,False,-2.492,28,13,0.01013,-1.536,28,17,-0.04147,-2.492
+lluvia6,6,SAAG,SAAG,logistica_media,cercano lejano,False,-8.977,28,16,-0.03774,-2.236,28,20,-0.2504,-8.977
+lluvia6,6,SAAG,SAAG,pesos_error,cercano lejano,False,-3.565,28,17,-0.05011,-1.82,28,18,-0.1221,-3.565
+lluvia6,6,SAAG,SAAG,promedio,cercano lejano,False,-3.578,28,16,-0.05127,-1.835,28,18,-0.123,-3.578
+lluvia6,6,SAAG,SAAG,promedio_recalibrado,cercano lejano,False,-13.83,28,16,-0.1396,-5.093,28,19,-0.4588,-13.83
+lluvia6,6,SAAG,SAAG,regresion,cercano lejano,False,-18.2,28,15,-0.1729,-6.136,28,18,-0.6169,-18.2
+lluvia6,6,SAAJ,SAAJ,logistica_media,cercano lejano,False,-0.3048,28,18,0.08878,-0.1847,28,16,0.01482,-0.3048
+lluvia6,6,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.3816,28,21,0.0621,-0.3475,28,15,-0.02302,-0.3816
+lluvia6,6,SAAJ,SAAJ,promedio,cercano lejano,False,-0.4014,28,21,0.06159,-0.3576,28,14,-0.02487,-0.4014
+lluvia6,6,SAAJ,SAAJ,promedio_recalibrado,cercano lejano,False,-0.4408,28,18,0.06502,-0.1859,28,16,0.006628,-0.4408
+lluvia6,6,SAAJ,SAAJ,regresion,cercano lejano,False,-0.333,28,18,0.06261,-0.2363,28,16,0.01685,-0.333
+lluvia6,6,SAAP,SAAP,logistica_media,cercano lejano,False,-4.089,28,15,-0.04965,-2.185,28,15,-0.2249,-4.089
+lluvia6,6,SAAP,SAAP,pesos_error,cercano lejano,False,-1.736,28,12,-0.04424,-1.401,28,10,-0.1915,-1.736
+lluvia6,6,SAAP,SAAP,promedio,cercano lejano,False,-1.788,28,12,-0.04623,-1.407,28,10,-0.1975,-1.788
+lluvia6,6,SAAP,SAAP,promedio_recalibrado,cercano lejano,False,-2.756,28,16,-0.05536,-2.309,28,16,-0.1604,-2.756
+lluvia6,6,SAAP,SAAP,regresion,cercano lejano,False,-2.722,28,16,-0.0602,-2.599,28,18,-0.1449,-2.722
+lluvia6,6,SAAR,SAAR,logistica_media,cercano lejano,False,-1.027,28,14,-0.04623,-1.027,28,13,0.03598,-0.3565
+lluvia6,6,SAAR,SAAR,pesos_error,cercano lejano,False,-0.892,28,15,-0.04406,-0.892,28,14,0.01656,-0.4208
+lluvia6,6,SAAR,SAAR,promedio,cercano lejano,False,-0.9008,28,15,-0.04651,-0.9008,28,14,0.0149,-0.4265
+lluvia6,6,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.6403,28,15,-0.02461,-0.6403,28,16,0.05171,-0.2448
+lluvia6,6,SAAR,SAAR,regresion,cercano lejano,False,-0.4131,28,17,0.0003202,-0.3773,28,14,0.04064,-0.4131
+lluvia6,6,SAAV,SAAV,logistica_media,cercano lejano,False,-0.6657,28,19,0.09165,-0.6089,28,17,0.076,-0.6657
+lluvia6,6,SAAV,SAAV,pesos_error,cercano lejano,False,-0.9379,28,14,0.048,-0.5244,28,17,-0.0004284,-0.9379
+lluvia6,6,SAAV,SAAV,promedio,cercano lejano,False,-0.955,28,14,0.04705,-0.5316,28,17,-0.002478,-0.955
+lluvia6,6,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.6326,28,21,0.08728,-0.6326,28,19,0.08921,-0.5669
+lluvia6,6,SAAV,SAAV,regresion,cercano lejano,False,-0.6787,28,20,0.08419,-0.6787,28,19,0.07636,-0.6386
+lluvia6,6,SAFV,SAFV,logistica_media,cercano lejano,False,-9.003,28,20,-0.2327,-9.003,28,15,-0.0533,-2.716
+lluvia6,6,SAFV,SAFV,pesos_error,cercano lejano,False,-0.6765,28,16,0.04019,-0.6765,28,14,0.04758,-0.1605
+lluvia6,6,SAFV,SAFV,promedio,cercano lejano,False,-0.6894,28,16,0.03924,-0.6894,28,14,0.04738,-0.1679
+lluvia6,6,SAFV,SAFV,promedio_recalibrado,cercano lejano,False,-3.009,28,16,-0.03878,-3.009,28,13,0.02166,-0.9073
+lluvia6,6,SAFV,SAFV,regresion,cercano lejano,False,-3.259,28,17,-0.009169,-2.292,28,16,-0.108,-3.259
+lluvia6,6,SAOM,SAOM,logistica_media,cercano lejano,False,-1.868,28,17,0.05889,-0.5691,28,14,0.005056,-1.868
+lluvia6,6,SAOM,SAOM,pesos_error,cercano lejano,False,-1.065,28,17,0.0391,-1.065,28,14,-0.01045,-0.5637
+lluvia6,6,SAOM,SAOM,promedio,cercano lejano,False,-1.081,28,17,0.03832,-1.081,28,14,-0.01162,-0.5699
+lluvia6,6,SAOM,SAOM,promedio_recalibrado,cercano lejano,False,-3.142,28,18,0.04181,-1.053,28,14,-0.03388,-3.142
+lluvia6,6,SAOM,SAOM,regresion,cercano lejano,False,-2.247,28,16,0.07088,-0.3416,28,14,-0.009885,-2.247
+lluvia6,7,SAAG,SAAG,logistica_media,cercano lejano,False,-1.028,28,18,0.02971,-0.9533,28,17,0.04016,-1.028
+lluvia6,7,SAAG,SAAG,pesos_error,cercano lejano,False,-0.6646,28,16,0.01586,-0.6646,28,15,0.0109,-0.5106
+lluvia6,7,SAAG,SAAG,promedio,cercano lejano,False,-0.6702,28,16,0.01522,-0.6702,28,15,0.009863,-0.5281
+lluvia6,7,SAAG,SAAG,promedio_recalibrado,cercano lejano,False,-1.611,28,17,-0.01179,-1.611,28,19,0.04226,-0.9001
+lluvia6,7,SAAG,SAAG,regresion,cercano lejano,False,-2.71,28,19,-0.06537,-2.71,28,20,0.03628,-1.332
+lluvia6,7,SAAJ,SAAJ,logistica_media,cercano lejano,False,-0.2921,28,18,0.05301,-0.2921,28,19,0.08008,-0.07147
+lluvia6,7,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.2215,28,17,0.0468,-0.2215,28,14,0.04147,-0.2092
+lluvia6,7,SAAJ,SAAJ,promedio,cercano lejano,False,-0.229,28,17,0.04637,-0.229,28,14,0.0411,-0.2118
+lluvia6,7,SAAJ,SAAJ,promedio_recalibrado,cercano lejano,False,-0.1938,28,16,0.03862,-0.1938,28,18,0.05671,-0.08687
+lluvia6,7,SAAJ,SAAJ,regresion,cercano lejano,False,-0.1604,28,16,0.03297,-0.1604,28,19,0.0577,-0.09681
+lluvia6,7,SAAP,SAAP,logistica_media,cercano lejano,False,-0.9958,28,13,-0.06198,-0.9958,28,17,0.07436,-0.3716
+lluvia6,7,SAAP,SAAP,pesos_error,cercano lejano,False,-1.143,28,13,-0.03896,-1.143,28,13,0.0242,-0.3025
+lluvia6,7,SAAP,SAAP,promedio,cercano lejano,False,-1.181,28,13,-0.04131,-1.181,28,13,0.02338,-0.3091
+lluvia6,7,SAAP,SAAP,promedio_recalibrado,cercano lejano,False,-1.07,28,12,-0.07282,-1.07,28,16,0.06387,-0.3455
+lluvia6,7,SAAP,SAAP,regresion,cercano lejano,False,-1.323,28,13,-0.08514,-1.323,28,18,0.04903,-0.3436
+lluvia6,7,SAAR,SAAR,logistica_media,cercano lejano,False,-3.087,28,12,-0.07088,-1.468,28,17,-0.09067,-3.087
+lluvia6,7,SAAR,SAAR,pesos_error,cercano lejano,False,-1.063,28,16,-0.02957,-1.037,28,17,-0.03437,-1.063
+lluvia6,7,SAAR,SAAR,promedio,cercano lejano,False,-1.067,28,16,-0.03029,-1.043,28,16,-0.03539,-1.067
+lluvia6,7,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-2.987,28,14,-0.08493,-2.255,28,17,-0.072,-2.987
+lluvia6,7,SAAR,SAAR,regresion,cercano lejano,False,-2.877,28,13,-0.0647,-1.671,28,19,-0.05797,-2.877
+lluvia6,7,SAAV,SAAV,logistica_media,cercano lejano,False,-1.062,28,16,-0.04995,-1.062,28,17,0.02648,-0.95
+lluvia6,7,SAAV,SAAV,pesos_error,cercano lejano,False,-0.6899,28,12,-0.0349,-0.6899,28,14,0.01354,-0.4265
+lluvia6,7,SAAV,SAAV,promedio,cercano lejano,False,-0.6988,28,12,-0.03589,-0.6988,28,14,0.01287,-0.4344
+lluvia6,7,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.6933,28,16,-0.04131,-0.6933,28,19,0.04446,-0.501
+lluvia6,7,SAAV,SAAV,regresion,cercano lejano,False,-0.7382,28,16,-0.03022,-0.7382,28,20,0.04427,-0.6661
+lluvia6,7,SAFV,SAFV,logistica_media,cercano lejano,False,-3.452,28,19,-0.02034,-1.696,28,17,-0.0661,-3.452
+lluvia6,7,SAFV,SAFV,pesos_error,cercano lejano,False,-0.2412,28,19,0.052,-0.232,28,13,0.02534,-0.2412
+lluvia6,7,SAFV,SAFV,promedio,cercano lejano,False,-0.2436,28,19,0.05202,-0.231,28,13,0.02507,-0.2436
+lluvia6,7,SAFV,SAFV,promedio_recalibrado,cercano lejano,False,-0.9535,28,20,0.04482,-0.1952,28,14,-0.003665,-0.9535
+lluvia6,7,SAFV,SAFV,regresion,cercano lejano,False,-2.296,28,16,0.01038,-0.686,28,15,-0.06673,-2.296
+lluvia6,7,SAOM,SAOM,logistica_media,cercano lejano,False,-1.716,28,14,-0.1073,-1.716,28,15,-0.09236,-1.508
+lluvia6,7,SAOM,SAOM,pesos_error,cercano lejano,False,-1.601,28,13,-0.01208,-0.6431,28,14,-0.05971,-1.601
+lluvia6,7,SAOM,SAOM,promedio,cercano lejano,False,-1.649,28,13,-0.01356,-0.6535,28,14,-0.0626,-1.649
+lluvia6,7,SAOM,SAOM,promedio_recalibrado,cercano lejano,False,-1.759,28,11,-0.01322,-0.5161,28,15,-0.04181,-1.759
+lluvia6,7,SAOM,SAOM,regresion,cercano lejano,False,-0.527,28,15,0.0231,-0.3789,28,15,0.02852,-0.527
+racha6,1,SAAR,SAAR,logistica_media,cercano lejano,False,-3.224,28,14,-0.1164,-3.224,28,19,0.04111,-0.33
+racha6,1,SAAR,SAAR,pesos_error,cercano lejano,False,-0.5546,28,14,-0.03036,-0.5546,28,13,0.002575,-0.4236
+racha6,1,SAAR,SAAR,promedio,cercano lejano,False,-0.6021,28,14,-0.03523,-0.6021,28,13,0.0006665,-0.4349
+racha6,1,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.9823,28,17,-0.003666,-0.9823,28,18,0.06664,-0.3294
+racha6,1,SAAR,SAAR,regresion,cercano lejano,False,-0.5177,28,14,-0.002511,-0.3593,28,20,0.04132,-0.5177
+racha6,1,SAAV,SAAV,logistica_media,lejano,False,-0.3887,12,7,0.06009,-0.3887,,,,
+racha6,1,SAAV,SAAV,pesos_error,lejano,False,-2.017,12,6,-0.1957,-2.017,,,,
+racha6,1,SAAV,SAAV,promedio,lejano,False,-1.956,12,7,-0.1975,-1.956,,,,
+racha6,1,SAAV,SAAV,promedio_recalibrado,lejano,False,-1.85,12,5,-0.2586,-1.85,,,,
+racha6,1,SAAV,SAAV,regresion,lejano,False,-0.5347,12,6,-0.04784,-0.5347,,,,
+racha6,2,SAAR,SAAR,logistica_media,cercano lejano,False,-3.759,28,14,-0.0224,-0.6932,28,14,-0.1476,-3.759
+racha6,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.65,28,11,-0.04581,-0.5371,28,12,-0.0686,-0.65
+racha6,2,SAAR,SAAR,promedio,cercano lejano,False,-0.703,28,11,-0.05123,-0.5865,28,12,-0.07615,-0.703
+racha6,2,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.248,28,15,0.01439,-0.3128,28,16,-0.03276,-1.248
+racha6,2,SAAR,SAAR,regresion,cercano lejano,False,-0.6874,28,18,0.02299,-0.4009,28,16,-0.01413,-0.6874
+racha6,2,SAAV,SAAV,logistica_media,cercano lejano,False,-0.06378,12,11,0.2315,-0.06378,12,9,0.1804,-0.03259
+racha6,2,SAAV,SAAV,pesos_error,cercano lejano,False,-0.397,12,9,0.1453,-0.1025,12,8,0.09146,-0.397
+racha6,2,SAAV,SAAV,promedio,cercano lejano,False,-0.4451,12,9,0.1492,-0.09719,12,8,0.08955,-0.4451
+racha6,2,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.7177,12,10,0.1363,-0.1642,12,7,0.04946,-0.7177
+racha6,2,SAAV,SAAV,regresion,cercano lejano,False,-0.5267,12,9,0.145,-0.07951,12,8,0.09736,-0.5267
+racha6,3,SAAR,SAAR,logistica_media,cercano lejano,False,-3.701,28,19,-0.07818,-3.701,28,15,-0.04175,-1.179
+racha6,3,SAAR,SAAR,pesos_error,cercano lejano,False,-1.415,28,19,-0.004072,-1.415,28,17,-0.021,-0.5115
+racha6,3,SAAR,SAAR,promedio,cercano lejano,False,-1.538,28,19,-0.008581,-1.538,28,17,-0.02389,-0.5591
+racha6,3,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.641,28,21,0.04795,-0.641,28,17,0.02674,-0.3473
+racha6,3,SAAR,SAAR,regresion,cercano lejano,False,-0.6953,28,20,0.04431,-0.5856,28,19,0.02257,-0.6953
+racha6,3,SAAV,SAAV,logistica_media,cercano lejano,False,-0.1071,12,10,0.2425,-0.1071,12,10,0.2432,-0.08135
+racha6,3,SAAV,SAAV,pesos_error,cercano lejano,False,-0.04529,12,9,0.1633,-0.04529,12,9,0.1686,-0.03582
+racha6,3,SAAV,SAAV,promedio,cercano lejano,False,-0.04811,12,9,0.1657,-0.04811,12,9,0.1751,-0.02063
+racha6,3,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.4008,12,8,0.1243,-0.1202,12,10,0.1355,-0.4008
+racha6,3,SAAV,SAAV,regresion,cercano lejano,False,-0.5658,12,8,0.1212,-0.1742,12,10,0.09889,-0.5658
+racha6,4,SAAR,SAAR,logistica_media,cercano lejano,False,-1.881,28,13,-0.04314,-1.023,28,16,-0.008859,-1.881
+racha6,4,SAAR,SAAR,pesos_error,cercano lejano,False,-1.091,28,18,0.0224,-0.5633,28,16,-0.004606,-1.091
+racha6,4,SAAR,SAAR,promedio,cercano lejano,False,-1.128,28,18,0.02057,-0.5708,28,16,-0.006909,-1.128
+racha6,4,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.4963,28,19,0.04119,-0.4963,28,18,0.0659,-0.3386
+racha6,4,SAAR,SAAR,regresion,cercano lejano,False,-0.3753,28,18,0.04595,-0.3753,28,21,0.05676,-0.2091
+racha6,4,SAAV,SAAV,logistica_media,cercano lejano,False,-0.3874,12,10,0.1394,-0.08107,12,7,0.0897,-0.3874
+racha6,4,SAAV,SAAV,pesos_error,cercano lejano,False,-0.825,12,10,0.09528,-0.3009,12,7,0.02452,-0.825
+racha6,4,SAAV,SAAV,promedio,cercano lejano,False,-0.8612,12,10,0.1002,-0.2714,12,7,0.0223,-0.8612
+racha6,4,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-1.022,12,8,0.02997,-0.3766,12,8,-0.03841,-1.022
+racha6,4,SAAV,SAAV,regresion,cercano lejano,False,-0.5515,12,7,0.02176,-0.3529,12,7,-0.00917,-0.5515
+racha6,5,SAAR,SAAR,logistica_media,cercano lejano,False,-3.821,28,14,-0.1954,-3.821,28,13,-0.1107,-2.593
+racha6,5,SAAR,SAAR,pesos_error,cercano lejano,False,-1.591,28,12,-0.06786,-1.591,28,20,0.02324,-0.2024
+racha6,5,SAAR,SAAR,promedio,cercano lejano,False,-1.621,28,12,-0.06951,-1.621,28,20,0.02281,-0.2056
+racha6,5,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.947,28,16,-0.04767,-1.947,28,24,0.0329,-0.8177
+racha6,5,SAAR,SAAR,regresion,cercano lejano,False,-1.51,28,18,0.01706,-0.8337,28,21,-0.004453,-1.51
+racha6,5,SAAV,SAAV,logistica_media,cercano lejano,False,-0.4238,12,8,0.06797,-0.4238,12,8,0.1179,-0.3104
+racha6,5,SAAV,SAAV,pesos_error,cercano lejano,False,-1.267,12,8,-0.03578,-1.267,12,8,0.09744,-0.2182
+racha6,5,SAAV,SAAV,promedio,cercano lejano,False,-1.254,12,8,-0.03572,-1.254,12,9,0.09876,-0.2209
+racha6,5,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.9431,12,6,-0.08115,-0.9431,12,6,0.02575,-0.2256
+racha6,5,SAAV,SAAV,regresion,cercano lejano,False,-0.6258,12,7,-0.01747,-0.6258,12,5,-0.02818,-0.3983
+racha6,6,SAAR,SAAR,logistica_media,cercano lejano,False,-2.626,28,15,-0.09411,-1.607,28,13,-0.1782,-2.626
+racha6,6,SAAR,SAAR,pesos_error,cercano lejano,False,-1.978,28,17,-0.05848,-1.978,28,14,-0.06523,-1.131
+racha6,6,SAAR,SAAR,promedio,cercano lejano,False,-1.999,28,17,-0.05945,-1.999,28,14,-0.06626,-1.145
+racha6,6,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.114,28,18,-0.01429,-1.114,28,19,-0.01809,-0.7375
+racha6,6,SAAR,SAAR,regresion,cercano lejano,False,-0.4369,28,17,0.02986,-0.214,28,18,0.02417,-0.4369
+racha6,6,SAAV,SAAV,logistica_media,cercano lejano,False,-0.328,12,9,0.1609,-0.08339,12,6,0.04696,-0.328
+racha6,6,SAAV,SAAV,pesos_error,cercano lejano,False,-0.6167,12,9,0.07918,-0.1026,12,6,-0.03246,-0.6167
+racha6,6,SAAV,SAAV,promedio,cercano lejano,False,-0.6173,12,9,0.0794,-0.1034,12,6,-0.03336,-0.6173
+racha6,6,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.44,12,7,0.05533,-0.1531,12,6,-0.03694,-0.44
+racha6,6,SAAV,SAAV,regresion,cercano lejano,False,-0.4364,12,6,0.05587,-0.1773,12,4,-0.04832,-0.4364
+racha6,7,SAAR,SAAR,logistica_media,cercano lejano,False,-1.287,28,14,-0.01391,-0.3377,28,12,-0.04684,-1.287
+racha6,7,SAAR,SAAR,pesos_error,cercano lejano,False,-0.05379,28,20,0.01864,-0.05379,28,18,0.0181,-0.03436
+racha6,7,SAAR,SAAR,promedio,cercano lejano,False,-0.05484,28,19,0.01862,-0.05484,28,18,0.018,-0.03466
+racha6,7,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.06951,28,21,0.02484,-0.06951,28,19,0.02459,-0.05287
+racha6,7,SAAR,SAAR,regresion,cercano lejano,False,-0.1053,28,18,0.02653,-0.07888,28,19,0.02667,-0.1053
+racha6,7,SAAV,SAAV,logistica_media,cercano lejano,False,-0.05885,12,8,0.1044,-0.05885,12,12,0.1528,0.01727
+racha6,7,SAAV,SAAV,pesos_error,cercano lejano,False,-0.05304,12,8,0.02875,-0.05304,12,11,0.06153,-0.0325
+racha6,7,SAAV,SAAV,promedio,cercano lejano,False,-0.05314,12,8,0.02868,-0.05314,12,11,0.06157,-0.03254
+racha6,7,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.08969,12,6,0.01881,-0.08969,12,11,0.05768,-0.021
+racha6,7,SAAV,SAAV,regresion,cercano lejano,False,-0.1646,12,6,0.005162,-0.1646,12,10,0.06567,-0.03391
+tormenta6,1,SAAR,SAAR,logistica_media,cercano lejano,False,-0.7657,28,13,-0.02789,-0.7657,28,23,0.1063,-0.261
+tormenta6,1,SAAR,SAAR,pesos_error,cercano lejano,False,-0.939,28,12,-0.04473,-0.939,28,18,0.04086,-0.3551
+tormenta6,1,SAAR,SAAR,promedio,cercano lejano,False,-0.9752,28,12,-0.05094,-0.9752,28,18,0.03757,-0.372
+tormenta6,1,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.07,28,18,6.08e-06,-1.07,28,19,0.108,-0.2753
+tormenta6,1,SAAR,SAAR,regresion,cercano lejano,False,-0.8518,28,18,0.04188,-0.8518,28,23,0.1215,-0.2739
+tormenta6,1,SAAV,SAAV,logistica_media,lejano,False,-3.667,12,6,-0.293,-3.667,,,,
+tormenta6,1,SAAV,SAAV,pesos_error,lejano,False,-1.299,12,6,-0.08554,-1.299,,,,
+tormenta6,1,SAAV,SAAV,promedio,lejano,False,-1.333,12,6,-0.09504,-1.333,,,,
+tormenta6,1,SAAV,SAAV,promedio_recalibrado,lejano,False,-0.9341,12,6,-0.00113,-0.9341,,,,
+tormenta6,1,SAAV,SAAV,regresion,lejano,False,-2.373,12,8,-0.1444,-2.373,,,,
+tormenta6,2,SAAR,SAAR,logistica_media,cercano lejano,False,-0.6134,28,16,0.0628,-0.6134,28,14,0.01376,-0.5354
+tormenta6,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.8838,28,13,-0.01184,-0.4231,28,12,-0.0486,-0.8838
+tormenta6,2,SAAR,SAAR,promedio,cercano lejano,False,-0.8956,28,13,-0.01722,-0.4614,28,12,-0.05378,-0.8956
+tormenta6,2,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.8216,28,14,0.1024,-0.3234,28,18,0.02478,-0.8216
+tormenta6,2,SAAR,SAAR,regresion,cercano lejano,False,-0.9303,28,18,0.09481,-0.2846,28,21,0.06352,-0.9303
+tormenta6,2,SAAV,SAAV,logistica_media,cercano lejano,False,-6.738,12,5,-0.8004,-6.738,12,8,-0.09107,-2.586
+tormenta6,2,SAAV,SAAV,pesos_error,cercano lejano,False,-5.571,12,5,-0.5923,-5.571,12,7,-0.01011,-1.159
+tormenta6,2,SAAV,SAAV,promedio,cercano lejano,False,-5.856,12,5,-0.626,-5.856,12,7,-0.01811,-1.194
+tormenta6,2,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-4.833,12,5,-0.5456,-4.833,12,8,0.08735,-0.6455
+tormenta6,2,SAAV,SAAV,regresion,cercano lejano,False,-4.573,12,4,-0.5548,-4.573,12,10,-0.04775,-2.015
+tormenta6,3,SAAR,SAAR,logistica_media,cercano lejano,False,-1.501,28,17,0.0003838,-1.501,28,17,0.06874,-0.667
+tormenta6,3,SAAR,SAAR,pesos_error,cercano lejano,False,-1.193,28,14,-0.05406,-1.193,28,15,-0.01265,-0.4827
+tormenta6,3,SAAR,SAAR,promedio,cercano lejano,False,-1.264,28,14,-0.06128,-1.264,28,15,-0.01988,-0.5283
+tormenta6,3,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.977,28,18,0.04408,-0.977,28,19,0.1136,-0.3875
+tormenta6,3,SAAR,SAAR,regresion,cercano lejano,False,-0.592,28,18,0.05278,-0.592,28,19,0.1048,-0.43
+tormenta6,3,SAAV,SAAV,logistica_media,cercano lejano,False,-5.253,12,4,-0.3251,-2.176,12,4,-0.656,-5.253
+tormenta6,3,SAAV,SAAV,pesos_error,cercano lejano,False,-4.264,12,3,-0.2117,-1.776,12,5,-0.4756,-4.264
+tormenta6,3,SAAV,SAAV,promedio,cercano lejano,False,-4.48,12,3,-0.2257,-1.865,12,4,-0.5016,-4.48
+tormenta6,3,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-3.609,12,3,-0.2026,-1.521,12,5,-0.411,-3.609
+tormenta6,3,SAAV,SAAV,regresion,cercano lejano,False,-2.501,12,3,-0.2179,-1.337,12,2,-0.4148,-2.501
+tormenta6,4,SAAR,SAAR,logistica_media,cercano lejano,False,-1.426,28,17,0.0103,-1.098,28,16,0.04319,-1.426
+tormenta6,4,SAAR,SAAR,pesos_error,cercano lejano,False,-5.918,28,14,-0.2766,-5.918,28,16,-0.04559,-1.169
+tormenta6,4,SAAR,SAAR,promedio,cercano lejano,False,-6.019,28,14,-0.2865,-6.019,28,16,-0.05208,-1.233
+tormenta6,4,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.614,28,18,0.0009672,-1.614,28,19,0.06776,-0.9188
+tormenta6,4,SAAR,SAAR,regresion,cercano lejano,False,-0.7954,28,19,0.07512,-0.5896,28,17,0.0835,-0.7954
+tormenta6,4,SAAV,SAAV,logistica_media,cercano lejano,False,-1.642,12,4,-0.05287,-0.5259,12,2,-0.2162,-1.642
+tormenta6,4,SAAV,SAAV,pesos_error,cercano lejano,False,-1.385,12,5,-0.05431,-0.593,12,2,-0.2113,-1.385
+tormenta6,4,SAAV,SAAV,promedio,cercano lejano,False,-1.434,12,5,-0.06097,-0.6167,12,2,-0.2218,-1.434
+tormenta6,4,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-1.193,12,5,-0.02952,-0.6293,12,2,-0.1689,-1.193
+tormenta6,4,SAAV,SAAV,regresion,cercano lejano,False,-0.9615,12,4,-0.03154,-0.434,12,4,-0.1093,-0.9615
+tormenta6,5,SAAR,SAAR,logistica_media,cercano lejano,False,-2.309,28,17,-0.009698,-2.309,28,14,0.07433,-1.236
+tormenta6,5,SAAR,SAAR,pesos_error,cercano lejano,False,-2.589,28,16,-0.05115,-2.589,28,16,0.03794,-0.3022
+tormenta6,5,SAAR,SAAR,promedio,cercano lejano,False,-2.674,28,16,-0.05619,-2.674,28,16,0.03316,-0.3311
+tormenta6,5,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.297,28,17,0.01832,-1.297,28,15,0.122,-0.4722
+tormenta6,5,SAAR,SAAR,regresion,cercano lejano,False,-1.296,28,14,0.02243,-1.296,28,18,0.1391,-0.2089
+tormenta6,5,SAAV,SAAV,logistica_media,cercano lejano,False,-0.7211,12,3,-0.1414,-0.7211,12,4,-0.08276,-0.4681
+tormenta6,5,SAAV,SAAV,pesos_error,cercano lejano,False,-0.6395,12,4,-0.09653,-0.6395,12,4,-0.07533,-0.6052
+tormenta6,5,SAAV,SAAV,promedio,cercano lejano,False,-0.6722,12,4,-0.1044,-0.6722,12,4,-0.08261,-0.6372
+tormenta6,5,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.5301,12,5,-0.07869,-0.4426,12,5,-0.0438,-0.5301
+tormenta6,5,SAAV,SAAV,regresion,cercano lejano,False,-0.438,12,2,-0.0798,-0.438,12,2,-0.1174,-0.3863
+tormenta6,6,SAAR,SAAR,logistica_media,cercano lejano,False,-2.767,28,13,0.01999,-0.5419,28,15,-0.03529,-2.767
+tormenta6,6,SAAR,SAAR,pesos_error,cercano lejano,False,-3.301,28,14,-0.0254,-0.8507,28,15,-0.09913,-3.301
+tormenta6,6,SAAR,SAAR,promedio,cercano lejano,False,-3.457,28,14,-0.02907,-0.8991,28,15,-0.107,-3.457
+tormenta6,6,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-1.257,28,12,0.02017,-0.3709,28,16,0.01864,-1.257
+tormenta6,6,SAAR,SAAR,regresion,cercano lejano,False,-1.126,28,16,0.07141,-0.1859,28,19,0.0407,-1.126
+tormenta6,6,SAAV,SAAV,logistica_media,cercano lejano,False,-0.6718,12,4,0.005723,-0.3926,12,3,-0.1508,-0.6718
+tormenta6,6,SAAV,SAAV,pesos_error,cercano lejano,False,-0.6865,12,5,-0.02381,-0.313,12,4,-0.1089,-0.6865
+tormenta6,6,SAAV,SAAV,promedio,cercano lejano,False,-0.7123,12,5,-0.02847,-0.326,12,4,-0.1177,-0.7123
+tormenta6,6,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.4843,12,4,-0.006781,-0.4051,12,5,-0.08358,-0.4843
+tormenta6,6,SAAV,SAAV,regresion,cercano lejano,False,-0.7559,12,5,0.04204,-0.2249,12,2,-0.1162,-0.7559
+tormenta6,7,SAAR,SAAR,logistica_media,cercano lejano,False,-0.6238,28,12,-0.01931,-0.6238,28,17,0.06458,-0.2199
+tormenta6,7,SAAR,SAAR,pesos_error,cercano lejano,False,-0.6922,28,13,-0.03385,-0.6922,28,14,-0.005141,-0.3645
+tormenta6,7,SAAR,SAAR,promedio,cercano lejano,False,-0.7074,28,13,-0.03549,-0.7074,28,14,-0.006452,-0.3678
+tormenta6,7,SAAR,SAAR,promedio_recalibrado,cercano lejano,False,-0.4882,28,15,-0.009456,-0.4882,28,18,0.06559,-0.1575
+tormenta6,7,SAAR,SAAR,regresion,cercano lejano,False,-0.1516,28,16,0.02011,-0.1516,28,22,0.09687,-0.09176
+tormenta6,7,SAAV,SAAV,logistica_media,cercano lejano,False,-1.067,12,3,-0.1415,-1.067,12,4,0.01433,-0.2969
+tormenta6,7,SAAV,SAAV,pesos_error,cercano lejano,False,-1.381,12,5,-0.134,-1.381,12,5,-0.03187,-0.2589
+tormenta6,7,SAAV,SAAV,promedio,cercano lejano,False,-1.422,12,5,-0.1394,-1.422,12,5,-0.03397,-0.2649
+tormenta6,7,SAAV,SAAV,promedio_recalibrado,cercano lejano,False,-0.9481,12,3,-0.1146,-0.9481,12,4,-0.002649,-0.3005
+tormenta6,7,SAAV,SAAV,regresion,cercano lejano,False,-0.195,12,3,-0.05343,-0.195,12,5,0.01925,-0.1759

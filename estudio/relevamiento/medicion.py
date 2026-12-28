@@ -272,6 +272,8 @@ def compuerta(resultados: pd.DataFrame, metodos_orden: list[str]) -> pd.DataFram
         base = grupo[grupo['metodo'] == BASE].set_index('mes')['error']
         if not len(base):
             continue
+        if base.index.has_duplicates:
+            raise ValueError(f'mejor modelo solo repetido en un mes: {clave}')
         for metodo in metodos_orden:
             if metodo == BASE:
                 continue

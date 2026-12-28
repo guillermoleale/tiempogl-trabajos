@@ -10,7 +10,7 @@ import pandas as pd
 
 from .. import local, metodos, pares
 from . import __doc__ as AYUDA
-from . import candidatos, datos, dia0, pares0, revision
+from . import candidatos, datos, dia0, medicion, pares0, revision
 
 
 def en_paralelo(tarea, argumentos) -> pd.DataFrame:
@@ -62,6 +62,8 @@ def main(argumentos: list[str]) -> None:
         eventos = [v for v in pares.VARIABLES if v not in ('temperatura', 'viento')]
         tareas = [(v, d, 'dia') for v in eventos for d in datos.DIAS]
         candidatos_dia = en_paralelo(datos.probar, tareas)
+        # El mejor modelo solo ya viene con los métodos de la etapa A: no se repite.
+        candidatos_dia = candidatos_dia[candidatos_dia['metodo'] != medicion.BASE]
         etapa_a_dia = en_paralelo(datos.sensibilidad, eventos)
         datos.guardar('sensibilidad-base-dia', pd.concat([etapa_a_dia, candidatos_dia], ignore_index=True),
                       list(candidatos.ORDEN))
