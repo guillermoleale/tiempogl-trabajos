@@ -71,11 +71,14 @@ def celda(rejilla: wrf.Rejilla, lat: float, lon: float) -> tuple[int, int] | Non
     return i, j
 
 
-def leer_salida(url: str, largo: int) -> tuple[wrf.Rejilla, np.ndarray]:
-    """Grilla y `PP` de una salida horaria."""
+def leer_salida(url: str, largo: int) -> tuple[wrf.Rejilla, np.ndarray | None]:
+    """Grilla y `PP` de una salida horaria. None si la salida no trae `PP` (pasó una vez, en la
+    corrida del 19/10/2026 a las 12 UTC): volver a pedirla no lo arregla."""
     archivo = red.ArchivoRemoto(url, largo)
     with h5py.File(archivo, 'r') as f:
         rejilla = wrf.leer_rejilla(f)
+        if 'PP' not in f:
+            return rejilla, None
         pp = f['PP'][()]
     valores = np.asarray(pp, dtype=np.float64).reshape(rejilla.ny, rejilla.nx)
     valores[~np.isfinite(valores) | (valores >= wrf.RELLENO_SMN)] = np.nan
@@ -104,7 +107,7 @@ def armar_corrida(corrida: datetime) -> dict | None:
     for oaci, c in celdas.items():
         serie = []
         for h in HORAS:
-            v = leidas[h][1][c['j'], c['i']] if h in leidas else np.nan
+            v = leidas[h][1][c['j'], c['i']] if h in leidas and leidas[h][1] is not None else np.nan
             serie.append(None if np.isnan(v) else round(float(v), 3))
         pp[oaci] = serie
     return {
@@ -114,6 +117,7 @@ def armar_corrida(corrida: datetime) -> dict | None:
         'unidad': 'mm',
         'horas': list(HORAS),
         'salidasEnBucket': len(salidas),
+        'salidasSinPP': [h for h in horas if leidas[h][1] is None],
         'llegadas': {str(h): llegadas[salidas[h][0]].strftime('%Y-%m-%dT%H:%M:%SZ') for h in sorted(salidas)},
         'celdas': celdas,
         'pp': pp,
