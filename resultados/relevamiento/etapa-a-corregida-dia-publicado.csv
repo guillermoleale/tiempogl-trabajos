@@ -1,0 +1,624 @@
+variable,dia,entreno,estacion,metodo,bordes,pasa,mejora_minima,meses_lejano,ganados_lejano,mejora_media_lejano,mejora_minima_lejano,meses_cercano,ganados_cercano,mejora_media_cercano,mejora_minima_cercano
+lluvia6,1,SAAG,SAAG,pesos_error,lejano,False,-2.032,28,17,0.003865,-2.032,,,,
+lluvia6,1,SAAG,SAAG,promedio,lejano,False,-2.16,28,17,-0.004234,-2.16,,,,
+lluvia6,1,SAAG,SAAG,regresion,lejano,False,-0.8711,28,17,0.06064,-0.8711,,,,
+lluvia6,1,SAAJ,SAAJ,pesos_error,lejano,False,-0.7882,28,11,-0.03379,-0.7882,,,,
+lluvia6,1,SAAJ,SAAJ,promedio,lejano,False,-0.8017,28,11,-0.0402,-0.8017,,,,
+lluvia6,1,SAAJ,SAAJ,regresion,lejano,False,-1.257,28,16,0.01435,-1.257,,,,
+lluvia6,1,SAAP,SAAP,pesos_error,lejano,False,-0.5263,28,16,0.06939,-0.5263,,,,
+lluvia6,1,SAAP,SAAP,promedio,lejano,False,-0.5696,28,16,0.06318,-0.5696,,,,
+lluvia6,1,SAAP,SAAP,regresion,lejano,False,-0.3164,28,24,0.1817,-0.3164,,,,
+lluvia6,1,SAAR,SAAR,pesos_error,cercano lejano,False,-8.953,28,17,0.0376,-0.6835,28,21,-0.23,-8.953
+lluvia6,1,SAAR,SAAR,promedio,cercano lejano,False,-9.047,28,17,0.035,-0.701,28,21,-0.2344,-9.047
+lluvia6,1,SAAR,SAAR,regresion,cercano lejano,False,-4.245,28,21,0.05447,-0.8707,28,23,-0.01689,-4.245
+lluvia6,1,SAAV,SAAV,pesos_error,lejano,False,-0.6725,28,12,0.01702,-0.6725,,,,
+lluvia6,1,SAAV,SAAV,promedio,lejano,False,-0.732,28,12,0.0119,-0.732,,,,
+lluvia6,1,SAAV,SAAV,regresion,lejano,False,-0.7312,28,22,0.1086,-0.7312,,,,
+lluvia6,1,SAFV,SAFV,pesos_error,lejano,False,-11.19,28,15,-0.4041,-11.19,,,,
+lluvia6,1,SAFV,SAFV,promedio,lejano,False,-11.66,28,14,-0.4244,-11.66,,,,
+lluvia6,1,SAFV,SAFV,regresion,lejano,False,-14.46,28,18,-0.4292,-14.46,,,,
+lluvia6,1,SAOM,SAOM,pesos_error,lejano,False,-0.8676,28,15,-0.04394,-0.8676,,,,
+lluvia6,1,SAOM,SAOM,promedio,lejano,False,-0.8591,28,15,-0.04776,-0.8591,,,,
+lluvia6,1,SAOM,SAOM,regresion,lejano,False,-2.64,28,20,0.04325,-2.64,,,,
+lluvia6,2,SAAG,SAAG,pesos_error,cercano lejano,False,-2.101,28,14,-0.02556,-0.7754,28,16,-0.03676,-2.101
+lluvia6,2,SAAG,SAAG,promedio,cercano lejano,False,-2.19,28,14,-0.03288,-0.8157,28,16,-0.04456,-2.19
+lluvia6,2,SAAG,SAAG,regresion,cercano lejano,False,-1.924,28,18,0.034,-1.218,28,19,0.04547,-1.924
+lluvia6,2,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.83,28,13,-0.02083,-0.4306,28,11,-0.0469,-0.83
+lluvia6,2,SAAJ,SAAJ,promedio,cercano lejano,False,-0.8397,28,13,-0.02567,-0.4573,28,10,-0.05254,-0.8397
+lluvia6,2,SAAJ,SAAJ,regresion,cercano lejano,False,-1.595,28,18,0.03148,-0.7878,28,18,0.01301,-1.595
+lluvia6,2,SAAP,SAAP,pesos_error,cercano lejano,False,-1.422,28,14,-0.1577,-1.422,28,15,0.03543,-0.6015
+lluvia6,2,SAAP,SAAP,promedio,cercano lejano,False,-1.58,28,14,-0.1727,-1.58,28,15,0.02734,-0.6526
+lluvia6,2,SAAP,SAAP,regresion,cercano lejano,False,-1.498,28,18,0.0296,-1.498,28,24,0.211,-0.3847
+lluvia6,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.7465,28,13,-0.01217,-0.4716,28,17,0.01795,-0.7465
+lluvia6,2,SAAR,SAAR,promedio,cercano lejano,False,-0.7701,28,13,-0.01778,-0.4781,28,17,0.01252,-0.7701
+lluvia6,2,SAAR,SAAR,regresion,cercano lejano,False,-0.6496,28,20,0.05328,-0.6496,28,22,0.08178,-0.592
+lluvia6,2,SAAV,SAAV,pesos_error,cercano lejano,False,-8.809,28,12,-0.4147,-8.809,28,9,-0.01808,-0.5905
+lluvia6,2,SAAV,SAAV,promedio,cercano lejano,False,-9.225,28,12,-0.4386,-9.225,28,8,-0.02638,-0.6704
+lluvia6,2,SAAV,SAAV,regresion,cercano lejano,False,-3.891,28,19,-0.06451,-3.891,28,23,0.142,-0.3589
+lluvia6,2,SAFV,SAFV,pesos_error,cercano lejano,False,-10.96,28,15,-0.1567,-2.306,28,14,-0.4287,-10.96
+lluvia6,2,SAFV,SAFV,promedio,cercano lejano,False,-11.11,28,14,-0.1617,-2.302,28,14,-0.4358,-11.11
+lluvia6,2,SAFV,SAFV,regresion,cercano lejano,False,-16.66,28,15,-0.1535,-4.366,28,18,-0.545,-16.66
+lluvia6,2,SAOM,SAOM,pesos_error,cercano lejano,False,-2.25,28,10,-0.3425,-2.25,28,15,-0.04128,-1.119
+lluvia6,2,SAOM,SAOM,promedio,cercano lejano,False,-2.539,28,10,-0.3708,-2.539,28,15,-0.0501,-1.192
+lluvia6,2,SAOM,SAOM,regresion,cercano lejano,False,-3.345,28,17,0.01219,-1.833,28,19,0.03357,-3.345
+lluvia6,3,SAAG,SAAG,pesos_error,cercano lejano,False,-2.124,28,17,-0.05053,-2.124,28,14,-0.03127,-0.7649
+lluvia6,3,SAAG,SAAG,promedio,cercano lejano,False,-2.169,28,17,-0.05655,-2.169,28,14,-0.0357,-0.7951
+lluvia6,3,SAAG,SAAG,regresion,cercano lejano,False,-1.781,28,17,0.03744,-1.781,28,17,0.01116,-0.8591
+lluvia6,3,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.8452,28,13,-0.06031,-0.8452,28,11,-0.0319,-0.4391
+lluvia6,3,SAAJ,SAAJ,promedio,cercano lejano,False,-0.8887,28,13,-0.06677,-0.8887,28,11,-0.03704,-0.4687
+lluvia6,3,SAAJ,SAAJ,regresion,cercano lejano,False,-0.6695,28,16,0.00433,-0.3663,28,18,0.04175,-0.6695
+lluvia6,3,SAAP,SAAP,pesos_error,cercano lejano,False,-1.381,28,14,-0.06302,-0.8419,28,13,-0.1876,-1.381
+lluvia6,3,SAAP,SAAP,promedio,cercano lejano,False,-1.489,28,14,-0.07188,-0.8862,28,13,-0.1995,-1.489
+lluvia6,3,SAAP,SAAP,regresion,cercano lejano,False,-1.422,28,16,0.04916,-0.4364,28,19,0.0536,-1.422
+lluvia6,3,SAAR,SAAR,pesos_error,cercano lejano,False,-0.9217,28,17,0.006423,-0.9217,28,11,-0.02724,-0.4973
+lluvia6,3,SAAR,SAAR,promedio,cercano lejano,False,-0.9761,28,17,0.001316,-0.9761,28,11,-0.03213,-0.5298
+lluvia6,3,SAAR,SAAR,regresion,cercano lejano,False,-0.9573,28,18,0.03986,-0.9573,28,21,0.0544,-0.5709
+lluvia6,3,SAAV,SAAV,pesos_error,cercano lejano,False,-9.252,28,15,-0.1294,-2.002,28,9,-0.4679,-9.252
+lluvia6,3,SAAV,SAAV,promedio,cercano lejano,False,-9.755,28,15,-0.1417,-2.161,28,9,-0.4917,-9.755
+lluvia6,3,SAAV,SAAV,regresion,cercano lejano,False,-3.178,28,17,-0.01055,-0.6651,28,17,-0.07976,-3.178
+lluvia6,3,SAFV,SAFV,pesos_error,cercano lejano,False,-3.982,28,15,-0.1418,-3.982,28,12,-0.1532,-1.957
+lluvia6,3,SAFV,SAFV,promedio,cercano lejano,False,-4.145,28,13,-0.1549,-4.145,28,12,-0.1673,-2.049
+lluvia6,3,SAFV,SAFV,regresion,cercano lejano,False,-1.278,28,17,-0.0226,-0.7367,28,15,-0.03164,-1.278
+lluvia6,3,SAOM,SAOM,pesos_error,cercano lejano,False,-2.917,28,19,0.0831,-0.6291,28,11,-0.4391,-2.917
+lluvia6,3,SAOM,SAOM,promedio,cercano lejano,False,-3.07,28,19,0.07661,-0.6663,28,11,-0.4574,-3.07
+lluvia6,3,SAOM,SAOM,regresion,cercano lejano,False,-8.024,28,18,0.1072,-0.7666,28,13,-0.3925,-8.024
+lluvia6,4,SAAG,SAAG,pesos_error,cercano lejano,False,-2.05,28,11,-0.08519,-1.656,28,17,-0.06303,-2.05
+lluvia6,4,SAAG,SAAG,promedio,cercano lejano,False,-2.144,28,11,-0.09427,-1.712,28,17,-0.07325,-2.144
+lluvia6,4,SAAG,SAAG,regresion,cercano lejano,False,-1.858,28,16,0.01841,-0.6044,28,19,0.05343,-1.858
+lluvia6,4,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.7388,28,16,0.005084,-0.416,28,12,-0.0573,-0.7388
+lluvia6,4,SAAJ,SAAJ,promedio,cercano lejano,False,-0.7831,28,15,-0.0004637,-0.4242,28,12,-0.06312,-0.7831
+lluvia6,4,SAAJ,SAAJ,regresion,cercano lejano,False,-0.8835,28,18,0.06559,-0.117,28,16,-0.02631,-0.8835
+lluvia6,4,SAAP,SAAP,pesos_error,cercano lejano,False,-0.9629,28,16,-0.01001,-0.5825,28,12,-0.1116,-0.9629
+lluvia6,4,SAAP,SAAP,promedio,cercano lejano,False,-1.013,28,16,-0.01496,-0.6114,28,12,-0.1191,-1.013
+lluvia6,4,SAAP,SAAP,regresion,cercano lejano,False,-1.114,28,19,0.06138,-0.8691,28,15,0.00606,-1.114
+lluvia6,4,SAAR,SAAR,pesos_error,cercano lejano,False,-1.189,28,15,0.01318,-0.5194,28,13,-0.02747,-1.189
+lluvia6,4,SAAR,SAAR,promedio,cercano lejano,False,-1.232,28,15,0.009162,-0.5397,28,13,-0.03274,-1.232
+lluvia6,4,SAAR,SAAR,regresion,cercano lejano,False,-0.6508,28,20,0.08594,-0.3292,28,17,0.05199,-0.6508
+lluvia6,4,SAAV,SAAV,pesos_error,cercano lejano,False,-2.706,28,19,-0.04023,-1.092,28,14,-0.1697,-2.706
+lluvia6,4,SAAV,SAAV,promedio,cercano lejano,False,-2.834,28,19,-0.04636,-1.145,28,14,-0.1803,-2.834
+lluvia6,4,SAAV,SAAV,regresion,cercano lejano,False,-1.142,28,20,0.06673,-0.9319,28,16,-0.03944,-1.142
+lluvia6,4,SAFV,SAFV,pesos_error,cercano lejano,False,-2.757,28,14,-0.1668,-2.749,28,12,-0.2156,-2.757
+lluvia6,4,SAFV,SAFV,promedio,cercano lejano,False,-2.833,28,14,-0.1726,-2.833,28,12,-0.217,-2.698
+lluvia6,4,SAFV,SAFV,regresion,cercano lejano,False,-11.47,28,17,-0.4177,-7.517,28,20,-0.7479,-11.47
+lluvia6,4,SAOM,SAOM,pesos_error,cercano lejano,False,-1.097,28,15,0.02026,-1.097,28,15,0.0566,-0.6736
+lluvia6,4,SAOM,SAOM,promedio,cercano lejano,False,-1.151,28,15,0.01442,-1.151,28,14,0.05122,-0.7274
+lluvia6,4,SAOM,SAOM,regresion,cercano lejano,False,-1.553,28,17,0.04492,-1.553,28,21,0.1511,-0.4953
+lluvia6,5,SAAG,SAAG,pesos_error,cercano lejano,False,-1.985,28,22,0.06461,-0.3241,28,10,-0.1303,-1.985
+lluvia6,5,SAAG,SAAG,promedio,cercano lejano,False,-2,28,21,0.06314,-0.3376,28,10,-0.1334,-2
+lluvia6,5,SAAG,SAAG,regresion,cercano lejano,False,-1.121,28,22,0.08202,-0.2841,28,13,-0.02148,-1.121
+lluvia6,5,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.8194,28,14,-0.006845,-0.3641,28,13,-0.03105,-0.8194
+lluvia6,5,SAAJ,SAAJ,promedio,cercano lejano,False,-0.8182,28,14,-0.009915,-0.3859,28,13,-0.03456,-0.8182
+lluvia6,5,SAAJ,SAAJ,regresion,cercano lejano,False,-0.5291,28,16,0.03495,-0.2712,28,18,0.04101,-0.5291
+lluvia6,5,SAAP,SAAP,pesos_error,cercano lejano,False,-2.186,28,12,-0.149,-2.186,28,16,-0.03303,-0.5739
+lluvia6,5,SAAP,SAAP,promedio,cercano lejano,False,-2.293,28,12,-0.1597,-2.293,28,16,-0.03772,-0.6063
+lluvia6,5,SAAP,SAAP,regresion,cercano lejano,False,-1.782,28,21,-0.007855,-1.729,28,21,0.02059,-1.782
+lluvia6,5,SAAR,SAAR,pesos_error,cercano lejano,False,-0.6518,28,18,0.03886,-0.6518,28,15,-0.01814,-0.5705
+lluvia6,5,SAAR,SAAR,promedio,cercano lejano,False,-0.6563,28,18,0.03772,-0.6563,28,14,-0.02041,-0.5953
+lluvia6,5,SAAR,SAAR,regresion,cercano lejano,False,-0.8499,28,13,0.03792,-0.3736,28,20,0.04549,-0.8499
+lluvia6,5,SAAV,SAAV,pesos_error,cercano lejano,False,-1.341,28,16,0.0009009,-1.341,28,19,-0.07452,-1.119
+lluvia6,5,SAAV,SAAV,promedio,cercano lejano,False,-1.388,28,16,-0.003866,-1.388,28,19,-0.07783,-1.156
+lluvia6,5,SAAV,SAAV,regresion,cercano lejano,False,-1.033,28,20,0.07279,-0.5267,28,20,0.02513,-1.033
+lluvia6,5,SAFV,SAFV,pesos_error,cercano lejano,False,-1.937,28,16,0.0727,-0.1892,28,14,-0.1643,-1.937
+lluvia6,5,SAFV,SAFV,promedio,cercano lejano,False,-1.95,28,16,0.07221,-0.1932,28,14,-0.163,-1.95
+lluvia6,5,SAFV,SAFV,regresion,cercano lejano,False,-12.45,28,16,0.04642,-0.2708,28,17,-0.8217,-12.45
+lluvia6,5,SAOM,SAOM,pesos_error,cercano lejano,False,-1.246,28,11,-0.05742,-0.9764,28,14,0.005124,-1.246
+lluvia6,5,SAOM,SAOM,promedio,cercano lejano,False,-1.228,28,11,-0.062,-1.019,28,14,0.003779,-1.228
+lluvia6,5,SAOM,SAOM,regresion,cercano lejano,False,-1.536,28,13,0.01013,-1.536,28,14,0.05234,-0.6435
+lluvia6,6,SAAG,SAAG,pesos_error,cercano lejano,False,-1.82,28,17,-0.05011,-1.82,28,20,0.04955,-0.4218
+lluvia6,6,SAAG,SAAG,promedio,cercano lejano,False,-1.835,28,16,-0.05127,-1.835,28,20,0.04911,-0.4243
+lluvia6,6,SAAG,SAAG,regresion,cercano lejano,False,-6.136,28,15,-0.1729,-6.136,28,16,0.06381,-0.342
+lluvia6,6,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.421,28,21,0.0621,-0.3475,28,14,-0.01996,-0.421
+lluvia6,6,SAAJ,SAAJ,promedio,cercano lejano,False,-0.4413,28,21,0.06159,-0.3576,28,14,-0.02178,-0.4413
+lluvia6,6,SAAJ,SAAJ,regresion,cercano lejano,False,-0.2921,28,18,0.06261,-0.2363,28,17,0.02574,-0.2921
+lluvia6,6,SAAP,SAAP,pesos_error,cercano lejano,False,-2.414,28,12,-0.04424,-1.401,28,12,-0.1757,-2.414
+lluvia6,6,SAAP,SAAP,promedio,cercano lejano,False,-2.479,28,12,-0.04623,-1.407,28,12,-0.1821,-2.479
+lluvia6,6,SAAP,SAAP,regresion,cercano lejano,False,-3.038,28,16,-0.0602,-2.599,28,18,-0.07349,-3.038
+lluvia6,6,SAAR,SAAR,pesos_error,cercano lejano,False,-0.892,28,15,-0.04406,-0.892,28,18,0.02485,-0.73
+lluvia6,6,SAAR,SAAR,promedio,cercano lejano,False,-0.9008,28,15,-0.04651,-0.9008,28,17,0.02334,-0.7371
+lluvia6,6,SAAR,SAAR,regresion,cercano lejano,False,-0.5152,28,17,0.0003202,-0.3773,28,17,0.04468,-0.5152
+lluvia6,6,SAAV,SAAV,pesos_error,cercano lejano,False,-1.524,28,14,0.048,-0.5244,28,16,-0.02936,-1.524
+lluvia6,6,SAAV,SAAV,promedio,cercano lejano,False,-1.546,28,14,0.04705,-0.5316,28,16,-0.03166,-1.546
+lluvia6,6,SAAV,SAAV,regresion,cercano lejano,False,-0.7976,28,20,0.08419,-0.6787,28,18,0.06137,-0.7976
+lluvia6,6,SAFV,SAFV,pesos_error,cercano lejano,False,-0.6765,28,16,0.04019,-0.6765,28,15,0.05891,-0.3476
+lluvia6,6,SAFV,SAFV,promedio,cercano lejano,False,-0.6894,28,16,0.03924,-0.6894,28,15,0.05871,-0.3488
+lluvia6,6,SAFV,SAFV,regresion,cercano lejano,False,-2.292,28,17,-0.009169,-2.292,28,14,-0.05084,-1.883
+lluvia6,6,SAOM,SAOM,pesos_error,cercano lejano,False,-2.255,28,17,0.0391,-1.065,28,10,-0.1495,-2.255
+lluvia6,6,SAOM,SAOM,promedio,cercano lejano,False,-2.268,28,17,0.03832,-1.081,28,10,-0.1511,-2.268
+lluvia6,6,SAOM,SAOM,regresion,cercano lejano,False,-2.415,28,16,0.07088,-0.3416,28,12,-0.08836,-2.415
+lluvia6,7,SAAG,SAAG,pesos_error,cercano lejano,False,-0.8849,28,16,0.01586,-0.6646,28,12,-0.06053,-0.8849
+lluvia6,7,SAAG,SAAG,promedio,cercano lejano,False,-0.9068,28,16,0.01522,-0.6702,28,12,-0.06167,-0.9068
+lluvia6,7,SAAG,SAAG,regresion,cercano lejano,False,-2.71,28,19,-0.06537,-2.71,28,15,-0.03113,-1.91
+lluvia6,7,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.4466,28,17,0.0468,-0.2215,28,17,0.03275,-0.4466
+lluvia6,7,SAAJ,SAAJ,promedio,cercano lejano,False,-0.4497,28,17,0.04637,-0.229,28,17,0.03246,-0.4497
+lluvia6,7,SAAJ,SAAJ,regresion,cercano lejano,False,-0.2434,28,16,0.03297,-0.1604,28,20,0.04232,-0.2434
+lluvia6,7,SAAP,SAAP,pesos_error,cercano lejano,False,-1.143,28,13,-0.03896,-1.143,28,12,0.01189,-0.3695
+lluvia6,7,SAAP,SAAP,promedio,cercano lejano,False,-1.181,28,13,-0.04131,-1.181,28,12,0.01104,-0.3765
+lluvia6,7,SAAP,SAAP,regresion,cercano lejano,False,-1.323,28,13,-0.08514,-1.323,28,19,0.04151,-0.5806
+lluvia6,7,SAAR,SAAR,pesos_error,cercano lejano,False,-1.037,28,16,-0.02957,-1.037,28,13,-0.05817,-0.981
+lluvia6,7,SAAR,SAAR,promedio,cercano lejano,False,-1.043,28,16,-0.03029,-1.043,28,13,-0.05918,-0.9807
+lluvia6,7,SAAR,SAAR,regresion,cercano lejano,False,-1.671,28,13,-0.0647,-1.671,28,14,-0.01614,-0.9465
+lluvia6,7,SAAV,SAAV,pesos_error,cercano lejano,False,-0.6899,28,12,-0.0349,-0.6899,28,13,0.02955,-0.5173
+lluvia6,7,SAAV,SAAV,promedio,cercano lejano,False,-0.6988,28,12,-0.03589,-0.6988,28,13,0.02886,-0.5257
+lluvia6,7,SAAV,SAAV,regresion,cercano lejano,False,-0.7382,28,16,-0.03022,-0.7382,28,20,0.08701,-0.4939
+lluvia6,7,SAFV,SAFV,pesos_error,cercano lejano,False,-0.4386,28,19,0.052,-0.232,28,14,-0.01336,-0.4386
+lluvia6,7,SAFV,SAFV,promedio,cercano lejano,False,-0.4413,28,19,0.05202,-0.231,28,14,-0.01361,-0.4413
+lluvia6,7,SAFV,SAFV,regresion,cercano lejano,False,-4.081,28,16,0.01038,-0.686,28,15,-0.1384,-4.081
+lluvia6,7,SAOM,SAOM,pesos_error,cercano lejano,False,-0.7773,28,13,-0.01208,-0.6431,28,17,0.04709,-0.7773
+lluvia6,7,SAOM,SAOM,promedio,cercano lejano,False,-0.8096,28,13,-0.01356,-0.6535,28,17,0.04501,-0.8096
+lluvia6,7,SAOM,SAOM,regresion,cercano lejano,False,-0.3789,28,15,0.0231,-0.3789,28,19,0.1169,-0.3689
+racha6,1,SAAR,SAAR,pesos_error,cercano lejano,False,-0.563,28,14,-0.03036,-0.5546,28,14,0.009956,-0.563
+racha6,1,SAAR,SAAR,promedio,cercano lejano,False,-0.6021,28,14,-0.03523,-0.6021,28,14,0.008043,-0.5754
+racha6,1,SAAR,SAAR,regresion,cercano lejano,False,-0.4075,28,14,-0.002511,-0.3593,28,19,0.05114,-0.4075
+racha6,1,SAAV,SAAV,pesos_error,lejano,False,-2.017,12,6,-0.1957,-2.017,,,,
+racha6,1,SAAV,SAAV,promedio,lejano,False,-1.956,12,7,-0.1975,-1.956,,,,
+racha6,1,SAAV,SAAV,regresion,lejano,False,-0.5347,12,6,-0.04784,-0.5347,,,,
+racha6,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.6111,28,11,-0.04581,-0.5371,28,13,-0.05582,-0.6111
+racha6,2,SAAR,SAAR,promedio,cercano lejano,False,-0.6354,28,11,-0.05123,-0.5865,28,13,-0.06316,-0.6354
+racha6,2,SAAR,SAAR,regresion,cercano lejano,False,-0.5306,28,18,0.02299,-0.4009,28,16,-0.002536,-0.5306
+racha6,2,SAAV,SAAV,pesos_error,cercano lejano,False,-1.892,12,9,0.1453,-0.1025,12,7,-0.1797,-1.892
+racha6,2,SAAV,SAAV,promedio,cercano lejano,False,-1.791,12,9,0.1492,-0.09719,12,7,-0.1751,-1.791
+racha6,2,SAAV,SAAV,regresion,cercano lejano,False,-0.6282,12,9,0.145,-0.07951,12,7,-0.04837,-0.6282
+racha6,3,SAAR,SAAR,pesos_error,cercano lejano,False,-1.415,28,19,-0.004072,-1.415,28,9,-0.06734,-0.7444
+racha6,3,SAAR,SAAR,promedio,cercano lejano,False,-1.538,28,19,-0.008581,-1.538,28,9,-0.07044,-0.7439
+racha6,3,SAAR,SAAR,regresion,cercano lejano,False,-0.5856,28,20,0.04431,-0.5856,28,14,0.01468,-0.4062
+racha6,3,SAAV,SAAV,pesos_error,cercano lejano,False,-0.1189,12,9,0.1633,-0.04529,12,8,0.1249,-0.1189
+racha6,3,SAAV,SAAV,promedio,cercano lejano,False,-0.1086,12,9,0.1657,-0.04811,12,8,0.1314,-0.1086
+racha6,3,SAAV,SAAV,regresion,cercano lejano,False,-0.3744,12,8,0.1212,-0.1742,12,9,0.06564,-0.3744
+racha6,4,SAAR,SAAR,pesos_error,cercano lejano,False,-2.111,28,18,0.0224,-0.5633,28,19,-0.03582,-2.111
+racha6,4,SAAR,SAAR,promedio,cercano lejano,False,-2.166,28,18,0.02057,-0.5708,28,19,-0.03813,-2.166
+racha6,4,SAAR,SAAR,regresion,cercano lejano,False,-1.114,28,18,0.04595,-0.3753,28,18,0.002615,-1.114
+racha6,4,SAAV,SAAV,pesos_error,cercano lejano,False,-0.3009,12,10,0.09528,-0.3009,12,8,0.15,-0.05542
+racha6,4,SAAV,SAAV,promedio,cercano lejano,False,-0.2714,12,10,0.1002,-0.2714,12,8,0.1508,-0.05638
+racha6,4,SAAV,SAAV,regresion,cercano lejano,False,-0.3529,12,7,0.02176,-0.3529,12,7,0.107,-0.1887
+racha6,5,SAAR,SAAR,pesos_error,cercano lejano,False,-1.591,28,12,-0.06786,-1.591,28,14,0.004879,-0.6922
+racha6,5,SAAR,SAAR,promedio,cercano lejano,False,-1.621,28,12,-0.06951,-1.621,28,14,0.004412,-0.695
+racha6,5,SAAR,SAAR,regresion,cercano lejano,False,-0.8337,28,18,0.01706,-0.8337,28,16,0.01645,-0.7634
+racha6,5,SAAV,SAAV,pesos_error,cercano lejano,False,-1.267,12,8,-0.03578,-1.267,12,10,0.09841,-0.318
+racha6,5,SAAV,SAAV,promedio,cercano lejano,False,-1.254,12,8,-0.03572,-1.254,12,10,0.1001,-0.307
+racha6,5,SAAV,SAAV,regresion,cercano lejano,False,-0.8331,12,7,-0.01747,-0.6258,12,6,-0.03885,-0.8331
+racha6,6,SAAR,SAAR,pesos_error,cercano lejano,False,-1.978,28,17,-0.05848,-1.978,28,12,-0.064,-1.156
+racha6,6,SAAR,SAAR,promedio,cercano lejano,False,-1.999,28,17,-0.05945,-1.999,28,12,-0.06485,-1.161
+racha6,6,SAAR,SAAR,regresion,cercano lejano,False,-0.8449,28,17,0.02986,-0.214,28,16,0.01581,-0.8449
+racha6,6,SAAV,SAAV,pesos_error,cercano lejano,False,-1.24,12,9,0.07918,-0.1026,12,7,-0.02823,-1.24
+racha6,6,SAAV,SAAV,promedio,cercano lejano,False,-1.241,12,9,0.0794,-0.1034,12,7,-0.02925,-1.241
+racha6,6,SAAV,SAAV,regresion,cercano lejano,False,-0.9901,12,6,0.05587,-0.1773,12,7,-0.03595,-0.9901
+racha6,7,SAAR,SAAR,pesos_error,cercano lejano,False,-0.223,28,20,0.01864,-0.05379,28,19,0.01819,-0.223
+racha6,7,SAAR,SAAR,promedio,cercano lejano,False,-0.223,28,19,0.01862,-0.05484,28,19,0.01812,-0.223
+racha6,7,SAAR,SAAR,regresion,cercano lejano,False,-0.1305,28,18,0.02653,-0.07888,28,21,0.0282,-0.1305
+racha6,7,SAAV,SAAV,pesos_error,cercano lejano,False,-0.05304,12,8,0.02875,-0.05304,12,11,0.09135,-0.04142
+racha6,7,SAAV,SAAV,promedio,cercano lejano,False,-0.05314,12,8,0.02868,-0.05314,12,11,0.09139,-0.04147
+racha6,7,SAAV,SAAV,regresion,cercano lejano,False,-0.1646,12,6,0.005162,-0.1646,12,10,0.09585,-0.02365
+temperatura,1,SAAG,SAAG,pesos_error,lejano,False,-0.2207,30,22,0.03058,-0.2207,,,,
+temperatura,1,SAAG,SAAG,promedio,lejano,False,-0.4048,30,20,0.02617,-0.4048,,,,
+temperatura,1,SAAG,SAAG,promedio_corregido,lejano,False,-0.7236,30,16,-0.02488,-0.7236,,,,
+temperatura,1,SAAG,SAAG,regresion,lejano,False,-0.2146,30,24,0.06667,-0.2146,,,,
+temperatura,1,SAAJ,SAAJ,pesos_error,lejano,False,-0.1682,30,19,0.01114,-0.1682,,,,
+temperatura,1,SAAJ,SAAJ,promedio,lejano,False,-0.3323,30,4,-0.1052,-0.3323,,,,
+temperatura,1,SAAJ,SAAJ,promedio_corregido,lejano,False,-0.6822,30,14,-0.04917,-0.6822,,,,
+temperatura,1,SAAJ,SAAJ,regresion,lejano,False,-0.0851,30,25,0.06317,-0.0851,,,,
+temperatura,1,SAAP,SAAP,pesos_error,lejano,False,-0.3906,30,22,0.03144,-0.3906,,,,
+temperatura,1,SAAP,SAAP,promedio,lejano,False,-0.1562,30,16,-0.004636,-0.1562,,,,
+temperatura,1,SAAP,SAAP,promedio_corregido,lejano,False,-0.5858,30,19,-0.01282,-0.5858,,,,
+temperatura,1,SAAP,SAAP,regresion,lejano,False,-0.2456,30,28,0.06677,-0.2456,,,,
+temperatura,1,SAAR,SAAR,pesos_error,cercano lejano,False,-0.3738,30,18,0.02303,-0.1991,30,10,-0.06663,-0.3738
+temperatura,1,SAAR,SAAR,promedio,cercano lejano,False,-0.3356,30,14,-0.009618,-0.2628,30,7,-0.08284,-0.3356
+temperatura,1,SAAR,SAAR,promedio_corregido,cercano lejano,False,-1.326,30,14,-0.03472,-0.7576,30,6,-0.1625,-1.326
+temperatura,1,SAAR,SAAR,regresion,cercano lejano,False,-0.2972,30,22,0.06717,-0.08895,30,15,-0.01101,-0.2972
+temperatura,1,SAAV,SAAV,pesos_error,lejano,False,-0.2531,30,16,0.02434,-0.2531,,,,
+temperatura,1,SAAV,SAAV,promedio,lejano,False,-0.1665,30,15,0.0196,-0.1665,,,,
+temperatura,1,SAAV,SAAV,promedio_corregido,lejano,False,-0.5827,30,16,-0.02196,-0.5827,,,,
+temperatura,1,SAAV,SAAV,regresion,lejano,False,-0.15,30,24,0.06101,-0.15,,,,
+temperatura,1,SAFV,SAFV,pesos_error,lejano,False,-0.3199,30,13,-0.03551,-0.3199,,,,
+temperatura,1,SAFV,SAFV,promedio,lejano,False,-0.4845,30,8,-0.1051,-0.4845,,,,
+temperatura,1,SAFV,SAFV,promedio_corregido,lejano,False,-0.8484,30,11,-0.1041,-0.8484,,,,
+temperatura,1,SAFV,SAFV,regresion,lejano,False,-0.2713,30,19,0.03184,-0.2713,,,,
+temperatura,1,SAOM,SAOM,pesos_error,lejano,False,-0.3938,30,7,-0.06531,-0.3938,,,,
+temperatura,1,SAOM,SAOM,promedio,lejano,False,-0.8353,30,4,-0.139,-0.8353,,,,
+temperatura,1,SAOM,SAOM,promedio_corregido,lejano,False,-0.453,30,6,-0.1129,-0.453,,,,
+temperatura,1,SAOM,SAOM,regresion,lejano,False,-0.2897,30,18,0.002448,-0.2897,,,,
+temperatura,2,SAAG,SAAG,pesos_error,cercano lejano,False,-0.302,30,18,0.03025,-0.2255,30,18,0.02031,-0.302
+temperatura,2,SAAG,SAAG,promedio,cercano lejano,False,-0.4048,30,20,0.03333,-0.2632,30,20,0.02631,-0.4048
+temperatura,2,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.8325,30,16,-0.0194,-0.6002,30,15,-0.03817,-0.8325
+temperatura,2,SAAG,SAAG,regresion,cercano lejano,False,-0.2681,30,26,0.07444,-0.1481,30,22,0.05199,-0.2681
+temperatura,2,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1762,30,21,0.03027,-0.08219,30,18,0.005018,-0.1762
+temperatura,2,SAAJ,SAAJ,promedio,cercano lejano,False,-0.3323,30,6,-0.07733,-0.3186,30,4,-0.1054,-0.3323
+temperatura,2,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.7798,30,14,-0.02753,-0.7387,30,14,-0.05811,-0.7798
+temperatura,2,SAAJ,SAAJ,regresion,cercano lejano,False,-0.09098,30,26,0.07813,-0.03414,30,24,0.05849,-0.09098
+temperatura,2,SAAP,SAAP,pesos_error,cercano lejano,False,-0.4179,30,18,0.00758,-0.3291,30,22,0.02661,-0.4179
+temperatura,2,SAAP,SAAP,promedio,cercano lejano,False,-0.3218,30,16,-0.03361,-0.3218,30,15,-0.005061,-0.1562
+temperatura,2,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.6715,30,16,-0.03268,-0.5279,30,19,-0.02076,-0.6715
+temperatura,2,SAAP,SAAP,regresion,cercano lejano,False,-0.3168,30,23,0.05256,-0.1724,30,26,0.06297,-0.3168
+temperatura,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.2032,30,14,0.003443,-0.1731,30,17,0.01367,-0.2032
+temperatura,2,SAAR,SAAR,promedio,cercano lejano,False,-0.2628,30,11,-0.02574,-0.2291,30,14,-0.01011,-0.2628
+temperatura,2,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.8434,30,12,-0.05091,-0.7354,30,14,-0.04707,-0.8434
+temperatura,2,SAAR,SAAR,regresion,cercano lejano,False,-0.1127,30,23,0.05298,-0.1121,30,20,0.05707,-0.1127
+temperatura,2,SAAV,SAAV,pesos_error,cercano lejano,False,-0.2753,30,17,0.02221,-0.2267,30,15,0.01799,-0.2753
+temperatura,2,SAAV,SAAV,promedio,cercano lejano,False,-0.1746,30,17,0.02082,-0.1746,30,15,0.01931,-0.1665
+temperatura,2,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.6576,30,15,-0.01737,-0.5134,30,14,-0.02975,-0.6576
+temperatura,2,SAAV,SAAV,regresion,cercano lejano,False,-0.4508,30,23,0.04417,-0.4355,30,21,0.03986,-0.4508
+temperatura,2,SAFV,SAFV,pesos_error,cercano lejano,False,-0.3245,30,10,-0.02613,-0.2318,30,14,-0.03909,-0.3245
+temperatura,2,SAFV,SAFV,promedio,cercano lejano,False,-0.4845,30,8,-0.09102,-0.4134,30,8,-0.1052,-0.4845
+temperatura,2,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.9552,30,8,-0.08851,-0.8198,30,11,-0.1111,-0.9552
+temperatura,2,SAFV,SAFV,regresion,cercano lejano,False,-0.3903,30,20,0.0298,-0.3903,30,18,0.02975,-0.2567
+temperatura,2,SAOM,SAOM,pesos_error,cercano lejano,False,-0.4154,30,9,-0.0546,-0.2805,30,8,-0.06607,-0.4154
+temperatura,2,SAOM,SAOM,promedio,cercano lejano,False,-0.8353,30,8,-0.1209,-0.6638,30,4,-0.139,-0.8353
+temperatura,2,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.4764,30,6,-0.09836,-0.3991,30,7,-0.1144,-0.4764
+temperatura,2,SAOM,SAOM,regresion,cercano lejano,False,-0.3317,30,21,0.02244,-0.3096,30,18,0.01099,-0.3317
+temperatura,3,SAAG,SAAG,pesos_error,cercano lejano,False,-0.2759,30,18,0.05092,-0.2575,30,18,0.02771,-0.2759
+temperatura,3,SAAG,SAAG,promedio,cercano lejano,False,-0.2632,30,22,0.05235,-0.1508,30,20,0.03428,-0.2632
+temperatura,3,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.6719,30,16,0.009637,-0.6182,30,16,-0.02577,-0.6719
+temperatura,3,SAAG,SAAG,regresion,cercano lejano,False,-0.198,30,25,0.07498,-0.05558,30,23,0.05252,-0.198
+temperatura,3,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1431,30,19,0.03124,-0.1431,30,19,0.02681,-0.1086
+temperatura,3,SAAJ,SAAJ,promedio,cercano lejano,False,-0.3186,30,7,-0.05917,-0.2739,30,6,-0.07315,-0.3186
+temperatura,3,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.8655,30,16,-0.02351,-0.7353,30,15,-0.03412,-0.8655
+temperatura,3,SAAJ,SAAJ,regresion,cercano lejano,False,-0.2045,30,24,0.06603,-0.2045,30,27,0.06384,-0.07381
+temperatura,3,SAAP,SAAP,pesos_error,cercano lejano,False,-0.4915,30,15,-0.002652,-0.4915,30,17,0.003304,-0.3966
+temperatura,3,SAAP,SAAP,promedio,cercano lejano,False,-0.3218,30,12,-0.03716,-0.3043,30,16,-0.03422,-0.3218
+temperatura,3,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.5876,30,12,-0.04171,-0.5709,30,15,-0.04027,-0.5876
+temperatura,3,SAAP,SAAP,regresion,cercano lejano,False,-0.5927,30,20,0.02636,-0.5927,30,22,0.02811,-0.2201
+temperatura,3,SAAR,SAAR,pesos_error,cercano lejano,False,-0.2565,30,18,0.02247,-0.2565,30,14,-0.0002789,-0.1694
+temperatura,3,SAAR,SAAR,promedio,cercano lejano,False,-0.3213,30,15,-0.007003,-0.3213,30,11,-0.02374,-0.2291
+temperatura,3,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.7767,30,16,-0.02488,-0.6423,30,12,-0.0565,-0.7767
+temperatura,3,SAAR,SAAR,regresion,cercano lejano,False,-0.2744,30,22,0.05486,-0.1079,30,20,0.02982,-0.2744
+temperatura,3,SAAV,SAAV,pesos_error,cercano lejano,False,-0.2765,30,18,0.0488,-0.1177,30,18,0.01825,-0.2765
+temperatura,3,SAAV,SAAV,promedio,cercano lejano,False,-0.151,30,19,0.04326,-0.1392,30,17,0.02206,-0.151
+temperatura,3,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.5573,30,16,0.01421,-0.4963,30,15,-0.02282,-0.5573
+temperatura,3,SAAV,SAAV,regresion,cercano lejano,False,-0.4727,30,26,0.0662,-0.1693,30,21,0.02426,-0.4727
+temperatura,3,SAFV,SAFV,pesos_error,cercano lejano,False,-0.3871,30,13,-0.008395,-0.3871,30,9,-0.02846,-0.2577
+temperatura,3,SAFV,SAFV,promedio,cercano lejano,False,-0.4134,30,11,-0.0514,-0.3287,30,8,-0.08713,-0.4134
+temperatura,3,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.9113,30,11,-0.06509,-0.7811,30,8,-0.09327,-0.9113
+temperatura,3,SAFV,SAFV,regresion,cercano lejano,False,-0.285,30,21,0.04486,-0.2575,30,19,0.02548,-0.285
+temperatura,3,SAOM,SAOM,pesos_error,cercano lejano,False,-0.342,30,14,-0.01934,-0.342,30,12,-0.05305,-0.2987
+temperatura,3,SAOM,SAOM,promedio,cercano lejano,False,-0.6638,30,11,-0.07347,-0.6416,30,8,-0.1175,-0.6638
+temperatura,3,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.4284,30,12,-0.05796,-0.4284,30,6,-0.09659,-0.421
+temperatura,3,SAOM,SAOM,regresion,cercano lejano,False,-0.3242,30,21,0.03549,-0.2076,30,21,0.00689,-0.3242
+temperatura,4,SAAG,SAAG,pesos_error,cercano lejano,False,-0.2029,30,20,0.06388,-0.2029,30,20,0.06612,-0.1707
+temperatura,4,SAAG,SAAG,promedio,cercano lejano,False,-0.1993,30,20,0.06024,-0.1993,30,22,0.06623,-0.1572
+temperatura,4,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.8667,30,18,0.01357,-0.7556,30,18,0.01349,-0.8667
+temperatura,4,SAAG,SAAG,regresion,cercano lejano,False,-0.1437,30,22,0.0834,-0.1437,30,23,0.07487,-0.07273
+temperatura,4,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.2037,30,24,0.06312,-0.2037,30,22,0.05123,-0.1711
+temperatura,4,SAAJ,SAAJ,promedio,cercano lejano,False,-0.3047,30,14,-0.01264,-0.2396,30,13,-0.02848,-0.3047
+temperatura,4,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.9861,30,21,0.008027,-0.6373,30,20,-0.0141,-0.9861
+temperatura,4,SAAJ,SAAJ,regresion,cercano lejano,False,-0.1559,30,26,0.08681,-0.1559,30,26,0.07706,-0.1556
+temperatura,4,SAAP,SAAP,pesos_error,cercano lejano,False,-0.3942,30,21,0.0262,-0.3177,30,18,0.01847,-0.3942
+temperatura,4,SAAP,SAAP,promedio,cercano lejano,False,-0.3443,30,16,-0.02252,-0.3443,30,17,-0.01195,-0.2809
+temperatura,4,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.6718,30,18,-0.01689,-0.5886,30,16,-0.0269,-0.6718
+temperatura,4,SAAP,SAAP,regresion,cercano lejano,False,-0.4515,30,23,0.04668,-0.182,30,22,0.02256,-0.4515
+temperatura,4,SAAR,SAAR,pesos_error,cercano lejano,False,-0.2877,30,22,0.02837,-0.2458,30,19,0.04088,-0.2877
+temperatura,4,SAAR,SAAR,promedio,cercano lejano,False,-0.3659,30,20,0.003954,-0.3561,30,19,0.01954,-0.3659
+temperatura,4,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.8145,30,20,-0.02684,-0.7339,30,16,-0.01384,-0.8145
+temperatura,4,SAAR,SAAR,regresion,cercano lejano,False,-0.1348,30,20,0.04668,-0.1275,30,19,0.0513,-0.1348
+temperatura,4,SAAV,SAAV,pesos_error,cercano lejano,False,-0.1425,30,18,0.04906,-0.1425,30,21,0.05347,-0.1166
+temperatura,4,SAAV,SAAV,promedio,cercano lejano,False,-0.3497,30,19,0.03708,-0.3497,30,21,0.05387,-0.1391
+temperatura,4,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.6292,30,16,0.00831,-0.5344,30,17,0.01419,-0.6292
+temperatura,4,SAAV,SAAV,regresion,cercano lejano,False,-0.2997,30,22,0.05024,-0.2913,30,21,0.042,-0.2997
+temperatura,4,SAFV,SAFV,pesos_error,cercano lejano,False,-0.391,30,20,0.02902,-0.391,30,15,-0.001156,-0.3602
+temperatura,4,SAFV,SAFV,promedio,cercano lejano,False,-0.4423,30,16,-0.01663,-0.4423,30,12,-0.0426,-0.3377
+temperatura,4,SAFV,SAFV,promedio_corregido,cercano lejano,False,-1.02,30,17,-0.02574,-0.6995,30,11,-0.06908,-1.02
+temperatura,4,SAFV,SAFV,regresion,cercano lejano,False,-0.3049,30,23,0.06326,-0.2489,30,18,0.03177,-0.3049
+temperatura,4,SAOM,SAOM,pesos_error,cercano lejano,False,-0.3189,30,20,0.02352,-0.3189,30,16,-0.01518,-0.2695
+temperatura,4,SAOM,SAOM,promedio,cercano lejano,False,-0.6223,30,15,-0.03291,-0.3608,30,12,-0.06936,-0.6223
+temperatura,4,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.5681,30,17,-0.01771,-0.4289,30,12,-0.05877,-0.5681
+temperatura,4,SAOM,SAOM,regresion,cercano lejano,False,-0.2904,30,23,0.05858,-0.2904,30,19,0.02291,-0.2555
+temperatura,5,SAAG,SAAG,pesos_error,cercano lejano,False,-0.2415,30,19,0.05613,-0.1858,30,20,0.06041,-0.2415
+temperatura,5,SAAG,SAAG,promedio,cercano lejano,False,-0.1993,30,18,0.05836,-0.1623,30,21,0.06709,-0.1993
+temperatura,5,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.2699,30,19,0.05083,-0.2081,30,20,0.05454,-0.2699
+temperatura,5,SAAG,SAAG,regresion,cercano lejano,False,-0.1483,30,24,0.05859,-0.1483,30,22,0.06214,-0.1415
+temperatura,5,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.2456,30,25,0.09677,-0.1018,30,25,0.05908,-0.2456
+temperatura,5,SAAJ,SAAJ,promedio,cercano lejano,False,-0.2372,30,21,0.03576,-0.2324,30,14,-0.01062,-0.2372
+temperatura,5,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.3091,30,25,0.08792,-0.1221,30,25,0.0472,-0.3091
+temperatura,5,SAAJ,SAAJ,regresion,cercano lejano,False,-0.174,30,28,0.1105,-0.1107,30,24,0.07813,-0.174
+temperatura,5,SAAP,SAAP,pesos_error,cercano lejano,False,-0.3539,30,20,0.05543,-0.3539,30,18,0.0254,-0.3425
+temperatura,5,SAAP,SAAP,promedio,cercano lejano,False,-0.3443,30,16,0.02016,-0.2746,30,16,-0.01421,-0.3443
+temperatura,5,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.3687,30,19,0.048,-0.3687,30,19,0.01732,-0.3633
+temperatura,5,SAAP,SAAP,regresion,cercano lejano,False,-0.2554,30,24,0.06992,-0.2554,30,22,0.04919,-0.1956
+temperatura,5,SAAR,SAAR,pesos_error,cercano lejano,False,-0.257,30,19,0.0556,-0.1852,30,22,0.02717,-0.257
+temperatura,5,SAAR,SAAR,promedio,cercano lejano,False,-0.3426,30,20,0.03951,-0.3426,30,20,0.008835,-0.3176
+temperatura,5,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.2734,30,18,0.04712,-0.1892,30,22,0.01799,-0.2734
+temperatura,5,SAAR,SAAR,regresion,cercano lejano,False,-0.1453,30,21,0.06549,-0.1282,30,20,0.03904,-0.1453
+temperatura,5,SAAV,SAAV,pesos_error,cercano lejano,False,-0.16,30,18,0.05728,-0.16,30,19,0.04939,-0.1398
+temperatura,5,SAAV,SAAV,promedio,cercano lejano,False,-0.3497,30,20,0.05518,-0.1632,30,21,0.04436,-0.3497
+temperatura,5,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.1639,30,19,0.05053,-0.1555,30,18,0.04174,-0.1639
+temperatura,5,SAAV,SAAV,regresion,cercano lejano,False,-0.2232,30,22,0.05712,-0.1061,30,22,0.05376,-0.2232
+temperatura,5,SAFV,SAFV,pesos_error,cercano lejano,False,-0.3916,30,20,0.06705,-0.0844,30,19,0.0244,-0.3916
+temperatura,5,SAFV,SAFV,promedio,cercano lejano,False,-0.4423,30,18,0.0306,-0.1875,30,15,-0.01627,-0.4423
+temperatura,5,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.4285,30,19,0.05878,-0.09266,30,19,0.01473,-0.4285
+temperatura,5,SAFV,SAFV,regresion,cercano lejano,False,-0.2637,30,25,0.08202,-0.1067,30,20,0.04878,-0.2637
+temperatura,5,SAOM,SAOM,pesos_error,cercano lejano,False,-0.3254,30,19,0.05321,-0.2495,30,19,0.02032,-0.3254
+temperatura,5,SAOM,SAOM,promedio,cercano lejano,False,-0.3145,30,19,0.02021,-0.3145,30,15,-0.02774,-0.306
+temperatura,5,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.3473,30,19,0.0455,-0.2506,30,18,0.01169,-0.3473
+temperatura,5,SAOM,SAOM,regresion,cercano lejano,False,-0.3209,30,21,0.0776,-0.1846,30,20,0.04728,-0.3209
+temperatura,6,SAAG,SAAG,pesos_error,cercano lejano,False,-0.2192,30,18,0.05255,-0.1646,30,18,0.04094,-0.2192
+temperatura,6,SAAG,SAAG,promedio,cercano lejano,False,-0.1723,30,20,0.06149,-0.1723,30,17,0.04853,-0.1623
+temperatura,6,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.2341,30,18,0.04817,-0.1762,30,18,0.03672,-0.2341
+temperatura,6,SAAG,SAAG,regresion,cercano lejano,False,-0.1812,30,22,0.06837,-0.05831,30,20,0.03606,-0.1812
+temperatura,6,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1679,30,25,0.05799,-0.1679,30,22,0.08273,-0.09241
+temperatura,6,SAAJ,SAAJ,promedio,cercano lejano,False,-0.3083,30,19,0.02213,-0.3083,30,19,0.02827,-0.2324
+temperatura,6,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.1972,30,25,0.04973,-0.1972,30,22,0.07488,-0.1161
+temperatura,6,SAAJ,SAAJ,regresion,cercano lejano,False,-0.09694,30,27,0.0829,-0.01694,30,27,0.09287,-0.09694
+temperatura,6,SAAP,SAAP,pesos_error,cercano lejano,False,-0.3694,30,20,0.04204,-0.2502,30,18,0.0332,-0.3694
+temperatura,6,SAAP,SAAP,promedio,cercano lejano,False,-0.3554,30,19,0.03059,-0.3554,30,14,0.005769,-0.2746
+temperatura,6,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.3973,30,19,0.03304,-0.2695,30,17,0.02334,-0.3973
+temperatura,6,SAAP,SAAP,regresion,cercano lejano,False,-0.2477,30,22,0.06929,-0.1631,30,21,0.05714,-0.2477
+temperatura,6,SAAR,SAAR,pesos_error,cercano lejano,False,-0.2415,30,22,0.05107,-0.2415,30,18,0.03464,-0.2009
+temperatura,6,SAAR,SAAR,promedio,cercano lejano,False,-0.4035,30,21,0.04231,-0.4035,30,17,0.02597,-0.3426
+temperatura,6,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.2727,30,21,0.04348,-0.2727,30,17,0.02667,-0.2067
+temperatura,6,SAAR,SAAR,regresion,cercano lejano,False,-0.1261,30,25,0.07893,-0.08437,30,21,0.05605,-0.1261
+temperatura,6,SAAV,SAAV,pesos_error,cercano lejano,False,-0.2433,30,17,0.02962,-0.2433,30,16,0.02966,-0.2043
+temperatura,6,SAAV,SAAV,promedio,cercano lejano,False,-0.2916,30,19,0.0388,-0.2916,30,19,0.03626,-0.1632
+temperatura,6,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.2512,30,13,0.02299,-0.2512,30,16,0.02265,-0.196
+temperatura,6,SAAV,SAAV,regresion,cercano lejano,False,-0.1875,30,19,0.04583,-0.09356,30,16,0.03072,-0.1875
+temperatura,6,SAFV,SAFV,pesos_error,cercano lejano,False,-0.1659,30,19,0.0383,-0.1659,30,18,0.05012,-0.1008
+temperatura,6,SAFV,SAFV,promedio,cercano lejano,False,-0.2185,30,19,0.01772,-0.2185,30,16,0.01917,-0.1875
+temperatura,6,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.1892,30,19,0.02983,-0.1892,30,17,0.04176,-0.1071
+temperatura,6,SAFV,SAFV,regresion,cercano lejano,False,-0.1977,30,26,0.07518,-0.09577,30,24,0.07023,-0.1977
+temperatura,6,SAOM,SAOM,pesos_error,cercano lejano,False,-0.2544,30,15,0.02508,-0.2367,30,21,0.04618,-0.2544
+temperatura,6,SAOM,SAOM,promedio,cercano lejano,False,-0.3257,30,18,0.01072,-0.3257,30,20,0.01862,-0.3145
+temperatura,6,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.2558,30,15,0.01638,-0.2481,30,19,0.03872,-0.2558
+temperatura,6,SAOM,SAOM,regresion,cercano lejano,False,-0.1985,30,24,0.06919,-0.0989,30,22,0.07557,-0.1985
+temperatura,7,SAAG,SAAG,pesos_error,cercano lejano,False,-0.1442,30,25,0.1061,-0.08133,30,21,0.06041,-0.1442
+temperatura,7,SAAG,SAAG,promedio,cercano lejano,False,-0.1755,30,26,0.1137,-0.09259,30,22,0.07677,-0.1755
+temperatura,7,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.1466,30,25,0.1032,-0.08293,30,21,0.05967,-0.1466
+temperatura,7,SAAG,SAAG,regresion,cercano lejano,False,-0.193,30,27,0.1029,-0.1752,30,22,0.06146,-0.193
+temperatura,7,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.2268,30,22,0.06422,-0.2268,30,24,0.06329,-0.1393
+temperatura,7,SAAJ,SAAJ,promedio,cercano lejano,False,-0.3211,30,16,0.02507,-0.2523,30,19,0.02577,-0.3211
+temperatura,7,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.2486,30,22,0.05751,-0.2486,30,23,0.05738,-0.1727
+temperatura,7,SAAJ,SAAJ,regresion,cercano lejano,False,-0.2257,30,26,0.07191,-0.1327,30,26,0.06953,-0.2257
+temperatura,7,SAAP,SAAP,pesos_error,cercano lejano,False,-0.2603,30,25,0.09604,-0.1966,30,21,0.03541,-0.2603
+temperatura,7,SAAP,SAAP,promedio,cercano lejano,False,-0.3837,30,23,0.08738,-0.1749,30,18,0.02996,-0.3837
+temperatura,7,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.2658,30,25,0.09223,-0.2024,30,21,0.02934,-0.2658
+temperatura,7,SAAP,SAAP,regresion,cercano lejano,False,-0.3653,30,24,0.09243,-0.1471,30,23,0.05053,-0.3653
+temperatura,7,SAAR,SAAR,pesos_error,cercano lejano,False,-0.2414,30,23,0.07294,-0.1112,30,20,0.04335,-0.2414
+temperatura,7,SAAR,SAAR,promedio,cercano lejano,False,-0.4248,30,21,0.06433,-0.2196,30,21,0.03705,-0.4248
+temperatura,7,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.264,30,23,0.06802,-0.1143,30,19,0.03764,-0.264
+temperatura,7,SAAR,SAAR,regresion,cercano lejano,False,-0.21,30,24,0.07225,-0.06628,30,21,0.04982,-0.21
+temperatura,7,SAAV,SAAV,pesos_error,cercano lejano,False,-0.2377,30,18,0.06876,-0.1107,30,16,0.02372,-0.2377
+temperatura,7,SAAV,SAAV,promedio,cercano lejano,False,-0.2879,30,20,0.07881,-0.09182,30,19,0.04139,-0.2879
+temperatura,7,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.2462,30,18,0.06515,-0.116,30,16,0.01937,-0.2462
+temperatura,7,SAAV,SAAV,regresion,cercano lejano,False,-0.3049,30,18,0.05202,-0.1105,30,16,0.01926,-0.3049
+temperatura,7,SAFV,SAFV,pesos_error,cercano lejano,False,-0.2127,30,21,0.0764,-0.2127,30,20,0.04619,-0.1479
+temperatura,7,SAFV,SAFV,promedio,cercano lejano,False,-0.2299,30,21,0.05586,-0.2151,30,21,0.02922,-0.2299
+temperatura,7,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.2299,30,20,0.0704,-0.2299,30,19,0.03974,-0.177
+temperatura,7,SAFV,SAFV,regresion,cercano lejano,False,-0.1492,30,25,0.09533,-0.1492,30,22,0.06489,-0.0885
+temperatura,7,SAOM,SAOM,pesos_error,cercano lejano,False,-0.2157,30,21,0.07413,-0.1895,30,17,0.01603,-0.2157
+temperatura,7,SAOM,SAOM,promedio,cercano lejano,False,-0.3098,30,21,0.05452,-0.1826,30,18,0.002197,-0.3098
+temperatura,7,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.2275,30,21,0.06894,-0.1926,30,17,0.00956,-0.2275
+temperatura,7,SAOM,SAOM,regresion,cercano lejano,False,-0.1622,30,24,0.0959,-0.1622,30,19,0.04027,-0.1558
+tormenta6,1,SAAR,SAAR,pesos_error,cercano lejano,False,-0.939,28,12,-0.04473,-0.939,28,14,-0.03185,-0.6457
+tormenta6,1,SAAR,SAAR,promedio,cercano lejano,False,-0.9752,28,12,-0.05094,-0.9752,28,13,-0.03565,-0.6624
+tormenta6,1,SAAR,SAAR,regresion,cercano lejano,False,-0.8518,28,18,0.04188,-0.8518,28,18,0.05815,-0.3665
+tormenta6,1,SAAV,SAAV,pesos_error,lejano,False,-1.299,12,6,-0.08554,-1.299,,,,
+tormenta6,1,SAAV,SAAV,promedio,lejano,False,-1.333,12,6,-0.09504,-1.333,,,,
+tormenta6,1,SAAV,SAAV,regresion,lejano,False,-2.373,12,8,-0.1444,-2.373,,,,
+tormenta6,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.7903,28,13,-0.01184,-0.4231,28,10,-0.05477,-0.7903
+tormenta6,2,SAAR,SAAR,promedio,cercano lejano,False,-0.8014,28,13,-0.01722,-0.4614,28,11,-0.05977,-0.8014
+tormenta6,2,SAAR,SAAR,regresion,cercano lejano,False,-0.9935,28,18,0.09481,-0.2846,28,19,0.0527,-0.9935
+tormenta6,2,SAAV,SAAV,pesos_error,cercano lejano,False,-5.571,12,5,-0.5923,-5.571,12,5,-0.0848,-1.102
+tormenta6,2,SAAV,SAAV,promedio,cercano lejano,False,-5.856,12,5,-0.626,-5.856,12,5,-0.09267,-1.136
+tormenta6,2,SAAV,SAAV,regresion,cercano lejano,False,-4.573,12,4,-0.5548,-4.573,12,7,-0.126,-1.935
+tormenta6,3,SAAR,SAAR,pesos_error,cercano lejano,False,-1.193,28,14,-0.05406,-1.193,28,12,-0.03939,-0.4709
+tormenta6,3,SAAR,SAAR,promedio,cercano lejano,False,-1.264,28,14,-0.06128,-1.264,28,12,-0.04674,-0.5027
+tormenta6,3,SAAR,SAAR,regresion,cercano lejano,False,-0.592,28,18,0.05278,-0.592,28,18,0.09386,-0.2971
+tormenta6,3,SAAV,SAAV,pesos_error,cercano lejano,False,-5.773,12,3,-0.2117,-1.776,12,4,-0.6167,-5.773
+tormenta6,3,SAAV,SAAV,promedio,cercano lejano,False,-6.05,12,3,-0.2257,-1.865,12,4,-0.6482,-6.05
+tormenta6,3,SAAV,SAAV,regresion,cercano lejano,False,-3.504,12,3,-0.2179,-1.337,12,2,-0.5174,-3.504
+tormenta6,4,SAAR,SAAR,pesos_error,cercano lejano,False,-5.918,28,14,-0.2766,-5.918,28,18,-0.01227,-1.284
+tormenta6,4,SAAR,SAAR,promedio,cercano lejano,False,-6.019,28,14,-0.2865,-6.019,28,18,-0.01874,-1.35
+tormenta6,4,SAAR,SAAR,regresion,cercano lejano,False,-0.8901,28,19,0.07512,-0.5896,28,17,0.08907,-0.8901
+tormenta6,4,SAAV,SAAV,pesos_error,cercano lejano,False,-2.016,12,5,-0.05431,-0.593,12,2,-0.2806,-2.016
+tormenta6,4,SAAV,SAAV,promedio,cercano lejano,False,-2.079,12,5,-0.06097,-0.6167,12,2,-0.2925,-2.079
+tormenta6,4,SAAV,SAAV,regresion,cercano lejano,False,-1.481,12,4,-0.03154,-0.434,12,4,-0.1562,-1.481
+tormenta6,5,SAAR,SAAR,pesos_error,cercano lejano,False,-6.954,28,16,-0.05115,-2.589,28,14,-0.3565,-6.954
+tormenta6,5,SAAR,SAAR,promedio,cercano lejano,False,-7.012,28,16,-0.05619,-2.674,28,14,-0.3644,-7.012
+tormenta6,5,SAAR,SAAR,regresion,cercano lejano,False,-1.296,28,14,0.02243,-1.296,28,19,0.04846,-0.9103
+tormenta6,5,SAAV,SAAV,pesos_error,cercano lejano,False,-0.6682,12,4,-0.09653,-0.6395,12,5,-0.08358,-0.6682
+tormenta6,5,SAAV,SAAV,promedio,cercano lejano,False,-0.7015,12,4,-0.1044,-0.6722,12,5,-0.09102,-0.7015
+tormenta6,5,SAAV,SAAV,regresion,cercano lejano,False,-0.666,12,2,-0.0798,-0.438,12,3,-0.1293,-0.666
+tormenta6,6,SAAR,SAAR,pesos_error,cercano lejano,False,-2.828,28,14,-0.0254,-0.8507,28,16,-0.07753,-2.828
+tormenta6,6,SAAR,SAAR,promedio,cercano lejano,False,-2.967,28,14,-0.02907,-0.8991,28,16,-0.08468,-2.967
+tormenta6,6,SAAR,SAAR,regresion,cercano lejano,False,-0.8925,28,16,0.07141,-0.1859,28,17,0.05224,-0.8925
+tormenta6,6,SAAV,SAAV,pesos_error,cercano lejano,False,-0.7834,12,5,-0.02381,-0.313,12,4,-0.1146,-0.7834
+tormenta6,6,SAAV,SAAV,promedio,cercano lejano,False,-0.8107,12,5,-0.02847,-0.326,12,4,-0.1234,-0.8107
+tormenta6,6,SAAV,SAAV,regresion,cercano lejano,False,-0.8569,12,5,0.04204,-0.2249,12,3,-0.1289,-0.8569
+tormenta6,7,SAAR,SAAR,pesos_error,cercano lejano,False,-1,28,13,-0.03385,-0.6922,28,11,-0.03828,-1
+tormenta6,7,SAAR,SAAR,promedio,cercano lejano,False,-1.015,28,13,-0.03549,-0.7074,28,11,-0.03982,-1.015
+tormenta6,7,SAAR,SAAR,regresion,cercano lejano,False,-0.2962,28,16,0.02011,-0.1516,28,17,0.07999,-0.2962
+tormenta6,7,SAAV,SAAV,pesos_error,cercano lejano,False,-1.381,12,5,-0.134,-1.381,12,5,-0.03002,-0.305
+tormenta6,7,SAAV,SAAV,promedio,cercano lejano,False,-1.422,12,5,-0.1394,-1.422,12,5,-0.03224,-0.3113
+tormenta6,7,SAAV,SAAV,regresion,cercano lejano,False,-0.195,12,3,-0.05343,-0.195,12,5,0.02868,-0.1481
+viento,1,SAAG,SAAG,pesos_error,lejano,False,-0.138,30,20,0.01054,-0.138,,,,
+viento,1,SAAG,SAAG,promedio,lejano,False,-0.1309,30,6,-0.04684,-0.1309,,,,
+viento,1,SAAG,SAAG,promedio_corregido,lejano,False,-0.1391,30,20,0.007406,-0.1391,,,,
+viento,1,SAAG,SAAG,regresion,lejano,False,-0.1086,30,24,0.05729,-0.1086,,,,
+viento,1,SAAJ,SAAJ,pesos_error,lejano,False,-0.1262,30,6,-0.01536,-0.1262,,,,
+viento,1,SAAJ,SAAJ,promedio,lejano,False,-0.1693,30,11,-0.01288,-0.1693,,,,
+viento,1,SAAJ,SAAJ,promedio_corregido,lejano,False,-0.1303,30,6,-0.02039,-0.1303,,,,
+viento,1,SAAJ,SAAJ,regresion,lejano,False,-0.07847,30,27,0.03363,-0.07847,,,,
+viento,1,SAAP,SAAP,pesos_error,lejano,False,-0.1985,30,4,-0.06233,-0.1985,,,,
+viento,1,SAAP,SAAP,promedio,lejano,False,-0.2006,30,2,-0.06853,-0.2006,,,,
+viento,1,SAAP,SAAP,promedio_corregido,lejano,False,-0.2085,30,2,-0.06967,-0.2085,,,,
+viento,1,SAAP,SAAP,regresion,lejano,False,-0.04655,30,22,0.01454,-0.04655,,,,
+viento,1,SAAR,SAAR,pesos_error,cercano lejano,False,-0.1682,30,15,-0.0004121,-0.1042,30,10,-0.03101,-0.1682
+viento,1,SAAR,SAAR,promedio,cercano lejano,False,-0.1728,30,14,-0.003923,-0.1091,30,8,-0.03854,-0.1728
+viento,1,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.1772,30,15,-0.005634,-0.1115,30,10,-0.03767,-0.1772
+viento,1,SAAR,SAAR,regresion,cercano lejano,False,-0.05597,30,28,0.04408,-0.01547,30,24,0.03167,-0.05597
+viento,1,SAAV,SAAV,pesos_error,lejano,False,-0.007582,30,29,0.09161,-0.007582,,,,
+viento,1,SAAV,SAAV,promedio,lejano,False,-0.1198,30,22,0.04891,-0.1198,,,,
+viento,1,SAAV,SAAV,promedio_corregido,lejano,False,-0.01237,30,29,0.08799,-0.01237,,,,
+viento,1,SAAV,SAAV,regresion,lejano,False,-0.006794,30,28,0.1163,-0.006794,,,,
+viento,1,SAFV,SAFV,pesos_error,lejano,False,-0.1015,30,25,0.06,-0.1015,,,,
+viento,1,SAFV,SAFV,promedio,lejano,False,-0.1237,30,24,0.05119,-0.1237,,,,
+viento,1,SAFV,SAFV,promedio_corregido,lejano,False,-0.1135,30,24,0.05758,-0.1135,,,,
+viento,1,SAFV,SAFV,regresion,lejano,False,-0.01892,30,27,0.07287,-0.01892,,,,
+viento,1,SAOM,SAOM,pesos_error,lejano,False,-0.283,30,22,0.03001,-0.283,,,,
+viento,1,SAOM,SAOM,promedio,lejano,False,-0.1699,30,16,-0.003979,-0.1699,,,,
+viento,1,SAOM,SAOM,promedio_corregido,lejano,False,-0.2917,30,21,0.02539,-0.2917,,,,
+viento,1,SAOM,SAOM,regresion,lejano,False,-0.1443,30,26,0.0768,-0.1443,,,,
+viento,2,SAAG,SAAG,pesos_error,cercano lejano,False,-0.1503,30,21,0.03634,-0.1044,30,18,0.006698,-0.1503
+viento,2,SAAG,SAAG,promedio,cercano lejano,False,-0.1309,30,11,-0.01321,-0.09676,30,6,-0.04584,-0.1309
+viento,2,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.1522,30,21,0.03418,-0.106,30,16,0.004157,-0.1522
+viento,2,SAAG,SAAG,regresion,cercano lejano,False,-0.1099,30,25,0.07112,-0.09163,30,23,0.04995,-0.1099
+viento,2,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1105,30,20,0.006555,-0.05695,30,7,-0.01914,-0.1105
+viento,2,SAAJ,SAAJ,promedio,cercano lejano,False,-0.1642,30,19,0.01095,-0.08123,30,11,-0.01579,-0.1642
+viento,2,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.1147,30,17,0.002258,-0.06195,30,6,-0.02369,-0.1147
+viento,2,SAAJ,SAAJ,regresion,cercano lejano,False,-0.04211,30,27,0.04966,-0.01946,30,28,0.033,-0.04211
+viento,2,SAAP,SAAP,pesos_error,cercano lejano,False,-0.1973,30,4,-0.0567,-0.1897,30,4,-0.06511,-0.1973
+viento,2,SAAP,SAAP,promedio,cercano lejano,False,-0.2006,30,3,-0.06292,-0.1928,30,2,-0.0714,-0.2006
+viento,2,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.2064,30,3,-0.06386,-0.1986,30,2,-0.07218,-0.2064
+viento,2,SAAP,SAAP,regresion,cercano lejano,False,-0.04163,30,21,0.01968,-0.03292,30,19,0.01441,-0.04163
+viento,2,SAAR,SAAR,pesos_error,cercano lejano,False,-0.115,30,18,0.01465,-0.07548,30,13,-0.003005,-0.115
+viento,2,SAAR,SAAR,promedio,cercano lejano,False,-0.1258,30,18,0.01271,-0.0823,30,13,-0.006529,-0.1258
+viento,2,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.122,30,17,0.01033,-0.08558,30,13,-0.007488,-0.122
+viento,2,SAAR,SAAR,regresion,cercano lejano,False,-0.04197,30,28,0.05642,-0.04197,30,27,0.04461,-0.004949
+viento,2,SAAV,SAAV,pesos_error,cercano lejano,False,-0.01704,30,29,0.0951,-0.004332,30,29,0.08815,-0.01704
+viento,2,SAAV,SAAV,promedio,cercano lejano,False,-0.1198,30,22,0.05419,-0.09182,30,22,0.04371,-0.1198
+viento,2,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.02093,30,29,0.09168,-0.006941,30,29,0.08464,-0.02093
+viento,2,SAAV,SAAV,regresion,cercano lejano,False,-0.01007,30,29,0.1206,-0.01007,30,29,0.1152,-0.00859
+viento,2,SAFV,SAFV,pesos_error,cercano lejano,False,-0.1005,30,23,0.05827,-0.074,30,24,0.05737,-0.1005
+viento,2,SAFV,SAFV,promedio,cercano lejano,False,-0.1237,30,21,0.04722,-0.08185,30,22,0.04651,-0.1237
+viento,2,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.1135,30,22,0.05535,-0.07716,30,24,0.05494,-0.1135
+viento,2,SAFV,SAFV,regresion,cercano lejano,False,-0.04391,30,28,0.07641,-0.04391,30,28,0.07419,-0.02499
+viento,2,SAOM,SAOM,pesos_error,cercano lejano,False,-0.2956,30,22,0.03277,-0.275,30,22,0.02945,-0.2956
+viento,2,SAOM,SAOM,promedio,cercano lejano,False,-0.1979,30,16,-0.003554,-0.1979,30,16,-0.007894,-0.1699
+viento,2,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.305,30,21,0.02814,-0.2803,30,22,0.02497,-0.305
+viento,2,SAOM,SAOM,regresion,cercano lejano,False,-0.1125,30,25,0.07944,-0.1125,30,25,0.0804,-0.09224
+viento,3,SAAG,SAAG,pesos_error,cercano lejano,False,-0.08322,30,23,0.05833,-0.07098,30,21,0.03597,-0.08322
+viento,3,SAAG,SAAG,promedio,cercano lejano,False,-0.1389,30,19,0.006052,-0.1389,30,11,-0.01313,-0.09676
+viento,3,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.0843,30,23,0.05652,-0.07407,30,21,0.03409,-0.0843
+viento,3,SAAG,SAAG,regresion,cercano lejano,False,-0.07871,30,26,0.08472,-0.05297,30,25,0.06509,-0.07871
+viento,3,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.0725,30,23,0.03273,-0.0725,30,19,0.008924,-0.06034
+viento,3,SAAJ,SAAJ,promedio,cercano lejano,False,-0.08123,30,22,0.03691,-0.03867,30,19,0.014,-0.08123
+viento,3,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.07909,30,23,0.02987,-0.07909,30,17,0.005678,-0.06605
+viento,3,SAAJ,SAAJ,regresion,cercano lejano,False,-0.01576,30,28,0.06387,-0.01474,30,27,0.04812,-0.01576
+viento,3,SAAP,SAAP,pesos_error,cercano lejano,False,-0.1997,30,8,-0.03346,-0.1997,30,3,-0.05619,-0.1906
+viento,3,SAAP,SAAP,promedio,cercano lejano,False,-0.2059,30,8,-0.03885,-0.2059,30,3,-0.06092,-0.1928
+viento,3,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.2136,30,8,-0.03932,-0.2136,30,3,-0.06229,-0.1965
+viento,3,SAAP,SAAP,regresion,cercano lejano,False,-0.07208,30,22,0.0254,-0.07208,30,20,0.009839,-0.0548
+viento,3,SAAR,SAAR,pesos_error,cercano lejano,False,-0.08334,30,24,0.05076,-0.08334,30,18,0.01473,-0.07943
+viento,3,SAAR,SAAR,promedio,cercano lejano,False,-0.0823,30,23,0.04882,-0.07566,30,18,0.01341,-0.0823
+viento,3,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.08917,30,23,0.04786,-0.08917,30,16,0.01147,-0.08848
+viento,3,SAAR,SAAR,regresion,cercano lejano,False,-0.03519,30,29,0.08107,-0.02977,30,27,0.05377,-0.03519
+viento,3,SAAV,SAAV,pesos_error,cercano lejano,False,-0.003362,30,30,0.1046,0.01942,30,29,0.09434,-0.003362
+viento,3,SAAV,SAAV,promedio,cercano lejano,False,-0.09182,30,26,0.07059,-0.06532,30,22,0.05614,-0.09182
+viento,3,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.004267,30,30,0.1021,0.018,30,29,0.09164,-0.004267
+viento,3,SAAV,SAAV,regresion,cercano lejano,False,-0.05218,30,30,0.1216,0.01157,30,28,0.1141,-0.05218
+viento,3,SAFV,SAFV,pesos_error,cercano lejano,False,-0.0833,30,26,0.07399,-0.02836,30,23,0.05854,-0.0833
+viento,3,SAFV,SAFV,promedio,cercano lejano,False,-0.08185,30,27,0.06778,-0.03225,30,23,0.04954,-0.08185
+viento,3,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.08755,30,26,0.07225,-0.03131,30,22,0.05629,-0.08755
+viento,3,SAFV,SAFV,regresion,cercano lejano,False,-0.05972,30,28,0.08778,-0.01684,30,26,0.07779,-0.05972
+viento,3,SAOM,SAOM,pesos_error,cercano lejano,False,-0.2887,30,25,0.0565,-0.2818,30,22,0.03183,-0.2887
+viento,3,SAOM,SAOM,promedio,cercano lejano,False,-0.1979,30,20,0.03835,-0.1414,30,16,0.00225,-0.1979
+viento,3,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.293,30,24,0.05328,-0.2865,30,20,0.02809,-0.293
+viento,3,SAOM,SAOM,regresion,cercano lejano,False,-0.1261,30,25,0.09711,-0.1033,30,26,0.07834,-0.1261
+viento,4,SAAG,SAAG,pesos_error,cercano lejano,False,-0.06938,30,27,0.08955,-0.05701,30,23,0.05443,-0.06938
+viento,4,SAAG,SAAG,promedio,cercano lejano,False,-0.1389,30,21,0.02829,-0.1074,30,19,0.003175,-0.1389
+viento,4,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.0732,30,27,0.08811,-0.05798,30,23,0.05311,-0.0732
+viento,4,SAAG,SAAG,regresion,cercano lejano,False,-0.06379,30,28,0.1072,-0.04794,30,24,0.07076,-0.06379
+viento,4,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1485,30,27,0.05,-0.1485,30,22,0.03356,-0.0612
+viento,4,SAAJ,SAAJ,promedio,cercano lejano,False,-0.07177,30,27,0.0541,-0.07177,30,23,0.03784,-0.03867
+viento,4,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.156,30,27,0.04771,-0.156,30,22,0.03141,-0.06749
+viento,4,SAAJ,SAAJ,regresion,cercano lejano,False,-0.0642,30,29,0.07355,-0.0642,30,28,0.0625,-0.01132
+viento,4,SAAP,SAAP,pesos_error,cercano lejano,False,-0.2017,30,15,0.001143,-0.1081,30,8,-0.03462,-0.2017
+viento,4,SAAP,SAAP,promedio,cercano lejano,False,-0.2059,30,15,-0.002358,-0.1083,30,8,-0.03863,-0.2059
+viento,4,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.2116,30,14,-0.002367,-0.1139,30,8,-0.03904,-0.2116
+viento,4,SAAP,SAAP,regresion,cercano lejano,False,-0.0802,30,24,0.04251,-0.0474,30,18,0.02004,-0.0802
+viento,4,SAAR,SAAR,pesos_error,cercano lejano,False,-0.09174,30,26,0.05503,-0.0121,30,23,0.05145,-0.09174
+viento,4,SAAR,SAAR,promedio,cercano lejano,False,-0.07566,30,27,0.05288,-0.02854,30,23,0.0495,-0.07566
+viento,4,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.09646,30,26,0.05225,-0.01701,30,23,0.04894,-0.09646
+viento,4,SAAR,SAAR,regresion,cercano lejano,False,-0.04362,30,30,0.08483,0.01001,30,29,0.07972,-0.04362
+viento,4,SAAV,SAAV,pesos_error,cercano lejano,False,-0.01429,30,29,0.09442,-0.01429,30,30,0.1081,0.01785
+viento,4,SAAV,SAAV,promedio,cercano lejano,False,-0.06532,30,27,0.07225,-0.007787,30,26,0.07451,-0.06532
+viento,4,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.01318,30,29,0.09213,-0.01318,30,30,0.1062,0.01491
+viento,4,SAAV,SAAV,regresion,cercano lejano,False,-0.01704,30,28,0.1125,-0.01704,30,30,0.1231,0.01692
+viento,4,SAFV,SAFV,pesos_error,cercano lejano,False,-0.03887,30,29,0.08647,-0.03887,30,26,0.07617,-0.02646
+viento,4,SAFV,SAFV,promedio,cercano lejano,False,-0.05726,30,27,0.07835,-0.05726,30,27,0.06795,-0.03225
+viento,4,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.04347,30,29,0.08451,-0.04347,30,26,0.07443,-0.03011
+viento,4,SAFV,SAFV,regresion,cercano lejano,False,-0.02486,30,29,0.09959,-0.007928,30,29,0.08528,-0.02486
+viento,4,SAOM,SAOM,pesos_error,cercano lejano,False,-0.2618,30,26,0.08568,-0.2047,30,26,0.05801,-0.2618
+viento,4,SAOM,SAOM,promedio,cercano lejano,False,-0.1414,30,26,0.07143,-0.08094,30,20,0.03794,-0.1414
+viento,4,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.2659,30,26,0.08397,-0.2074,30,25,0.05577,-0.2659
+viento,4,SAOM,SAOM,regresion,cercano lejano,False,-0.1276,30,28,0.1121,-0.1276,30,25,0.08729,-0.1238
+viento,5,SAAG,SAAG,pesos_error,cercano lejano,False,-0.3152,30,28,0.08597,-0.3152,30,27,0.08873,-0.06602
+viento,5,SAAG,SAAG,promedio,cercano lejano,False,-0.4089,30,24,0.03354,-0.4089,30,20,0.03293,-0.1074
+viento,5,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.3351,30,28,0.08363,-0.3351,30,27,0.08711,-0.06936
+viento,5,SAAG,SAAG,regresion,cercano lejano,False,-0.1796,30,27,0.1076,-0.1796,30,27,0.1012,-0.03749
+viento,5,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1583,30,27,0.06611,-0.05045,30,26,0.04741,-0.1583
+viento,5,SAAJ,SAAJ,promedio,cercano lejano,False,-0.07177,30,28,0.07303,-0.0291,30,26,0.05417,-0.07177
+viento,5,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.1688,30,27,0.06442,-0.057,30,26,0.04618,-0.1688
+viento,5,SAAJ,SAAJ,regresion,cercano lejano,False,-0.1464,30,29,0.07864,-0.1464,30,28,0.06787,-0.04205
+viento,5,SAAP,SAAP,pesos_error,cercano lejano,False,-0.091,30,22,0.03501,-0.04303,30,17,0.001445,-0.091
+viento,5,SAAP,SAAP,promedio,cercano lejano,False,-0.1083,30,21,0.03222,-0.04567,30,16,-0.00173,-0.1083
+viento,5,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.09737,30,22,0.03341,-0.04682,30,16,-0.0007605,-0.09737
+viento,5,SAAP,SAAP,regresion,cercano lejano,False,-0.08327,30,26,0.05508,-0.08327,30,23,0.0373,-0.05544
+viento,5,SAAR,SAAR,pesos_error,cercano lejano,False,-0.03295,30,28,0.06401,-0.03295,30,26,0.05455,-0.02551
+viento,5,SAAR,SAAR,promedio,cercano lejano,False,-0.03307,30,28,0.06326,-0.03307,30,27,0.05405,-0.02847
+viento,5,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.03991,30,28,0.06223,-0.03991,30,25,0.05308,-0.02666
+viento,5,SAAR,SAAR,regresion,cercano lejano,True,0.009067,30,30,0.08104,0.01787,30,30,0.07986,0.009067
+viento,5,SAAV,SAAV,pesos_error,cercano lejano,False,-0.02224,30,28,0.09897,-0.02104,30,28,0.09431,-0.02224
+viento,5,SAAV,SAAV,promedio,cercano lejano,False,-0.04438,30,26,0.0747,-0.04093,30,26,0.06744,-0.04438
+viento,5,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.02271,30,28,0.09741,-0.02271,30,28,0.09287,-0.02129
+viento,5,SAAV,SAAV,regresion,cercano lejano,False,-0.06014,30,29,0.1102,-0.06014,30,28,0.1095,-0.05904
+viento,5,SAFV,SAFV,pesos_error,cercano lejano,False,-0.075,30,27,0.0827,-0.075,30,29,0.08647,-0.02404
+viento,5,SAFV,SAFV,promedio,cercano lejano,False,-0.06733,30,26,0.07794,-0.06519,30,27,0.07792,-0.06733
+viento,5,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.079,30,27,0.08171,-0.079,30,29,0.08597,-0.02593
+viento,5,SAFV,SAFV,regresion,cercano lejano,False,-0.0849,30,29,0.08773,-0.0849,30,30,0.09557,0.008473
+viento,5,SAOM,SAOM,pesos_error,cercano lejano,False,-0.2276,30,28,0.1118,-0.2276,30,27,0.08987,-0.1929
+viento,5,SAOM,SAOM,promedio,cercano lejano,False,-0.09157,30,26,0.09531,-0.05793,30,23,0.05797,-0.09157
+viento,5,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.231,30,28,0.1108,-0.231,30,27,0.08942,-0.1944
+viento,5,SAOM,SAOM,regresion,cercano lejano,False,-0.08829,30,28,0.1322,-0.08829,30,28,0.1153,-0.05819
+viento,6,SAAG,SAAG,pesos_error,cercano lejano,False,-0.2937,30,29,0.1281,-0.05359,30,28,0.089,-0.2937
+viento,6,SAAG,SAAG,promedio,cercano lejano,False,-0.4089,30,23,0.06399,-0.09789,30,25,0.03364,-0.4089
+viento,6,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.3002,30,29,0.1272,-0.05435,30,28,0.08825,-0.3002
+viento,6,SAAG,SAAG,regresion,cercano lejano,False,-0.373,30,29,0.1348,-0.02241,30,27,0.09088,-0.373
+viento,6,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1106,30,27,0.08433,-0.1106,30,27,0.06616,-0.04651
+viento,6,SAAJ,SAAJ,promedio,cercano lejano,False,-0.04969,30,27,0.09354,-0.04969,30,29,0.07544,-0.0291
+viento,6,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.1158,30,26,0.08347,-0.1158,30,26,0.06508,-0.05068
+viento,6,SAAJ,SAAJ,regresion,cercano lejano,False,-0.0481,30,27,0.09198,-0.04274,30,27,0.07644,-0.0481
+viento,6,SAAP,SAAP,pesos_error,cercano lejano,False,-0.06327,30,24,0.04807,-0.06327,30,23,0.03481,-0.0486
+viento,6,SAAP,SAAP,promedio,cercano lejano,False,-0.07683,30,23,0.04735,-0.07683,30,22,0.03381,-0.04567
+viento,6,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.06803,30,24,0.04662,-0.06803,30,23,0.03331,-0.05275
+viento,6,SAAP,SAAP,regresion,cercano lejano,False,-0.04044,30,27,0.06617,-0.01191,30,26,0.05574,-0.04044
+viento,6,SAAR,SAAR,pesos_error,cercano lejano,False,-0.0399,30,28,0.09408,-0.02109,30,27,0.06365,-0.0399
+viento,6,SAAR,SAAR,promedio,cercano lejano,False,-0.03307,30,30,0.09745,0.0109,30,28,0.0652,-0.03307
+viento,6,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.04689,30,28,0.09366,-0.02394,30,27,0.0628,-0.04689
+viento,6,SAAR,SAAR,regresion,cercano lejano,False,-0.04457,30,29,0.09731,-0.01005,30,28,0.0709,-0.04457
+viento,6,SAAV,SAAV,pesos_error,cercano lejano,False,-0.02463,30,29,0.1149,-0.02463,30,28,0.0993,-0.02108
+viento,6,SAAV,SAAV,promedio,cercano lejano,False,-0.05452,30,28,0.1086,-0.05452,30,28,0.07889,-0.0389
+viento,6,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.02912,30,28,0.1145,-0.02912,30,28,0.09835,-0.02276
+viento,6,SAAV,SAAV,regresion,cercano lejano,False,-0.04574,30,30,0.1166,0.01157,30,29,0.1116,-0.04574
+viento,6,SAFV,SAFV,pesos_error,cercano lejano,False,-0.1169,30,28,0.09857,-0.1169,30,27,0.0815,-0.07346
+viento,6,SAFV,SAFV,promedio,cercano lejano,False,-0.07061,30,29,0.09693,-0.07061,30,27,0.08084,-0.06519
+viento,6,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.1261,30,28,0.09769,-0.1261,30,27,0.08054,-0.08083
+viento,6,SAFV,SAFV,regresion,cercano lejano,False,-0.05989,30,28,0.09925,-0.05989,30,28,0.08818,-0.02421
+viento,6,SAOM,SAOM,pesos_error,cercano lejano,False,-0.3097,30,26,0.1188,-0.3097,30,27,0.1067,-0.2577
+viento,6,SAOM,SAOM,promedio,cercano lejano,False,-0.05793,30,29,0.1212,-0.02959,30,27,0.09891,-0.05793
+viento,6,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.3118,30,26,0.1183,-0.3118,30,27,0.1059,-0.259
+viento,6,SAOM,SAOM,regresion,cercano lejano,False,-0.1957,30,28,0.1291,-0.1957,30,28,0.1202,-0.1687
+viento,7,SAAG,SAAG,pesos_error,cercano lejano,False,-0.07537,30,28,0.1229,-0.01704,30,27,0.1007,-0.07537
+viento,7,SAAG,SAAG,promedio,cercano lejano,False,-0.1381,30,24,0.05188,-0.1381,30,22,0.02626,-0.1238
+viento,7,SAAG,SAAG,promedio_corregido,cercano lejano,False,-0.07644,30,28,0.1212,-0.02738,30,27,0.09999,-0.07644
+viento,7,SAAG,SAAG,regresion,cercano lejano,False,-0.0724,30,28,0.136,-0.0724,30,26,0.115,-0.04659
+viento,7,SAAJ,SAAJ,pesos_error,cercano lejano,False,-0.1151,30,26,0.08398,-0.09048,30,24,0.05299,-0.1151
+viento,7,SAAJ,SAAJ,promedio,cercano lejano,False,-0.09289,30,25,0.09167,-0.09289,30,25,0.06125,-0.04252
+viento,7,SAAJ,SAAJ,promedio_corregido,cercano lejano,False,-0.1214,30,26,0.08261,-0.09378,30,24,0.05249,-0.1214
+viento,7,SAAJ,SAAJ,regresion,cercano lejano,False,-0.05946,30,28,0.08826,-0.05946,30,24,0.05624,-0.05814
+viento,7,SAAP,SAAP,pesos_error,cercano lejano,False,-0.08892,30,25,0.06593,-0.08892,30,25,0.05193,-0.05719
+viento,7,SAAP,SAAP,promedio,cercano lejano,False,-0.06744,30,24,0.06559,-0.06744,30,26,0.05071,-0.05989
+viento,7,SAAP,SAAP,promedio_corregido,cercano lejano,False,-0.09047,30,24,0.06572,-0.09047,30,25,0.05187,-0.05864
+viento,7,SAAP,SAAP,regresion,cercano lejano,False,-0.09736,30,26,0.06735,-0.07123,30,28,0.05419,-0.09736
+viento,7,SAAR,SAAR,pesos_error,cercano lejano,False,-0.03761,30,28,0.09262,-0.03761,30,28,0.07117,-0.03105
+viento,7,SAAR,SAAR,promedio,cercano lejano,False,-0.0428,30,29,0.09621,-0.0428,30,30,0.07457,0.007361
+viento,7,SAAR,SAAR,promedio_corregido,cercano lejano,False,-0.0364,30,28,0.0925,-0.0364,30,28,0.07092,-0.03362
+viento,7,SAAR,SAAR,regresion,cercano lejano,False,-0.06178,30,26,0.08872,-0.06178,30,28,0.07617,-0.006119
+viento,7,SAAV,SAAV,pesos_error,cercano lejano,False,-0.1404,30,28,0.09437,-0.1404,30,28,0.1026,-0.03616
+viento,7,SAAV,SAAV,promedio,cercano lejano,False,-0.03934,30,29,0.09912,-0.03934,30,27,0.09811,-0.03456
+viento,7,SAAV,SAAV,promedio_corregido,cercano lejano,False,-0.1428,30,28,0.09391,-0.1428,30,28,0.1026,-0.0377
+viento,7,SAAV,SAAV,regresion,cercano lejano,False,-0.1421,30,27,0.09326,-0.1421,30,29,0.1011,-0.04439
+viento,7,SAFV,SAFV,pesos_error,cercano lejano,False,-0.1074,30,29,0.1134,-0.003558,30,25,0.06881,-0.1074
+viento,7,SAFV,SAFV,promedio,cercano lejano,False,-0.08735,30,28,0.1136,-0.01136,30,27,0.067,-0.08735
+viento,7,SAFV,SAFV,promedio_corregido,cercano lejano,False,-0.1187,30,29,0.1128,-0.002065,30,25,0.06807,-0.1187
+viento,7,SAFV,SAFV,regresion,cercano lejano,False,-0.05988,30,30,0.1083,0.007486,30,26,0.06727,-0.05988
+viento,7,SAOM,SAOM,pesos_error,cercano lejano,False,-0.2931,30,27,0.1137,-0.2321,30,26,0.1222,-0.2931
+viento,7,SAOM,SAOM,promedio,cercano lejano,False,-0.06015,30,28,0.1154,-0.06015,30,27,0.1216,-0.05415
+viento,7,SAOM,SAOM,promedio_corregido,cercano lejano,False,-0.2892,30,27,0.1132,-0.2349,30,26,0.1219,-0.2892
+viento,7,SAOM,SAOM,regresion,cercano lejano,False,-0.3267,30,27,0.1072,-0.2065,30,26,0.119,-0.3267
