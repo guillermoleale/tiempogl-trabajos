@@ -78,32 +78,46 @@ _MODELOS: list[str] = []
 _MESES: list[Mes] = []
 
 
-def medir_estacion_horizonte(tarea: tuple[int, int]) -> tuple[list[dict], list[dict]]:
+# Notas de un mes. Antes de tener ENTRENO_MINIMO de datos de la estación, el mes no es de prueba
+# para ella (como en la Fase 8). Los otros dos son meses de prueba sin medir: no pasan.
+ANTES_DEL_ENTRENAMIENTO = 'antes del entrenamiento mínimo'
+SIN_FILAS = 'sin filas observadas'
+SIN_MODELO = 'sin filas con el modelo elegido'
+
+
+def medir_serie(tabla: Tabla, modelos: list[str], meses: list[Mes], s: int, k: int) -> tuple[list[dict], list[dict]]:
     """Las filas mensuales de una estación y un horizonte, y los pares (probabilidad, observado)
     de cada método en los meses de prueba, para la confiabilidad."""
-    s, k = tarea
-    tabla, modelos = _TABLA, _MODELOS
     t0 = tabla.t0
     y = tabla.obs[s, k].astype(np.int64)
     vista = y >= 0
     x = {n: tabla.rasgos[n][s, k] for n in (*METODOS, *modelos)}
     disp = {m: disponible(x[m]) for m in modelos}
     pers = tabla.persistencia[s]
+    # Los datos de la estación empiezan con su primera ventana observada (en la lluvia de Sauce
+    # Viejo, con su primer METAR del IEM).
+    observada = (tabla.obs[s] >= 0).any(axis=0)
+    primera = int(t0[np.argmax(observada)]) if observada.any() else None
     filas, pares = [], []
-    for mes in _MESES:
-        desde = max(datos.INICIO_S, mes.inicio - int(reglas.ENTRENO_MAXIMO.total_seconds()))
-        dias_ent = (mes.inicio - desde) / DIA_S
+    for mes in meses:
+        fila = {'variable': tabla.variable, 'oaci': tabla.oaci[s], 'horizonte': int(k), 'mes': mes.etiqueta}
+        if primera is None or mes.inicio - primera < reglas.ENTRENO_MINIMO.total_seconds():
+            fila['nota'] = ANTES_DEL_ENTRENAMIENTO
+            filas.append(fila)
+            continue
+        desde = max(primera, mes.inicio - int(reglas.ENTRENO_MAXIMO.total_seconds()))
         ent = vista & (t0 + (int(k) + 1) * datos.HORA_S <= mes.inicio) & (t0 >= desde)
         pru = vista & (t0 >= mes.inicio) & (t0 < mes.fin)
-        fila = {'variable': tabla.variable, 'oaci': tabla.oaci[s], 'horizonte': int(k), 'mes': mes.etiqueta,
-                'diasEntrenamiento': round(dias_ent, 1), 'filasEntrenamiento': int(ent.sum()),
-                'eventosEntrenamiento': int(y[ent].sum())}
-        if dias_ent < reglas.ENTRENO_MINIMO.total_seconds() / DIA_S or not pru.any():
-            fila['nota'] = 'sin entrenamiento suficiente' if pru.any() else 'sin filas observadas'
+        fila.update({'diasEntrenamiento': round((mes.inicio - desde) / DIA_S, 1), 'filasEntrenamiento': int(ent.sum()),
+                     'eventosEntrenamiento': int(y[ent].sum())})
+        if not pru.any():
+            fila['nota'] = SIN_FILAS
             filas.append(fila)
             continue
         # Modelos: cada uno con su regresión; se elige por Brier en el entrenamiento común.
         ent_comun = ent & np.logical_and.reduce([disp[m] for m in modelos])
+        if not ent_comun.any():
+            raise ValueError(f'{tabla.variable} {tabla.oaci[s]} {k} {mes.etiqueta}: sin entrenamiento común de los modelos')
         prob_mod, brier_ent = {}, {}
         for m in modelos:
             e = ent & disp[m]
@@ -118,7 +132,7 @@ def medir_estacion_horizonte(tarea: tuple[int, int]) -> tuple[list[dict], list[d
                      'filasSinModelo': int((pru & ~disp[elegido]).sum()),
                      'filasConCorridaAnterior': int((comun & tabla.corrida_anterior[elegido]).sum())})
         if not comun.any():
-            fila['nota'] = 'sin filas con el modelo elegido'
+            fila['nota'] = SIN_MODELO
             filas.append(fila)
             continue
         for m in modelos:
@@ -140,6 +154,10 @@ def medir_estacion_horizonte(tarea: tuple[int, int]) -> tuple[list[dict], list[d
             pares.append({'metodo': metodo, 'variable': tabla.variable, 'horizonte': int(k), 'p': p, 'y': yc})
         filas.append(fila)
     return filas, pares
+
+
+def medir_estacion_horizonte(tarea: tuple[int, int]) -> tuple[list[dict], list[dict]]:
+    return medir_serie(_TABLA, _MODELOS, _MESES, *tarea)
 
 
 def medir(tablas: dict[str, Tabla], meses: list[Mes] | None = None) -> tuple[list[dict], list[dict], dict[str, list[str]]]:
@@ -187,10 +205,12 @@ def compuerta(filas: list[dict]) -> list[dict]:
     salida = []
     for (variable, oaci, k), lista in grupos.items():
         medidos = [f for f in lista if 'nota' not in f]
-        sin_medir = [f['mes'] for f in lista if 'nota' in f]
+        sin_medir = [f['mes'] for f in lista if f.get('nota') in (SIN_FILAS, SIN_MODELO)]
+        antes = [f['mes'] for f in lista if f.get('nota') == ANTES_DEL_ENTRENAMIENTO]
         for metodo in METODOS:
             r = {'variable': variable, 'oaci': oaci, 'horizonte': k, 'metodo': metodo,
-                 'mesesDePrueba': len(lista), 'mesesSinMedir': ' '.join(sin_medir)}
+                 'mesesDePrueba': len(lista) - len(antes), 'mesesSinMedir': ' '.join(sin_medir),
+                 'primerMesDePrueba': next((f['mes'] for f in lista if f.get('nota') != ANTES_DEL_ENTRENAMIENTO), '')}
             # Un mes sin medir (sin filas, sin entrenamiento o sin el modelo) no pasa.
             pasa = not sin_medir
             for ref in ('persistencia', 'modelo'):

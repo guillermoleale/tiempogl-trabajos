@@ -96,8 +96,14 @@ def tablas(resultados: Path) -> str:
     if not hay:
         salida.append('- Ninguno.')
     sin_medir = sorted({(c['variable'], c['oaci'], c['mesesSinMedir']) for c in compuertas if c['mesesSinMedir']})
-    salida += ['', 'Meses sin medir (cuentan como perdidos):', '']
+    salida += ['', 'Meses de prueba sin medir (no pasan):', '']
     salida += [f'- {VARIABLES[v]}, {e}: {m}' for v, e, m in sin_medir] or ['- Ninguno.']
+    primeros = Counter(c['primerMesDePrueba'] for c in compuertas)
+    general = primeros.most_common(1)[0][0] if primeros else ''
+    tardios = sorted({(c['variable'], c['oaci'], c['primerMesDePrueba'], c['mesesDePrueba']) for c in compuertas
+                      if c['primerMesDePrueba'] != general})
+    salida += ['', f'Primer mes de prueba: {general}, salvo donde la estación tiene menos de 180 días de datos:', '']
+    salida += [f'- {VARIABLES[v]}, {e}: desde {m or "ninguno"}, {n} meses' for v, e, m, n in tardios] or ['- Ninguna.']
     salida.append('')
 
     salida += ['## Eventos por mes', '', 'Filas con evento sobre filas medidas, en la ventana de 0 a 1 h.', '']

@@ -271,3 +271,55 @@ def test_queda_el_metodo_mas_simple_que_pasa():
 def test_meses_de_prueba_de_octubre_de_2024_a_diciembre_de_2026():
     meses = compuerta.meses_de_prueba()
     assert meses[0].etiqueta == '2024-10' and meses[-1].etiqueta == '2026-12' and len(meses) == 27
+
+
+def tabla_sintetica(primera: datetime, sin_filas_en: str | None = None) -> filas.Tabla:
+    """Una estación, filas cada hora de 02/2024 a 03/2025; el evento depende de la distancia."""
+    inicio = datos.INICIO_S
+    t0 = np.arange(inicio, datos.segundos(datetime(2025, 4, 1, tzinfo=UTC)), 3600, dtype=np.int64)
+    rng = np.random.default_rng(1)
+    d = rng.uniform(0, 6, len(t0))
+    y = (rng.uniform(size=len(t0)) < 1 / (1 + np.exp(2 * (d - 2)))).astype(np.int8)
+    y[t0 < datos.segundos(primera)] = -1
+    if sin_filas_en:
+        y[np.array([datos.mes(int(t)) == sin_filas_en for t in t0])] = -1
+    nk = len(filas.HORIZONTES)
+    obs = np.repeat(y[None, None, :], nk, axis=1)
+    x = np.repeat(d[None, None, :, None], nk, axis=1)
+    rasgos = {'distancia': x, 'celdas': np.concatenate([x, np.zeros_like(x), np.zeros_like(x)], axis=-1),
+              'ecmwf_ifs': x + rng.normal(0, 2, x.shape), 'wrf_smn': x + rng.normal(0, 3, x.shape)}
+    return filas.Tabla('rayos', ('SAAR',), t0, obs, (d < 1).astype(np.float64)[None, :], rasgos,
+                       {'ecmwf_ifs': np.zeros(len(t0), bool), 'wrf_smn': np.zeros(len(t0), bool)})
+
+
+def test_los_meses_de_prueba_de_una_estacion_empiezan_con_sus_180_dias_de_datos():
+    tabla = tabla_sintetica(datetime(2024, 6, 1, tzinfo=UTC))
+    meses = compuerta.meses_de_prueba('2024-10', '2025-03')
+    filas_mes, _ = compuerta.medir_serie(tabla, list(compuerta.MODELOS), meses, 0, 0)
+    notas = {f['mes']: f.get('nota') for f in filas_mes}
+    assert notas['2024-10'] == notas['2024-11'] == compuerta.ANTES_DEL_ENTRENAMIENTO
+    assert notas['2024-12'] is None
+    diciembre = next(f for f in filas_mes if f['mes'] == '2024-12')
+    assert diciembre['diasEntrenamiento'] == 183.0
+    assert diciembre['modelo'] == 'ecmwf_ifs'                  # menos ruido: menor Brier en el entrenamiento
+    r = next(c for c in compuerta.compuerta(filas_mes) if c['metodo'] == 'distancia')
+    assert r['mesesDePrueba'] == 4 and r['primerMesDePrueba'] == '2024-12'
+    assert r['pasa'] is True
+
+
+def test_el_entrenamiento_no_ve_ventanas_que_terminan_dentro_del_mes():
+    tabla = tabla_sintetica(datetime(2024, 2, 1, tzinfo=UTC))
+    meses = compuerta.meses_de_prueba('2024-10', '2024-10')
+    for k in (0, 5):
+        f = compuerta.medir_serie(tabla, list(compuerta.MODELOS), meses, 0, k)[0][0]
+        ultima = datos.segundos(datetime(2024, 10, 1, tzinfo=UTC)) - (k + 1) * 3600
+        esperadas = int(((tabla.t0 >= datos.INICIO_S) & (tabla.t0 <= ultima)).sum())
+        assert f['filasEntrenamiento'] == esperadas
+
+
+def test_un_mes_de_prueba_sin_filas_no_pasa():
+    tabla = tabla_sintetica(datetime(2024, 2, 1, tzinfo=UTC), sin_filas_en='2025-01')
+    meses = compuerta.meses_de_prueba('2024-10', '2025-03')
+    filas_mes, _ = compuerta.medir_serie(tabla, list(compuerta.MODELOS), meses, 0, 0)
+    r = next(c for c in compuerta.compuerta(filas_mes) if c['metodo'] == 'distancia')
+    assert r['mesesSinMedir'] == '2025-01' and r['pasa'] is False
