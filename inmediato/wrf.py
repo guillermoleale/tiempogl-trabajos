@@ -18,7 +18,7 @@ import calendar
 import json
 import math
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 
 import h5py
@@ -31,7 +31,8 @@ from . import s3
 
 INICIO = date(2024, 2, 1)
 HORAS = range(1, 25)
-HILOS = 12
+# h5py no lee en paralelo dentro de un proceso: cada salida va en un proceso aparte.
+PROCESOS = 12
 PREFIJO = 'smn/wrf/pp-estaciones/'
 
 
@@ -89,12 +90,10 @@ def armar_corrida(corrida: datetime) -> dict | None:
     if not horas:
         return None
 
-    def leer(hora: int):
-        clave_s, largo = salidas[hora]
-        return hora, leer_salida(f'{fuentes.WRF_BUCKET}/{clave_s}', largo)
-
-    with ThreadPoolExecutor(max_workers=HILOS) as hilos:
-        leidas = dict(hilos.map(leer, horas))
+    urls = [f'{fuentes.WRF_BUCKET}/{salidas[h][0]}' for h in horas]
+    largos = [salidas[h][1] for h in horas]
+    with ProcessPoolExecutor(max_workers=PROCESOS) as procesos:
+        leidas = dict(zip(horas, procesos.map(leer_salida, urls, largos)))
     rejilla = leidas[horas[0]][0]
     celdas = {}
     for e in ESTACIONES:
